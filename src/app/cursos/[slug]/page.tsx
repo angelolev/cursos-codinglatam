@@ -1,7 +1,5 @@
 import { notFound } from "next/navigation";
-import { collection, getDocs } from "firebase/firestore";
 import { Clock, BookOpen, Award, Lock, Play } from "lucide-react";
-import { db } from "@/utils/firebase";
 import Image from "next/image";
 import Link from "next/link";
 import { Reviews } from "@/components/Reviews";
@@ -45,20 +43,6 @@ export async function generateMetadata({ params }: { params: Params }) {
       images: [course.image],
     },
   };
-}
-
-export async function generateStaticParams() {
-  try {
-    const coursesRef = collection(db, "courses");
-    const querySnapshot = await getDocs(coursesRef);
-
-    return querySnapshot.docs.map((doc) => ({
-      slug: doc.data().slug,
-    }));
-  } catch (error) {
-    console.error("Error generating static params:", error);
-    return [];
-  }
 }
 
 export default async function CoursePage({ params }: { params: Params }) {

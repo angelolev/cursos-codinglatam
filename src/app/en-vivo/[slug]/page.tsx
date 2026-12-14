@@ -1,6 +1,4 @@
 import { notFound } from "next/navigation";
-import { collection, getDocs } from "firebase/firestore";
-import { db } from "@/utils/firebase";
 import { getLiveCourseBySlug } from "@/utils/common";
 import Link from "next/link";
 import {
@@ -103,20 +101,6 @@ export async function generateMetadata({ params }: { params: Params }) {
       images: [course.image],
     },
   };
-}
-
-export async function generateStaticParams() {
-  try {
-    const coursesRef = collection(db, "liveCourses");
-    const querySnapshot = await getDocs(coursesRef);
-
-    return querySnapshot.docs.map((doc) => ({
-      slug: doc.data().slug,
-    }));
-  } catch (error) {
-    console.error("Error generating static params:", error);
-    return [];
-  }
 }
 
 export default async function LiveCoursePage({ params }: { params: Params }) {

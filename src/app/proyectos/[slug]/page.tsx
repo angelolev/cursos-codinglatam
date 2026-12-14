@@ -2,8 +2,6 @@ import React from "react";
 import { Clock, Wrench, Code2, Layers } from "lucide-react";
 import Link from "next/link";
 import { getProjectBySlug, getProjectComments } from "@/utils/common";
-import { collection, getDocs } from "firebase/firestore";
-import { db } from "@/utils/firebase";
 import Image from "next/image";
 import ProjectComments from "@/components/ProjectComments";
 import { auth } from "@/app/auth";
@@ -26,20 +24,6 @@ export async function generateMetadata({ params }: { params: Params }) {
   }
 
   return generateProjectMetadata(project);
-}
-
-export async function generateStaticParams() {
-  try {
-    const projectsRef = collection(db, "projects");
-    const querySnapshot = await getDocs(projectsRef);
-
-    return querySnapshot.docs.map((doc) => ({
-      slug: doc.data().slug,
-    }));
-  } catch (error) {
-    console.error("Error generating static params:", error);
-    return [];
-  }
 }
 
 export default async function ProjectDetail({ params }: { params: Params }) {
