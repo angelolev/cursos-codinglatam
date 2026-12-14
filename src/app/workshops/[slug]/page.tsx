@@ -1,5 +1,3 @@
-import { collection, getDocs } from "firebase/firestore";
-import { db } from "@/utils/firebase";
 import { notFound } from "next/navigation";
 import { getWorkshopByslug } from "@/utils/common";
 import Image from "next/image";
@@ -30,20 +28,6 @@ export async function generateMetadata({ params }: { params: Params }) {
   }
 
   return generateWorkshopMetadata(workshop);
-}
-
-export async function generateStaticParams() {
-  try {
-    const workshopsRef = collection(db, "workshops");
-    const querySnapshot = await getDocs(workshopsRef);
-
-    return querySnapshot.docs.map((doc) => ({
-      slug: doc.data().slug,
-    }));
-  } catch (error) {
-    console.error("Error generating static params:", error);
-    return [];
-  }
 }
 
 export default async function WorkshopPage({ params }: { params: Params }) {

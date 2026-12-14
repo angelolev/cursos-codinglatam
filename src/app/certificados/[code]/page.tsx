@@ -1,8 +1,6 @@
 import { ShieldCheck, XCircle, ExternalLink } from "lucide-react";
 import Logo from "@/components/Logo";
 import { getCertificateByCode } from "@/utils/common";
-import { collection, getDocs } from "firebase/firestore";
-import { db } from "@/utils/firebase";
 import { generateCertificateMetadata } from "@/utils/metadata";
 import Link from "next/link";
 
@@ -22,20 +20,6 @@ export async function generateMetadata({ params }: { params: Params }) {
   }
 
   return generateCertificateMetadata(certificate);
-}
-
-export async function generateStaticParams() {
-  try {
-    const certificatesRef = collection(db, "certificates");
-    const querySnapshot = await getDocs(certificatesRef);
-
-    return querySnapshot.docs.map((doc) => ({
-      code: doc.data().code,
-    }));
-  } catch (error) {
-    console.error("Error generating static params:", error);
-    return [];
-  }
 }
 
 function formatDate(dateString: string): string {

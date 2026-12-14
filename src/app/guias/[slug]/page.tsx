@@ -1,5 +1,3 @@
-import { collection, getDocs } from "firebase/firestore";
-import { db } from "@/utils/firebase";
 import { notFound } from "next/navigation";
 import { getProductBySlug } from "@/utils/common";
 import { Book } from "lucide-react";
@@ -10,20 +8,6 @@ import ValidAccessButton from "@/components/buttons/ValidAccessButton";
 import BackButton from "@/components/buttons/BackButton";
 
 type Params = Promise<{ slug: string }>;
-
-export async function generateStaticParams() {
-  try {
-    const productsRef = collection(db, "products");
-    const querySnapshot = await getDocs(productsRef);
-
-    return querySnapshot.docs.map((doc) => ({
-      slug: doc.data().slug,
-    }));
-  } catch (error) {
-    console.error("Error generating static params:", error);
-    return [];
-  }
-}
 
 export default async function ProductPage({ params }: { params: Params }) {
   const { slug } = await params;
