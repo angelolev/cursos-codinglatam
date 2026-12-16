@@ -75,6 +75,9 @@ const BONO_VALOR = "S/ 99";
 const CERTIFICACION_URL =
   "https://www.credly.com/badges/e90d057c-84b6-4814-9f23-838bc8071f65";
 
+// Perfil de LinkedIn del instructor: enlazado desde su nombre.
+const LINKEDIN_URL = "https://www.linkedin.com/in/angeloleva/";
+
 // Brochure de Navidad en dos versiones: A4 para computadora y vertical para
 // celular. Hasta tablet (iPad en vertical, < 1024px) se ofrece la de celular.
 const BROCHURE_URL = "/brochures/claude-de-0-a-100.pdf";
@@ -570,7 +573,14 @@ export default function ClaudeDe0a100Page() {
             />
             <p className="text-sm text-[#b5b5b5]">
               Te enseño yo,{" "}
-              <strong className="text-white">Angelo Leva</strong>
+              <a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white"
+              >
+                Angelo Leva
+              </a>
               <span className="block text-xs text-[#d97757]">
                 Certificado por Anthropic
               </span>
@@ -1151,7 +1161,14 @@ export default function ClaudeDe0a100Page() {
               />
               <div>
                 <h2 className="text-3xl md:text-5xl font-bold text-white">
-                  Angelo Leva
+                  <a
+                    href={LINKEDIN_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline decoration-transparent underline-offset-8 transition-colors hover:decoration-white/60"
+                  >
+                    Angelo Leva
+                  </a>
                 </h2>
                 <p className="mt-1 text-sm text-white/60">
                   Claude Certified Associate · Senior Software Engineer en
