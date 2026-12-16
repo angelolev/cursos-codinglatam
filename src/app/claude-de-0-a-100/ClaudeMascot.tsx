@@ -11,11 +11,12 @@ import { useEffect, useRef } from "react";
 // Es decorativo (aria-hidden) y sin animaciones propias si el sistema pide
 // reducir el movimiento.
 
-// Cuadrícula de 16 × 14 (sin las 2 filas vacías de arriba del logo).
+// Cuadrícula de 16 × 18: el logo (filas 2 a 15) más un gorro de Navidad
+// que sobresale por arriba hasta la fila -2.
 function ClaudePixel({ className = "" }: { className?: string }) {
   return (
     <svg
-      viewBox="0 2 16 14"
+      viewBox="0 -2 16 18"
       shapeRendering="crispEdges"
       className={className}
       aria-hidden
@@ -32,6 +33,25 @@ function ClaudePixel({ className = "" }: { className?: string }) {
       <g fill="#000" className="clawd-eyes">
         <rect x="4" y="8" width="1" height="2" />
         <rect x="11" y="8" width="1" height="2" />
+      </g>
+      {/* Gorro de Navidad */}
+      <g className="clawd-hat">
+        <g fill="#D42F3A">
+          <rect x="3" y="4" width="10" height="1" />
+          <rect x="4" y="3" width="8" height="1" />
+          <rect x="5" y="2" width="6" height="1" />
+          <rect x="7" y="1" width="4" height="1" />
+          <rect x="9" y="0" width="3" height="1" />
+          <rect x="11" y="-1" width="2" height="1" />
+        </g>
+        <g fill="#A3202C">
+          <rect x="11" y="4" width="2" height="1" />
+          <rect x="10" y="3" width="2" height="1" />
+          <rect x="9" y="2" width="2" height="1" />
+          <rect x="10" y="1" width="1" height="1" />
+        </g>
+        <rect x="2" y="5" width="12" height="1" fill="#F5F1EA" />
+        <rect x="13" y="-2" width="2" height="2" fill="#F5F1EA" className="clawd-pompom" />
       </g>
     </svg>
   );
@@ -264,7 +284,7 @@ export function ClaudeMascot() {
         data-moving="false"
         data-state="idle"
         title="¡Arrástrame!"
-        className="clawd pointer-events-auto h-11 w-[50px] cursor-grab touch-none select-none active:cursor-grabbing sm:h-14 sm:w-16"
+        className="clawd pointer-events-auto h-14 w-[50px] cursor-grab touch-none select-none active:cursor-grabbing sm:h-[72px] sm:w-16"
       >
         <ClaudePixel className="h-full w-full drop-shadow-[0_4px_10px_rgba(216,119,87,0.35)]" />
       </div>
@@ -283,6 +303,8 @@ export function ClaudeMascot() {
           .clawd[data-state="drag"] .clawd-arm-l,
           .clawd[data-state="drag"] .clawd-arm-r { animation: clawd-arms 0.24s steps(2) infinite; }
           .clawd[data-state="drag"] .clawd-eyes { animation: none; transform: scaleY(0.5); }
+          .clawd[data-moving="true"] .clawd-pompom,
+          .clawd[data-state="drag"] .clawd-pompom { animation: clawd-pompom 0.36s steps(2) infinite; }
           .clawd[data-state="jump"] { animation: clawd-jump 0.55s cubic-bezier(.3,.7,.4,1); }
         }
         @keyframes clawd-hop {
@@ -302,6 +324,10 @@ export function ClaudeMascot() {
         @keyframes clawd-arms {
           0% { transform: translateY(0); }
           50% { transform: translateY(-25%); }
+        }
+        @keyframes clawd-pompom {
+          0% { transform: translate(0, 0); }
+          50% { transform: translate(-25%, 25%); }
         }
         @keyframes clawd-blink {
           0%, 92%, 100% { transform: scaleY(1); }
