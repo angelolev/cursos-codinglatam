@@ -7,12 +7,11 @@ import {
   Check,
   ArrowRight,
   Video,
-  BadgeCheck,
-  Users,
   CalendarDays,
-  Clock,
-  Sparkles,
   Download,
+  Gift,
+  Plus,
+  X,
 } from "lucide-react";
 import { WaitlistAvatar } from "@/types/waitlist";
 import {
@@ -33,6 +32,8 @@ import angeloImage from "@/assets/angelo.jpeg";
 import yapeImage from "@/assets/yape.svg";
 import plinImage from "@/assets/plin.svg";
 import yapeQR from "@/assets/yape-qr.jpeg";
+import claudeSpark from "@/assets/claude-spark.png";
+import anthropicWordmark from "@/assets/anthropic-wordmark.png";
 
 // Contenido basado en el brochure "Claude de 0 a 100 - Brochure Navidad A4".
 
@@ -41,7 +42,6 @@ const FECHA_INICIO_CORTA = "mar 12 ene";
 const ANIO = "2027";
 const FECHA_FIN = "4 de febrero de 2027";
 const FECHAS_SESIONES = "Enero 12, 14, 19, 21, 26 y 28 · Febrero 2 y 4";
-const FRECUENCIA = "Martes y jueves · 4 semanas";
 const HORARIO_CURSO = "8:00 – 10:00 PM (hora Perú)";
 const CUPOS = 20;
 const CONTACTO_WHATSAPP = "+51 964225808";
@@ -52,10 +52,24 @@ const CONTACTO_WHATSAPP_URL =
     "Hola, quiero separar mi cupo en Claude de 0 a 100 (inicia el 12 de enero) con el precio de Navidad."
   );
 
-// No hay link de Mercado Pago para este curso: la inscripción se cierra por
-// WhatsApp (pago con Mercado Pago, Yape, Plin, transferencia o PayPal). Los
-// clics a WhatsApp se registran como "Contact" en el Meta Pixel (layout).
-const CHECKOUT_URL = CONTACTO_WHATSAPP_URL;
+// Checkout de Hotmart (tarjeta, cuotas y métodos locales de cada país): es el
+// destino de todos los botones principales. Es el mismo producto que usa
+// /claude-negocios; el precio se fija en el panel de Hotmart. Yape, Plin,
+// transferencia (solo Perú) y el pago en 2 partes siguen yendo por WhatsApp.
+// En el Meta Pixel (layout) los clics a Hotmart cuentan como
+// "InitiateCheckout" y los de WhatsApp como "Contact".
+const CHECKOUT_URL = "https://pay.hotmart.com/T107518538H?checkoutMode=10";
+const CHECKOUT_NOTE =
+  "Pago seguro con Hotmart desde cualquier país · Tarjeta, cuotas y métodos locales";
+
+// Bono para todos los inscritos.
+const BONO_TITULO = "Claude Code para no programadores";
+const BONO_VALOR = "S/ 99";
+
+// Insignia pública en Credly de la certificación "Claude Certified Associate
+// – Foundations" de Angelo Leva (emitida por Anthropic, vence el 6/11/2027).
+const CERTIFICACION_URL =
+  "https://www.credly.com/badges/e90d057c-84b6-4814-9f23-838bc8071f65";
 
 // Brochure de Navidad en dos versiones: A4 para computadora y vertical para
 // celular. Hasta tablet (iPad en vertical, < 1024px) se ofrece la de celular.
@@ -121,14 +135,6 @@ const PAGO_2_PARTES_URL =
     "Hola, quiero separar mi cupo en Claude de 0 a 100 (inicia el 12 de enero) pagando en 2 partes de S/ 199.50."
   );
 
-// Beneficios mostrados en la barra de precio fija de mobile.
-const MOBILE_BAR_BENEFITS: { icon: typeof CheckCircle2; label: string }[] = [
-  { icon: Video, label: "8 clases en vivo" },
-  { icon: Sparkles, label: "Sin saber programar" },
-  { icon: Video, label: "Clases grabadas" },
-  { icon: BadgeCheck, label: "Certificación" },
-];
-
 // Mismo horario real (8:00 – 10:00 PM hora Perú) convertido a la hora
 // local de cada país. Perú, Colombia y Ecuador son UTC-5 todo el año;
 // México (zona Centro) es UTC-6 fijo desde 2022; Argentina es UTC-3 fijo y
@@ -155,7 +161,6 @@ const SIDEBAR_BENEFITS = [
   "Clases grabadas con acceso ilimitado",
   "Certificación al finalizar",
   "Grupo privado con el instructor",
-  "Garantía de la primera sesión",
 ];
 
 // Paleta Coding Latam (Figma): tarjetas en Eerie Black-900 con borde Onyx.
@@ -166,8 +171,9 @@ const brandCard = cardClass
     "from-[#1e1e1e] to-[#1e1e1e]"
   );
 
-// Tarjeta destacada (como la promo del brochure): borde Ronchi.
-const promoCard = brandCard.replace("border-[#3d3d3d]", "border-primary-400/70");
+// Tarjeta destacada: borde un poco más claro. El amarillo (Ronchi) queda
+// solo para botones, precio y palabras destacadas.
+const promoCard = brandCard.replace("border-[#3d3d3d]", "border-[#5a5a5a]");
 
 // Destellos decorativos del brochure de Navidad.
 function Sparkle({ className = "" }: { className?: string }) {
@@ -176,7 +182,7 @@ function Sparkle({ className = "" }: { className?: string }) {
       aria-hidden
       viewBox="0 0 24 24"
       fill="currentColor"
-      className={`pointer-events-none absolute text-primary-400 ${className}`}
+      className={`pointer-events-none absolute text-white/40 ${className}`}
     >
       <path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z" />
     </svg>
@@ -186,14 +192,14 @@ function Sparkle({ className = "" }: { className?: string }) {
 // Círculo numerado de los pasos (pago en 2 partes, inscripción).
 function StepNumber({ n }: { n: number }) {
   return (
-    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-400 text-sm font-bold text-[#171717]">
+    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-sm font-bold text-[#171717]">
       {n}
     </span>
   );
 }
 
 // Título de sección al estilo del brochure: "// EYEBROW" + título con una
-// parte resaltada en Ronchi.
+// parte resaltada en Ronchi (el <span> hijo).
 function SectionTitle({
   eyebrow,
   children,
@@ -204,10 +210,31 @@ function SectionTitle({
   return (
     <div className="mb-10">
       <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className="text-[1.7rem] leading-tight md:text-4xl font-bold text-white mt-3">
+      <h2
+        className="text-[1.9rem] leading-tight md:text-[2.6rem] font-extrabold tracking-tight text-white mt-3"
+      >
         {children}
       </h2>
     </div>
+  );
+}
+
+// Pregunta frecuente plegable (<details> nativo: accesible y sin estado).
+function FaqItem({
+  question,
+  children,
+}: {
+  question: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <details className="group border-b border-[#3d3d3d] py-5 [&_summary::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-lg font-bold text-white transition-colors hover:text-white/80">
+        {question}
+        <Plus className="h-5 w-5 shrink-0 text-white/50 transition-transform duration-200 group-open:rotate-45" />
+      </summary>
+      <div className="mt-3 space-y-2 text-base text-[#b5b5b5]">{children}</div>
+    </details>
   );
 }
 
@@ -265,7 +292,7 @@ export default function ClaudeDe0a100Page() {
     "Claude Design",
     "Cowork",
     "Claude Code",
-    "HyperFrames",
+    "Claude Duet",
   ];
 
   // Lo que te llevas: 5 entregables propios.
@@ -274,7 +301,7 @@ export default function ClaudeDe0a100Page() {
       n: "01",
       tag: "Proyectos y Skills",
       title: "Un asistente que conoce tu negocio",
-      text: "Con tus documentos, precios y tono, listo para redactar tus correos y responder a tus clientes por WhatsApp.",
+      text: "Con tus documentos, precios y tono, listo para redactar tus correos y las respuestas a tus clientes, que copias y envías por WhatsApp.",
     },
     {
       n: "02",
@@ -292,13 +319,13 @@ export default function ClaudeDe0a100Page() {
       n: "04",
       tag: "Claude Code",
       title: "Tu catálogo web con pedidos por WhatsApp",
-      text: "Tu web con tus productos, publicada en internet: el cliente elige y te escribe por WhatsApp con su pedido listo.",
+      text: "Tu web con tus productos, publicada en internet: el cliente arma su pedido y con un botón te lo envía a tu WhatsApp.",
     },
     {
       n: "05",
-      tag: "Video con Claude",
-      title: "Tus videos editados con Claude",
-      text: "Reels, videos para YouTube y más, con subtítulos, textos animados y tu marca.",
+      tag: "Claude Duet",
+      title: "Un agente que trabaja por ti y te avisa",
+      text: "Revisa tu correo y tu calendario, te manda un resumen cada mañana y te prepara el trabajo para que solo lo apruebes.",
     },
   ];
 
@@ -341,11 +368,11 @@ export default function ClaudeDe0a100Page() {
     {
       n: 4,
       day: "Jue 21 ene",
-      title: "Un asistente que conoce tu negocio y tu WhatsApp",
+      title: "Un asistente que conoce tu negocio y a tus clientes",
       items: [
         "Proyectos con tus documentos, precios y políticas",
         "Skills: plantillas y procesos que se reutilizan solos",
-        "WhatsApp: respuestas a clientes con tu tono y análisis de chats (pedidos, pendientes y preguntas frecuentes)",
+        "Respuestas a tus clientes con tu tono, listas para copiar en WhatsApp, y análisis de chats exportados (pedidos, pendientes y preguntas frecuentes)",
       ],
       outcome: "tu asistente de atención al cliente listo para usar",
     },
@@ -379,20 +406,21 @@ export default function ClaudeDe0a100Page() {
       items: [
         "Claude Code para alguien que no programa",
         "Tu web con catálogo y una página para cada producto",
-        "Pedidos que te llegan directo a tu WhatsApp y tu web publicada en internet",
+        "Un botón que envía el pedido del cliente a tu WhatsApp, y tu web publicada en internet",
       ],
       outcome: "tu catálogo en línea recibiendo pedidos",
     },
     {
       n: 8,
       day: "Jue 4 feb",
-      title: "Edita videos con Claude: Reels, YouTube y más",
+      title: "Claude Duet: un agente que te escribe primero",
       items: [
-        "Editar video con Claude y HyperFrames, sin programar",
-        "Reels y videos verticales con subtítulos y textos animados",
-        "Videos para YouTube con intro y cierre de marca · certificación",
+        "Qué es Claude Duet y en qué se diferencia del chat de Claude",
+        "Conectar tu correo, tu calendario y tus apps de trabajo",
+        "Tu resumen de cada mañana: prioridades, pendientes y reuniones del día",
+        "Delegarle tareas y aprobar antes de que actúe · certificación",
       ],
-      outcome: "tus primeros videos editados, listos para publicar",
+      outcome: "Claude Duet trabajando para ti y avisándote lo importante",
     },
   ];
 
@@ -414,14 +442,13 @@ export default function ClaudeDe0a100Page() {
       title: "Certificación al finalizar",
       text: "Recibes tu certificación de Coding Latam.",
     },
-    {
-      title: "Garantía de la primera sesión",
-      text: "Si en la primera clase no ves el valor, te devolvemos el 100%.",
-    },
-    {
-      title: "Bono para todos los inscritos",
-      text: "Grabación del taller \"Claude Code para no programadores\" (valorizado en S/ 99).",
-    },
+  ];
+
+  // ¿Te pasa esto? Los dolores del público antes del curso.
+  const dolores = [
+    "Pasas horas en correos, informes y Excel que se repiten cada semana, y el día no te alcanza.",
+    "Sabes que la IA te puede ayudar, pero no sabes por dónde empezar ni qué pedirle.",
+    "Ya probaste ChatGPT o Claude, pero lo usas como un buscador y no como un asistente que trabaja por ti.",
   ];
 
   // Cómo aprendes.
@@ -474,7 +501,7 @@ export default function ClaudeDe0a100Page() {
 
   return (
     <main
-      className="pt-24 pb-56 sm:pb-32 xl:pb-16 mx-auto w-full max-w-7xl sm:px-6 px-4 lg:px-0 xl:grid xl:grid-cols-[1fr_360px] xl:gap-8 xl:items-start flex-grow min-w-0 [--accent:#ecb033] [--accent-deep:#e4911c]"
+      className="pt-24 pb-28 xl:pb-16 mx-auto w-full max-w-7xl sm:px-6 px-4 lg:px-0 xl:grid xl:grid-cols-[1fr_360px] xl:gap-8 xl:items-start flex-grow min-w-0 font-(family-name:--font-landing) [--accent:#9a9a9a] [--accent-deep:#9a9a9a]"
     >
       {/* Fondo de layout de la marca (Eerie Black). */}
       <div aria-hidden className="pointer-events-none fixed inset-0 -z-20 bg-[#171717]" />
@@ -484,7 +511,7 @@ export default function ClaudeDe0a100Page() {
           {/* Ambient glow + faint grid backdrop */}
           <div
             aria-hidden
-            className="pointer-events-none absolute left-1/2 top-[-6rem] -z-10 h-[28rem] w-[42rem] max-w-[100vw] -translate-x-1/2 rounded-full bg-primary-400/10 blur-[120px]"
+            className="pointer-events-none absolute left-1/2 top-[-6rem] -z-10 h-[28rem] w-[42rem] max-w-[100vw] -translate-x-1/2 rounded-full bg-white/[0.04] blur-[120px]"
           />
           <div
             aria-hidden
@@ -496,17 +523,17 @@ export default function ClaudeDe0a100Page() {
             }}
           />
 
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary-500/40 bg-primary-500/10 px-4 py-1.5 mb-8">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#3d3d3d] bg-white/5 px-4 py-1.5 mb-8">
             <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary-400 opacity-60" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary-400" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-60" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
             </span>
-            <span className="text-xs font-semibold uppercase tracking-[0.08em] md:tracking-[0.2em] text-primary-500">
+            <span className="text-xs font-semibold uppercase tracking-[0.08em] md:tracking-[0.2em] text-white/70">
               Promo de Navidad · Enero {ANIO}
             </span>
           </div>
 
-          <h1 className="relative mx-auto w-fit text-5xl md:text-7xl font-bold text-white mb-6 leading-[1.05]">
+          <h1 className="relative mx-auto w-fit text-5xl md:text-7xl font-extrabold tracking-tight text-white mb-6 leading-[1.05]">
             {/* Destellos navideños, como en la portada del brochure */}
             <Sparkle className="-right-8 -top-4 h-5 w-5 md:-right-12 md:h-7 md:w-7" />
             <Sparkle className="-left-6 bottom-2 h-3 w-3 opacity-70 md:-left-10 md:h-4 md:w-4" />
@@ -514,37 +541,60 @@ export default function ClaudeDe0a100Page() {
             Claude
             <br />
             de{" "}
-            <span className="text-primary-400 drop-shadow-[0_0_30px_rgba(236,176,51,0.35)]">
+            <span
+              className="text-primary-400 drop-shadow-[0_0_30px_rgba(236,176,51,0.35)]"
+            >
               0 a 100
             </span>
           </h1>
 
-          <p className="text-lg md:text-xl text-[#b5b5b5] max-w-2xl mx-auto mb-8">
+          <p className="text-lg md:text-xl text-[#b5b5b5] max-w-2xl mx-auto mb-6">
             De nunca haber usado IA a tener tu propio sistema de trabajo con
-            Claude: correos, documentos, datos, atención por WhatsApp, diseño,
-            tu propia web y edición de video,{" "}
+            Claude: correos, documentos, datos, atención a tus clientes,
+            diseño, tu propia web y un agente que trabaja por ti,{" "}
             <strong className="text-white">sin saber programar</strong>.
           </p>
 
+          {/* Quién enseña, desde el primer vistazo */}
+          <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-[#3d3d3d] bg-[#1e1e1e] py-1.5 pl-1.5 pr-4 text-left">
+            <Image
+              src={angeloImage}
+              alt="Angelo Leva"
+              width={40}
+              height={40}
+              className="h-10 w-10 rounded-full object-cover"
+            />
+            <p className="text-sm text-[#b5b5b5]">
+              Te enseño yo,{" "}
+              <strong className="text-white">Angelo Leva</strong>
+              <span className="block text-xs text-[#d97757]">
+                Certificado por Anthropic
+              </span>
+            </p>
+          </div>
+
           {/* CTAs del hero */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-10">
-            <a
-              href="#inversion"
-              className="inline-flex items-center gap-2 rounded-lg bg-primary-400 px-6 py-3 font-bold text-[#171717] shadow-lg shadow-primary-500/25 transition-colors hover:bg-primary-300"
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <Link
+              href={CHECKOUT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg bg-primary-400 px-7 py-3.5 text-lg font-extrabold text-[#171717] shadow-lg shadow-primary-500/25 transition-colors hover:bg-primary-300"
             >
-              Separar mi cupo — {PROMO_PRICE_PEN}
-              <ArrowRight className="h-4 w-4" />
-            </a>
+              ¡Quiero mi cupo! · {PROMO_PRICE_PEN}
+              <ArrowRight className="h-5 w-5" />
+            </Link>
             <a
               href={PAGO_2_PARTES_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-[#3d3d3d] bg-[#1e1e1e] px-6 py-3 font-semibold text-white/85 transition-colors hover:border-primary-400/60 hover:text-primary-400"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#3d3d3d] bg-[#1e1e1e] px-6 py-3.5 font-semibold text-white/85 transition-colors hover:border-primary-400/60 hover:text-primary-400"
             >
               Pagar en 2 partes · {CUOTAS}
             </a>
           </div>
-          <BrochureDownload className="-mt-6 mb-10 items-center gap-2 text-sm font-semibold text-primary-400 underline decoration-primary-500/50 underline-offset-4 hover:text-primary-300" />
+          <p className="mt-3 mb-4 text-sm text-white/50">{CHECKOUT_NOTE}</p>
+          <BrochureDownload className="mb-10 items-center gap-2 text-sm font-semibold text-white/70 underline decoration-white/30 underline-offset-4 hover:text-white" />
 
           {/* Datos clave: misma grilla que la portada del brochure */}
           <div className="mx-auto mb-3 grid max-w-3xl grid-cols-3 gap-3 text-left">
@@ -568,7 +618,7 @@ export default function ClaudeDe0a100Page() {
               { label: "Modalidad", value: "100% en vivo y online" },
             ].map((s) => (
               <div key={s.label} className={`${brandCard} p-4 sm:p-5`}>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary-500">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/50">
                   {s.label}
                 </p>
                 <p className="mt-1.5 font-bold text-white">{s.value}</p>
@@ -580,11 +630,11 @@ export default function ClaudeDe0a100Page() {
           <div className={`${promoCard} mx-auto mb-12 max-w-3xl p-6 sm:p-8 text-left`}>
             <div
               aria-hidden
-              className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-primary-400/10 blur-3xl"
+              className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white/[0.04] blur-3xl"
             />
             <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <span className="inline-flex rounded-md bg-primary-400 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-[#171717]">
+                <span className="inline-flex rounded-md bg-white px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-[#171717]">
                   {PROMO_LABEL}
                 </span>
                 <p className="mt-4 text-lg font-bold text-white">
@@ -608,48 +658,114 @@ export default function ClaudeDe0a100Page() {
             </div>
           </div>
 
-          <TerminalSnippet
-            title="claude — chat"
-            command="tú"
-            prompt="Analiza el Excel de ventas y arma un dashboard"
-            result="Dashboard listo · 3 hallazgos clave detectados"
-          />
-        </div>
-
-        {/* Claude Partner Network */}
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary-400 to-primary-500 p-7 sm:p-10 max-w-4xl mx-auto mb-4">
-          <span
-            aria-hidden
-            className="pointer-events-none absolute -right-4 -top-10 select-none text-[10rem] font-bold leading-none text-white/15"
-          >
-            ✳
-          </span>
-          <p className="relative text-xs font-bold uppercase tracking-[0.08em] md:tracking-[0.2em] text-black/60">
-            Parte del ecosistema Claude
-          </p>
-          <h2 className="relative mt-3 text-3xl md:text-4xl font-bold leading-tight text-[#171717]">
-            Somos Claude Partner Network
-          </h2>
-          <p className="relative mt-4 max-w-2xl text-sm md:text-base text-black/75">
-            Innodesign E.I.R.L., la empresa detrás de Coding Latam, fue
-            aceptada en el Claude Partner Network de Anthropic. No solo usamos
-            Claude: trabajamos dentro del ecosistema de Claude y llevamos esa
-            experiencia a cada clase.
-          </p>
-          <div className="relative mt-6 inline-flex items-center gap-3 rounded-xl bg-[#171717] px-5 py-3">
-            <span className="text-xl text-primary-400">✳</span>
-            <div>
-              <p className="font-bold text-white/90">Claude Partner Network</p>
-              <p className="text-xs xl:text-[10px] uppercase tracking-[0.06em] md:tracking-[0.15em] text-[#b5b5b5]">
-                Miembro · Innodesign E.I.R.L.
-              </p>
-            </div>
+          <div className="font-(family-name:--font-landing-mono)">
+            <TerminalSnippet
+              title="claude — chat"
+              command="tú"
+              prompt="Analiza el Excel de ventas y arma un dashboard"
+              result="Dashboard listo · 3 hallazgos clave detectados"
+            />
           </div>
         </div>
-        <p className="max-w-4xl mx-auto mb-20 text-center text-xs xl:text-[11px] text-white/50">
-          Claude y Claude Partner Network son marcas de Anthropic. Coding Latam
-          es un programa independiente.
-        </p>
+
+        {/* Certificación de Anthropic + Claude Partner Network */}
+        <div className="max-w-4xl mx-auto mb-20">
+          <div className="relative overflow-hidden rounded-2xl border border-[#d97757]/30 bg-[#1e1e1e] p-6 sm:p-10">
+            {/* Resplandor del color de Claude detrás de la chispa */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-[#d97757]/20 blur-[90px]"
+            />
+            <div className="relative flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-10">
+              <Image
+                src={claudeSpark}
+                alt=""
+                aria-hidden
+                width={112}
+                height={112}
+                className="h-20 w-20 shrink-0 drop-shadow-[0_0_28px_rgba(217,119,87,0.45)] motion-safe:animate-[spin_40s_linear_infinite] sm:h-28 sm:w-28"
+              />
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#d97757]">
+                  Certificación oficial
+                </p>
+                <h2 className="mt-1.5 text-2xl md:text-3xl font-extrabold tracking-tight leading-tight text-white">
+                  Aprendes con alguien{" "}
+                  <span className="text-[#d97757]">
+                    certificado por Anthropic
+                  </span>
+                </h2>
+                <p className="mt-3 max-w-2xl text-base text-[#b5b5b5]">
+                  Tengo la certificación{" "}
+                  <strong className="text-white">
+                    Claude Certified Associate – Foundations
+                  </strong>
+                  , y Coding Latam es parte del Claude Partner Network. En clase
+                  te enseño lo mismo que uso todos los días.
+                </p>
+              </div>
+            </div>
+
+            {/* Emisor + verificación */}
+            <div className="relative mt-8 flex flex-col gap-4 border-t border-[#3d3d3d] pt-6 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-center gap-3">
+                <span className="text-xs uppercase tracking-[0.15em] text-white/50">
+                  Emitida por
+                </span>
+                <Image
+                  src={anthropicWordmark}
+                  alt="Anthropic"
+                  width={160}
+                  height={18}
+                  className="h-3.5 w-auto sm:h-4"
+                />
+              </div>
+              <a
+                href={CERTIFICACION_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#d97757] transition-colors hover:text-[#e8977c]"
+              >
+                Verificar en Credly
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+              </a>
+            </div>
+          </div>
+          <p className="mt-3 text-center text-xs xl:text-[11px] text-white/40">
+            Claude y Claude Partner Network son marcas de Anthropic. Coding
+            Latam (Innodesign E.I.R.L.) es un programa independiente.
+          </p>
+        </div>
+
+        {/* ¿Te pasa esto? — bloque claro para cortar el fondo oscuro */}
+        <div className="max-w-4xl mx-auto mb-20 rounded-3xl bg-[#f6f1e7] px-6 py-10 text-[#171717] sm:px-10 sm:py-12">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#171717]/50">
+            ¿Te pasa esto?
+          </p>
+          <h2 className="mt-3 text-[1.9rem] leading-tight md:text-[2.6rem] font-extrabold tracking-tight">
+            Todavía haces a mano{" "}
+            <span className="text-primary-700">
+              lo que Claude podría hacer por ti
+            </span>
+          </h2>
+          <ul className="mt-8 space-y-3">
+            {dolores.map((d) => (
+              <li
+                key={d}
+                className="rounded-xl border border-black/10 bg-white px-5 py-4 text-base text-[#3d3d3d] shadow-[0_8px_24px_-18px_rgba(0,0,0,0.5)]"
+              >
+                {d}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 text-lg font-semibold">
+            En 4 semanas pasas de eso a tener{" "}
+            <span className="bg-primary-400/50 px-1">
+              tu propio sistema de trabajo con Claude
+            </span>
+            , hecho por ti y sobre tus propios casos.
+          </p>
+        </div>
 
         {/* Para quién es + herramientas */}
         <div className="max-w-4xl mx-auto mb-20">
@@ -667,6 +783,25 @@ export default function ClaudeDe0a100Page() {
             ))}
           </div>
 
+          {/* No es para ti si */}
+          <div className="mt-4 rounded-2xl border border-dashed border-[#3d3d3d] p-6">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/50">
+              No es para ti si…
+            </p>
+            <ul className="mt-3 space-y-2 text-base md:text-sm text-[#b5b5b5]">
+              <li className="flex items-start gap-2">
+                <X className="mt-0.5 h-4 w-4 shrink-0 text-white/40" />
+                Quieres aprender a programar. Aquí usamos Claude para trabajar,
+                no para escribir código.
+              </li>
+              <li className="flex items-start gap-2">
+                <X className="mt-0.5 h-4 w-4 shrink-0 text-white/40" />
+                Buscas teoría sobre IA. Cada clase es práctica y termina con
+                algo tuyo funcionando.
+              </li>
+            </ul>
+          </div>
+
           <div className="mt-12">
             <Eyebrow>Herramientas que vas a usar</Eyebrow>
             <div className="mt-4 flex flex-wrap gap-2">
@@ -680,8 +815,8 @@ export default function ClaudeDe0a100Page() {
               ))}
             </div>
             <p className="mt-4 text-base md:text-sm text-[#b5b5b5]">
-              Todo gira alrededor de Claude, con una sola cuenta. HyperFrames
-              se usa desde Claude Code para editar video.
+              Todo gira alrededor de Claude, con una sola cuenta Pro. Claude
+              Duet funciona en la web, el celular y Mac.
             </p>
           </div>
         </div>
@@ -696,11 +831,11 @@ export default function ClaudeDe0a100Page() {
             {entregables.map((e) => (
               <div
                 key={e.n}
-                className={`${brandCard} flex items-start gap-5 p-6 transition-colors duration-300 hover:border-primary-400/40`}
+                className={`${brandCard} flex items-start gap-5 p-6 transition-colors duration-300 hover:border-white/30`}
               >
-                <span className="text-2xl font-bold text-primary-400">{e.n}</span>
+                <span className="text-2xl font-bold text-white/30">{e.n}</span>
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary-500">
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/50">
                     {e.tag}
                   </p>
                   <h3 className="mt-1 text-lg font-bold text-white">{e.title}</h3>
@@ -721,14 +856,14 @@ export default function ClaudeDe0a100Page() {
             {/* Atmospheric glow */}
             <div
               aria-hidden
-              className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 h-72 w-[80%] max-w-4xl rounded-full bg-primary-400/10 blur-[100px]"
+              className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 h-72 w-[80%] max-w-4xl rounded-full bg-white/[0.04] blur-[100px]"
             />
 
             <div className="relative max-w-4xl mx-auto text-center mb-12 px-4">
               {/* Oversized quote watermark */}
               <span
                 aria-hidden
-                className="pointer-events-none absolute -top-16 left-0 select-none font-bold leading-none text-primary-400/[0.07] text-[10rem] sm:text-[13rem]"
+                className="pointer-events-none absolute -top-16 left-0 select-none font-bold leading-none text-white/[0.05] text-[10rem] sm:text-[13rem]"
               >
                 &ldquo;
               </span>
@@ -747,18 +882,18 @@ export default function ClaudeDe0a100Page() {
 
             {/* Video testimonial — opinión de alumnos en YouTube */}
             <div className="relative max-w-3xl mx-auto mb-12 px-4">
-              <figure className="group/video relative overflow-hidden rounded-xl border border-[#3d3d3d] bg-[#1e1e1e] transition-all duration-300 hover:border-primary-400/40 hover:shadow-[0_16px_50px_-12px_rgba(236,176,51,0.4)]">
-                <div className="absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-primary-400/80 via-primary-400/20 to-transparent" />
+              <figure className="group/video relative overflow-hidden rounded-xl border border-[#3d3d3d] bg-[#1e1e1e] transition-all duration-300 hover:border-white/30 hover:shadow-[0_16px_50px_-12px_rgba(0,0,0,0.6)]">
+                <div className="absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-white/40 via-white/10 to-transparent" />
                 <figcaption className="flex items-center gap-2 border-b border-[#3d3d3d] bg-black/40 px-4 py-2.5">
                   <span className="flex items-center gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-full bg-primary-400/80" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-white/40" />
                     <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
                     <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
                   </span>
                   <span className="ml-1 truncate text-xs text-white/50">
                     opiniones-alumnos.mp4
                   </span>
-                  <Video className="ml-auto h-3.5 w-3.5 text-primary-400/70 transition-colors duration-300 group-hover/video:text-primary-400" />
+                  <Video className="ml-auto h-3.5 w-3.5 text-white/40 transition-colors duration-300 group-hover/video:text-white/80" />
                 </figcaption>
                 <div className="relative aspect-video w-full bg-black">
                   <iframe
@@ -792,12 +927,12 @@ export default function ClaudeDe0a100Page() {
                     <figure
                       key={i}
                       aria-hidden={isClone}
-                      className="group/card relative flex w-[86vw] max-w-[460px] shrink-0 flex-col overflow-hidden rounded-xl border border-[#3d3d3d] bg-[#1e1e1e] transition-all duration-300 hover:-translate-y-1 hover:border-primary-400/40 hover:shadow-[0_16px_50px_-12px_rgba(236,176,51,0.4)]"
+                      className="group/card relative flex w-[86vw] max-w-[460px] shrink-0 flex-col overflow-hidden rounded-xl border border-[#3d3d3d] bg-[#1e1e1e] transition-all duration-300 hover:-translate-y-1 hover:border-white/30 hover:shadow-[0_16px_50px_-12px_rgba(0,0,0,0.6)]"
                     >
-                      <div className="absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-primary-400/80 via-primary-400/20 to-transparent" />
+                      <div className="absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-white/40 via-white/10 to-transparent" />
                       <figcaption className="flex items-center gap-2 border-b border-[#3d3d3d] bg-black/40 px-4 py-2.5">
                         <span className="flex items-center gap-1.5">
-                          <span className="h-2.5 w-2.5 rounded-full bg-primary-400/80" />
+                          <span className="h-2.5 w-2.5 rounded-full bg-white/40" />
                           <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
                           <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
                         </span>
@@ -842,7 +977,7 @@ export default function ClaudeDe0a100Page() {
           ].map((block) => (
             <div key={block.label} className="mb-8">
               <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1">
-                <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary-500 shrink-0">
+                <span className="text-xs font-bold uppercase tracking-[0.2em] text-white/50 shrink-0">
                   {block.label}
                 </span>
                 <span className="text-sm font-bold text-white/80">
@@ -857,7 +992,7 @@ export default function ClaudeDe0a100Page() {
                     className={`${s.n === 8 ? promoCard : brandCard} flex flex-col p-6`}
                   >
                     <div className="mb-2 flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary-500">
+                      <span className="text-xs font-bold uppercase tracking-[0.2em] text-white/50">
                         Sesión {String(s.n).padStart(2, "0")}
                       </span>
                       <span className="text-xs text-[#b5b5b5]">{s.day}</span>
@@ -868,14 +1003,14 @@ export default function ClaudeDe0a100Page() {
                     <ul className="mb-4 space-y-1.5 text-base md:text-sm text-[#b5b5b5]">
                       {s.items.map((item) => (
                         <li key={item} className="flex items-start gap-2">
-                          <span className="text-primary-400">›</span>
+                          <span className="text-white/40">›</span>
                           <span>{item}</span>
                         </li>
                       ))}
                     </ul>
                     <p className="mt-auto border-t border-[#3d3d3d] pt-3 text-base md:text-sm text-[#b5b5b5]">
                       Sales con ›{" "}
-                      <span className="text-primary-400">{s.outcome}</span>
+                      <span className="font-semibold text-white">{s.outcome}</span>
                     </p>
                   </div>
                 ))}
@@ -883,12 +1018,12 @@ export default function ClaudeDe0a100Page() {
             </div>
           ))}
 
-          <div className="flex items-start gap-3 rounded-xl border border-primary-500/40 bg-primary-500/5 p-4">
-            <CalendarDays className="h-5 w-5 text-primary-400 shrink-0 mt-0.5" />
+          <div className="flex items-start gap-3 rounded-xl border border-[#3d3d3d] bg-white/[0.03] p-4">
+            <CalendarDays className="h-5 w-5 text-white/60 shrink-0 mt-0.5" />
             <p className="text-base md:text-sm text-[#b5b5b5]">
               Todas las clases son en vivo, de 8:00 a 10:00 p.m. (hora Perú),
               y{" "}
-              <strong className="text-primary-400">
+              <strong className="text-white">
                 quedan grabadas con acceso ilimitado
               </strong>
               . Fechas: {FECHAS_SESIONES}.
@@ -909,7 +1044,7 @@ export default function ClaudeDe0a100Page() {
                   key={inc.title}
                   className={`flex items-start gap-4 py-5 ${i < inclusions.length - 1 ? "border-b border-[#3d3d3d]" : ""}`}
                 >
-                  <Check className="h-5 w-5 shrink-0 text-primary-400 mt-0.5" />
+                  <Check className="h-5 w-5 shrink-0 text-white/60 mt-0.5" />
                   <div>
                     <h3 className="font-bold text-white">{inc.title}</h3>
                     <p className="mt-1 text-base md:text-sm text-[#b5b5b5]">
@@ -919,6 +1054,38 @@ export default function ClaudeDe0a100Page() {
                 </li>
               ))}
             </ul>
+          </div>
+
+          {/* Bono para todos los inscritos */}
+          <div className="relative mt-5 overflow-hidden rounded-2xl bg-[#f6f1e7] p-6 text-[#171717] sm:p-8">
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-md bg-[#171717] px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-white">
+                  <Gift className="h-3.5 w-3.5" />
+                  De regalo
+                </span>
+                <h3 className="mt-4 text-2xl font-extrabold tracking-tight">
+                  Taller grabado{" "}
+                  <span className="text-primary-700">
+                    “{BONO_TITULO}”
+                  </span>
+                </h3>
+                <p className="mt-2 max-w-md text-base text-[#3d3d3d]">
+                  Para todos los inscritos, para verlo a tu ritmo.
+                </p>
+              </div>
+              <div className="shrink-0 sm:text-right">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#3d3d3d]">
+                  Valorizado en
+                </p>
+                <p className="text-5xl font-extrabold text-[#171717]/40 line-through decoration-primary-600 decoration-4">
+                  {BONO_VALOR}
+                </p>
+                <p className="mt-1 text-lg font-extrabold text-primary-700">
+                  Gratis con tu inscripción
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -946,8 +1113,8 @@ export default function ClaudeDe0a100Page() {
               </h3>
               <p className="text-base md:text-sm text-[#b5b5b5]">
                 US$20 al mes, a cargo del alumno y no incluida en la
-                inscripción. Es el plan que incluye Claude Design, Cowork y
-                Claude Code. Basta con tenerla activa durante el programa.
+                inscripción. Es el plan que incluye Claude Design, Cowork,
+                Claude Code y Claude Duet. Basta con tenerla activa durante el programa.
               </p>
             </div>
             <div className={`${promoCard} p-6`}>
@@ -982,7 +1149,7 @@ export default function ClaudeDe0a100Page() {
                 <h2 className="text-3xl md:text-5xl font-bold text-white">
                   Angelo Leva
                 </h2>
-                <p className="mt-1 text-sm text-primary-400">
+                <p className="mt-1 text-sm text-white/60">
                   Claude Certified Associate · Senior Software Engineer en
                   Tranzact
                 </p>
@@ -991,23 +1158,25 @@ export default function ClaudeDe0a100Page() {
           </div>
           <div className={`${brandCard} p-6 sm:p-8 space-y-4`}>
             <p className="text-lg leading-relaxed text-white/90">
-              Ayuda a equipos y empresas a adoptar la IA de la forma correcta:
-              con capacitación práctica que convierte herramientas como Claude
-              en productividad real, no en experimentos.
+              Ayudo a personas, equipos y empresas a usar la IA de verdad: con
+              práctica, no con teoría, para que Claude se convierta en horas
+              ahorradas y no en un experimento más.
             </p>
-            <p className="text-base md:text-sm text-[#b5b5b5]">
-              Es Claude Certified Associate, certificado por Anthropic. Con
-              Coding Latam ha formado a más de 500 personas en Latinoamérica y
-              ha dictado programas in-company para organizaciones como Enotria
-              y Coinrefri. Además, lidera GDG Tacna, donde impulsa a la
-              comunidad de desarrolladores del sur del Perú.
+            <p className="text-base text-[#b5b5b5]">
+              Estoy certificado por Anthropic como Claude Certified Associate.
+              Con Coding Latam formé a más de 500 personas en Latinoamérica y
+              dicté programas in-company para organizaciones como Enotria y
+              Coinrefri. También lidero GDG Tacna, la comunidad de
+              desarrolladores del sur del Perú.
             </p>
-            <p className="text-base md:text-sm text-[#b5b5b5]">
-              Ingeniero de software desde 2016, en Tranzact fue pionero en
-              integrar IA al flujo de desarrollo: construyó servidores MCP
-              propios y diseñó flujos de Figma a código.{" "}
+            <p className="text-base text-[#b5b5b5]">
+              Soy ingeniero de software desde 2016. En Tranzact fui pionero en
+              integrar IA al flujo de desarrollo: construí servidores MCP
+              propios y flujos de Figma a código. Pero este curso no es
+              técnico:{" "}
               <strong className="text-white">
-                Enseña lo que él mismo usa todos los días.
+                te enseño exactamente lo que uso todos los días, sin que
+                tengas que programar.
               </strong>
             </p>
           </div>
@@ -1025,7 +1194,7 @@ export default function ClaudeDe0a100Page() {
             ].map((s) => (
               <div key={s.value} className={`${brandCard} p-5`}>
                 <p
-                  className={`font-bold text-primary-400 ${s.value === "Partner" ? "text-base uppercase tracking-[0.2em] mt-1.5 mb-2" : "text-3xl"}`}
+                  className={`font-bold text-white ${s.value === "Partner" ? "text-base uppercase tracking-[0.2em] mt-1.5 mb-2" : "text-3xl"}`}
                 >
                   {s.value}
                 </p>
@@ -1049,9 +1218,9 @@ export default function ClaudeDe0a100Page() {
               <div className="relative">
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute -left-10 -top-10 h-40 w-56 rounded-full bg-primary-400/10 blur-3xl"
+                  className="pointer-events-none absolute -left-10 -top-10 h-40 w-56 rounded-full bg-white/[0.04] blur-3xl"
                 />
-                <span className="relative text-xs font-bold uppercase tracking-[0.2em] text-primary-500">
+                <span className="relative text-xs font-bold uppercase tracking-[0.2em] text-white/50">
                   {PROMO_LABEL} · {DESCUENTO}
                 </span>
                 <p className="relative mt-3 text-[#b5b5b5]">
@@ -1069,9 +1238,25 @@ export default function ClaudeDe0a100Page() {
                   8 clases en vivo, grabaciones con acceso ilimitado,
                   certificación y grupo privado con el instructor.
                 </p>
-                <p className="mt-4 rounded-lg border border-dashed border-primary-500/50 px-4 py-3 text-sm text-[#b5b5b5]">
+                <p className="mt-3 text-sm text-[#b5b5b5]">
+                  No es un taller de fin de semana: son{" "}
+                  <strong className="text-white">
+                    4 semanas y 16 horas en vivo
+                  </strong>
+                  , menos de S/ 25 por hora de clase.
+                </p>
+                <Link
+                  href={CHECKOUT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex items-center gap-2 rounded-lg bg-primary-400 px-6 py-3 font-extrabold text-[#171717] shadow-lg shadow-primary-500/25 transition-colors hover:bg-primary-300"
+                >
+                  ¡Quiero mi cupo!
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <p className="mt-4 rounded-lg border border-dashed border-[#3d3d3d] px-4 py-3 text-sm text-[#b5b5b5]">
                   Precio de fiestas, válido hasta agotar los{" "}
-                  <strong className="text-primary-400">{CUPOS} cupos</strong>.
+                  <strong className="text-white">{CUPOS} cupos</strong>.
                 </p>
               </div>
             </div>
@@ -1081,7 +1266,7 @@ export default function ClaudeDe0a100Page() {
           <div className={`${promoCard} mt-5 p-7 sm:p-8`}>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary-500">
+                <span className="text-xs font-bold uppercase tracking-[0.2em] text-white/50">
                   Pago en 2 partes
                 </span>
                 <p className="mt-2 text-3xl font-bold text-white">{CUOTAS}</p>
@@ -1137,11 +1322,46 @@ export default function ClaudeDe0a100Page() {
           </div>
         </div>
 
-        {/* Inscríbete en 3 pasos */}
+        {/* Métodos de pago: Hotmart y, para Perú, Yape/Plin/transferencia */}
         <div className="max-w-4xl mx-auto">
-          <SectionTitle eyebrow="Inscríbete en 3 pasos">
+          <SectionTitle eyebrow="Métodos de pago">
             Asegura tu cupo <span className="text-primary-400">hoy</span>
           </SectionTitle>
+
+          {/* Hotmart: tarjeta, cuotas y métodos locales */}
+          <div className={`${promoCard} p-6 sm:p-8 text-center`}>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/50">
+              Desde cualquier país
+            </p>
+            <h3 className="mt-2 text-xl sm:text-2xl font-bold text-white">
+              Paga con tarjeta en Hotmart
+            </h3>
+            <p className="mx-auto mt-2 max-w-xl text-base md:text-sm text-[#b5b5b5]">
+              Inscríbete al instante con tarjeta de crédito o débito, en cuotas
+              o con los métodos locales de tu país. Recibes la confirmación en
+              tu correo.
+            </p>
+            <Link
+              href={CHECKOUT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative mt-6 inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg bg-primary-400 hover:bg-primary-300 px-8 py-4 text-lg sm:text-xl font-bold text-[#171717] shadow-lg shadow-primary-500/25 transition-transform duration-200 hover:scale-[1.02] cursor-pointer"
+            >
+              <span className="pointer-events-none absolute inset-0 -translate-x-[120%] skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[120%]" />
+              <CheckCircle2 className="h-6 w-6" />
+              ¡Quiero mi cupo! · {PROMO_PRICE_PEN}
+              <ArrowRight className="h-6 w-6 transition-transform duration-200 group-hover:translate-x-1" />
+            </Link>
+            <p className="mt-3 text-sm text-white/50">{CHECKOUT_NOTE}</p>
+          </div>
+
+          {/* Perú: Yape, Plin o transferencia, confirmados por WhatsApp */}
+          <div className="mt-10 mb-5 flex items-center justify-center gap-2 text-center">
+            <PEFlag />
+            <h3 className="text-xl font-bold text-white">
+              ¿Estás en Perú? Paga con Yape, Plin o transferencia
+            </h3>
+          </div>
 
           <div className={`${brandCard} p-6 sm:p-8`}>
             <ol className="space-y-5 text-base md:text-sm text-[#b5b5b5]">
@@ -1149,8 +1369,8 @@ export default function ClaudeDe0a100Page() {
                 <StepNumber n={1} />
                 <p>
                   <strong className="text-white">Paga {PROMO_PRICE_PEN}</strong>{" "}
-                  (o la primera parte de {CUOTA_PEN}) por transferencia, Yape,
-                  Plin, Mercado Pago o PayPal.
+                  (o la primera parte de {CUOTA_PEN}) por Yape, Plin o
+                  transferencia bancaria.
                 </p>
               </li>
               <li className="flex items-start gap-4">
@@ -1172,12 +1392,11 @@ export default function ClaudeDe0a100Page() {
 
             <div className="mt-8 flex flex-col items-center gap-3 border-t border-[#3d3d3d] pt-8 text-center">
               <Link
-                href={CHECKOUT_URL}
+                href={CONTACTO_WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg bg-primary-400 hover:bg-primary-300 px-8 py-4 text-lg sm:text-xl font-bold text-[#171717] shadow-lg shadow-primary-500/25 transition-transform duration-200 hover:scale-[1.02] cursor-pointer"
+                className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg border border-primary-400 px-8 py-4 text-lg font-bold text-primary-400 transition-colors hover:bg-primary-400 hover:text-[#171717] cursor-pointer"
               >
-                <span className="pointer-events-none absolute inset-0 -translate-x-[120%] skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[120%]" />
                 <CheckCircle2 className="h-6 w-6" />
                 Separar mi cupo por WhatsApp
                 <ArrowRight className="h-6 w-6 transition-transform duration-200 group-hover:translate-x-1" />
@@ -1192,15 +1411,15 @@ export default function ClaudeDe0a100Page() {
                 <ArrowRight className="h-4 w-4" />
               </a>
               <p className="text-sm text-white/50">
-                Mercado Pago · Yape · Plin · Transferencia · PayPal
+                Yape · Plin · Transferencia · Mercado Pago · PayPal
               </p>
-              <BrochureDownload className="items-center gap-2 text-sm font-semibold text-primary-400 underline decoration-primary-500/50 underline-offset-4 hover:text-primary-300" />
+              <BrochureDownload className="items-center gap-2 text-sm font-semibold text-white/70 underline decoration-white/30 underline-offset-4 hover:text-white" />
             </div>
           </div>
 
           {/* Transferencia bancaria */}
           <div className={`${brandCard} mt-5 px-6 pt-6 pb-2 sm:px-8`}>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary-500">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/50">
               Transferencia bancaria
             </p>
             <dl className="mt-2 text-sm">
@@ -1264,7 +1483,7 @@ export default function ClaudeDe0a100Page() {
                 href={CONTACTO_WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-block text-2xl font-bold text-primary-400 hover:text-primary-300"
+                className="mt-3 inline-block text-2xl font-bold text-white hover:text-white/80"
               >
                 {CONTACTO_WHATSAPP}
               </a>
@@ -1272,85 +1491,125 @@ export default function ClaudeDe0a100Page() {
           </div>
         </div>
 
-        {/* CTA final */}
+        {/* Preguntas frecuentes */}
         <div className="mt-20 max-w-4xl mx-auto">
-          <div className={`${brandCard} relative p-8 md:p-12 text-center`}>
-            <TopAccent />
-            <div
-              aria-hidden
-              className="pointer-events-none absolute left-1/2 top-0 h-48 w-3/4 -translate-x-1/2 rounded-full bg-primary-400/10 blur-[100px]"
-            />
-
-            <div className="relative">
-              <div className="inline-flex items-center gap-2 rounded-full border border-primary-500/40 bg-primary-500/10 px-4 py-1.5 mb-6">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary-400 opacity-60" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary-400" />
-                </span>
-                <span className="text-xs font-semibold uppercase tracking-[0.08em] md:tracking-[0.2em] text-primary-500">
-                  {PROMO_LABEL} · {CUPOS} cupos
-                </span>
-              </div>
-
-              <h2 className="text-2xl md:text-4xl font-bold text-white mb-4 leading-tight">
-                Este año,{" "}
-                <span className="text-primary-400">regálate Claude</span>
-              </h2>
-              <p className="text-[#b5b5b5] max-w-xl mx-auto mb-8">
-                4 semanas, 8 clases en vivo y 5 entregables propios, sin saber
-                programar.
+          <SectionTitle eyebrow="Preguntas frecuentes">
+            Lo que <span className="text-primary-400">siempre me preguntan</span>
+          </SectionTitle>
+          <div className="border-t border-[#3d3d3d]">
+            <FaqItem question="¿Necesito saber programar o de tecnología?">
+              <p>
+                No. Si sabes explicar una idea por escrito, tienes lo
+                necesario. Usamos Claude Code para crear tu web, pero
+                conversando con Claude, sin escribir código.
               </p>
+            </FaqItem>
+            <FaqItem question="¿Tengo que pagar Claude?">
+              <p>
+                Sí. Necesitas una cuenta Claude Pro (US$20 al mes), que no
+                está incluida en la inscripción. Es el plan que incluye Claude
+                Design, Cowork, Claude Code y Claude Duet, y basta con tenerla activa
+                durante el programa.
+              </p>
+            </FaqItem>
+            <FaqItem question="¿Me sirve si ya uso ChatGPT o Claude?">
+              <p>
+                Sí. Pasas del chat ocasional a un sistema completo: proyectos,
+                skills, diseño, tareas automáticas y tu propia web.
+              </p>
+            </FaqItem>
+            <FaqItem question="¿Y si no puedo conectarme en vivo?">
+              <p>
+                Todas las clases quedan grabadas con acceso ilimitado, y en el
+                grupo privado puedes resolver tus dudas entre clases.
+              </p>
+            </FaqItem>
+            <FaqItem question="Vivo fuera de Perú, ¿a qué hora es?">
+              <p>Martes y jueves, del {FECHA_INICIO} al {FECHA_FIN}:</p>
+              <ul className="space-y-1">
+                {HORARIOS_PAIS.map((h) => (
+                  <li key={h.time}>
+                    <strong className="text-white">{h.cities}:</strong>{" "}
+                    {h.time}
+                  </li>
+                ))}
+              </ul>
+            </FaqItem>
+            <FaqItem question="¿Cómo pago y cómo me inscribo?">
+              <p>
+                Con el botón “¡Quiero mi cupo!” pagas en Hotmart con tarjeta, en
+                cuotas o con los métodos locales de tu país, y recibes la
+                confirmación en tu correo.
+              </p>
+              <p>
+                Si estás en Perú, también puedes pagar con Yape, Plin o
+                transferencia y enviarnos tu comprobante por WhatsApp. El pago
+                en 2 partes de {CUOTA_PEN} se coordina por WhatsApp.
+              </p>
+            </FaqItem>
+            <FaqItem question="¿Recibo certificado?">
+              <p>Sí, al finalizar recibes tu certificación de Coding Latam.</p>
+            </FaqItem>
+            <FaqItem question="¿Hasta cuándo me puedo inscribir?">
+              <p>
+                El precio de Navidad de {PROMO_PRICE_PEN} es válido hasta
+                agotar los {CUPOS} cupos. El curso empieza el martes{" "}
+                {FECHA_INICIO}.
+              </p>
+            </FaqItem>
+          </div>
+          <p className="mt-6 text-base text-[#b5b5b5]">
+            ¿Otra duda? Escríbeme al{" "}
+            <a
+              href={CONTACTO_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-white underline decoration-white/40 underline-offset-4 hover:text-white/80"
+            >
+              {CONTACTO_WHATSAPP}
+            </a>
+            .
+          </p>
+        </div>
 
-              {/* Chips de logística */}
-              <div className="flex flex-wrap items-center justify-center gap-3 mb-8 text-sm text-white/75">
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#3d3d3d] bg-[#171717] px-4 py-2">
-                  <CalendarDays className="h-4 w-4 text-primary-400" />
-                  Del {FECHA_INICIO} al {FECHA_FIN.replace(` de ${ANIO}`, "")} · {FRECUENCIA}
-                </span>
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#3d3d3d] bg-[#171717] px-4 py-2">
-                  <Clock className="h-4 w-4 text-primary-400" />
-                  {HORARIO_CURSO}
-                </span>
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#3d3d3d] bg-[#171717] px-4 py-2">
-                  <Users className="h-4 w-4 text-primary-400" />
-                  Grupo de {CUPOS} personas
-                </span>
-              </div>
+        {/* CTA final — bloque claro, con el botón como único amarillo */}
+        <div className="mt-20 max-w-4xl mx-auto">
+          <div className="relative overflow-hidden rounded-3xl bg-[#f6f1e7] p-8 text-center text-[#171717] md:p-12">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#171717]/70">
+              {PROMO_LABEL} · {CUPOS} cupos
+            </p>
+            <h2 className="mt-4 text-3xl md:text-5xl font-extrabold tracking-tight leading-tight">
+              Este año,{" "}
+              <span className="text-primary-700">
+                regálate Claude
+              </span>
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-lg text-[#171717]/80">
+              4 semanas, 8 clases en vivo y 5 entregables propios, sin saber
+              programar. Empezamos el martes {FECHA_INICIO}, {HORARIO_CURSO}.
+            </p>
 
-              <Link
-                href={CHECKOUT_URL}
+            <Link
+              href={CHECKOUT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mt-8 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary-400 px-6 py-4 text-lg sm:px-10 sm:py-5 sm:text-xl font-extrabold text-[#171717] shadow-xl transition-transform duration-200 hover:scale-[1.02] cursor-pointer"
+            >
+              ¡Quiero mi cupo! · {PROMO_PRICE_PEN}
+              <ArrowRight className="h-6 w-6 transition-transform duration-200 group-hover:translate-x-1" />
+            </Link>
+            <p className="mt-4 text-sm text-[#171717]/70">{CHECKOUT_NOTE}</p>
+            <p className="mt-2 text-sm text-[#171717]/80">
+              o en 2 partes de {CUOTA_PEN} sin recargo:{" "}
+              <a
+                href={PAGO_2_PARTES_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg bg-primary-400 hover:bg-primary-300 px-10 py-5 text-xl font-bold text-[#171717] shadow-lg shadow-primary-500/25 transition-transform duration-200 hover:scale-[1.02] cursor-pointer"
+                className="font-bold underline underline-offset-4"
               >
-                <span className="pointer-events-none absolute inset-0 -translate-x-[120%] skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[120%]" />
-                <CheckCircle2 className="h-6 w-6" />
-                Inscribirme — {PROMO_PRICE_PEN}
-                <ArrowRight className="h-6 w-6 transition-transform duration-200 group-hover:translate-x-1" />
-              </Link>
-              <p className="text-[#b5b5b5] text-sm mt-4">
-                o paga en 2 partes de {CUOTA_PEN} sin recargo:{" "}
-                <a
-                  href={PAGO_2_PARTES_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-primary-400 underline decoration-primary-500/50 underline-offset-4 hover:text-primary-300"
-                >
-                  separar mi cupo con {CUOTA_PEN}
-                </a>
-              </p>
-              <p className="text-white/50 text-sm mt-2">
-                Mercado Pago · Yape · Plin · Transferencia · PayPal · Consultas al{" "}
-                <a
-                  href={CONTACTO_WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary-400 underline decoration-primary-500/50 underline-offset-4 hover:text-primary-300"
-                >
-                  {CONTACTO_WHATSAPP}
-                </a>
-              </p>
-            </div>
+                separar mi cupo por WhatsApp
+              </a>
+            </p>
           </div>
         </div>
       </div>
@@ -1361,16 +1620,16 @@ export default function ClaudeDe0a100Page() {
           <TopAccent />
 
           <div className="flex items-start justify-between gap-3 mb-4">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-primary-500/40 bg-primary-500/10 px-3 py-1">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#3d3d3d] bg-white/5 px-3 py-1">
               <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary-400 opacity-60" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary-400" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-60" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
               </span>
-              <span className="text-[10px] font-semibold uppercase tracking-[0.1em] whitespace-nowrap text-primary-500">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.1em] whitespace-nowrap text-white/70">
                 Inicia {FECHA_INICIO_CORTA}
               </span>
             </div>
-            <span className="shrink-0 rotate-3 rounded-md bg-primary-400 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.15em] text-[#171717]">
+            <span className="shrink-0 rotate-3 rounded-md bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.15em] text-[#171717]">
               {PROMO_LABEL}
             </span>
           </div>
@@ -1402,12 +1661,12 @@ export default function ClaudeDe0a100Page() {
             href={PAGO_2_PARTES_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 flex items-center justify-between gap-2 rounded-lg border border-dashed border-primary-500/50 px-3 py-2 text-xs text-[#b5b5b5] transition-colors hover:border-primary-400 hover:text-white"
+            className="mt-3 flex items-center justify-between gap-2 rounded-lg border border-dashed border-[#3d3d3d] px-3 py-2 text-xs text-[#b5b5b5] transition-colors hover:border-white/40 hover:text-white"
           >
             <span>
               o <strong className="text-white">{CUOTAS}</strong> sin recargo
             </span>
-            <ArrowRight className="h-3.5 w-3.5 text-primary-400" />
+            <ArrowRight className="h-3.5 w-3.5 text-white/50" />
           </a>
 
           <div className="mt-4 border-t border-white/10 pt-4">
@@ -1472,7 +1731,7 @@ export default function ClaudeDe0a100Page() {
                   />
                 ))
               )}
-              <div className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#171717] bg-primary-400">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#171717] bg-white">
                 <span className="text-[10px] font-bold text-[#171717]">
                   +500
                 </span>
@@ -1491,13 +1750,13 @@ export default function ClaudeDe0a100Page() {
             className="group relative mt-5 flex items-center justify-center gap-2 overflow-hidden rounded-lg bg-primary-400 hover:bg-primary-300 px-6 py-4 font-bold text-[#171717] shadow-lg shadow-primary-500/25 transition-transform duration-200 hover:scale-[1.02] cursor-pointer"
           >
             <span className="pointer-events-none absolute inset-0 -translate-x-[120%] skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[120%]" />
-            <CheckCircle2 className="h-5 w-5" />
-            Separar mi cupo
+            ¡Quiero mi cupo!
             <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
           <BrochureDownload display="flex" className="mt-2.5 items-center justify-center gap-2 rounded-lg border border-[#3d3d3d] px-6 py-2.5 text-sm font-semibold text-white/80 transition-colors hover:border-primary-400/60 hover:text-primary-400" />
           <p className="text-center text-white/40 text-[11px] mt-3">
-            Mercado Pago · Yape · Plin · Transferencia · PayPal
+            Pago seguro con Hotmart · Tarjeta, cuotas y métodos locales. En
+            Perú, también Yape, Plin o transferencia.
           </p>
           <p className="text-center text-white/40 text-[11px] mt-1">
             Consultas al{" "}
@@ -1505,7 +1764,7 @@ export default function ClaudeDe0a100Page() {
               href={CONTACTO_WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary-400 underline decoration-primary-500/50 underline-offset-4 hover:text-primary-300"
+              className="text-white underline decoration-white/40 underline-offset-4 hover:text-white/80"
             >
               {CONTACTO_WHATSAPP}
             </a>
@@ -1514,7 +1773,7 @@ export default function ClaudeDe0a100Page() {
           <ul className="mt-5 space-y-2.5 border-t border-white/10 pt-4 text-xs text-white/70">
             {SIDEBAR_BENEFITS.map((b) => (
               <li key={b} className="flex items-start gap-2">
-                <CheckCircle2 className="h-3.5 w-3.5 text-primary-400 shrink-0 mt-0.5" />
+                <CheckCircle2 className="h-3.5 w-3.5 text-white/50 shrink-0 mt-0.5" />
                 <span>{b}</span>
               </li>
             ))}
@@ -1522,45 +1781,33 @@ export default function ClaudeDe0a100Page() {
         </div>
       </aside>
 
-      {/* Barra de precio + CTA fija en mobile: el sidebar con el precio
-          está oculto (xl:hidden en el aside de arriba). Fondo sólido (sin
+      {/* Barra fija en mobile, mínima: curso, fecha, precio y botón (el
+          sidebar con el precio está oculto bajo xl). Fondo sólido (sin
           backdrop-blur): combinado con el navbar fijo, el blur en un
           segundo elemento "fixed" hacía que Safari en iOS renderizara mal
           el navbar al hacer scroll. */}
       <div
         id="mobile-price-bar"
-        className="xl:hidden fixed inset-x-0 bottom-0 z-40 border-t border-[#3d3d3d] bg-[#1e1e1e] px-4 pb-3 pt-2.5"
+        className="xl:hidden fixed inset-x-0 bottom-0 z-40 border-t border-[#3d3d3d] bg-[#1e1e1e] px-4 py-3"
       >
-        <ul className="mb-2.5 flex flex-col gap-2 text-sm font-medium text-white/65 sm:flex-row sm:items-center sm:gap-3.5 sm:overflow-x-auto sm:whitespace-nowrap sm:text-[10px] sm:[scrollbar-width:none] sm:[&::-webkit-scrollbar]:hidden">
-          {MOBILE_BAR_BENEFITS.map(({ icon: Icon, label }) => (
-            <li key={label} className="flex items-center gap-1.5 sm:shrink-0">
-              <Icon className="h-4 w-4 shrink-0 text-primary-400 sm:h-3 sm:w-3" />
-              {label}
-            </li>
-          ))}
-        </ul>
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
           <div className="min-w-0">
-            <p className="truncate text-xs font-semibold uppercase tracking-[0.1em] text-[#b5b5b5] sm:text-[10px] sm:tracking-[0.15em] sm:text-white/40">
-              Inicia el {FECHA_INICIO}
+            <p className="truncate text-sm font-bold text-white">
+              Claude de 0 a 100
             </p>
-            <p className="flex items-baseline gap-2">
-              <span className="text-3xl font-bold text-primary-400">
-                {PROMO_PRICE_PEN}
-              </span>
-              <span className="text-base text-white/40 line-through sm:text-sm">
-                {REGULAR_PRICE_PEN}
-              </span>
+            <p className="truncate text-xs text-[#b5b5b5]">
+              Inicia {FECHA_INICIO_CORTA} ·{" "}
+              <strong className="text-primary-400">{PROMO_PRICE_PEN}</strong>{" "}
+              <span className="line-through">{REGULAR_PRICE_PEN}</span>
             </p>
-            <p className="text-xs text-[#b5b5b5]">o {CUOTAS} sin recargo</p>
           </div>
           <Link
             href={CHECKOUT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-            className="flex shrink-0 items-center gap-1.5 rounded-lg bg-primary-400 hover:bg-primary-300 px-4 py-3 text-base font-bold text-[#171717] shadow-lg shadow-primary-500/25 sm:text-sm"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex shrink-0 items-center gap-1.5 rounded-lg bg-primary-400 hover:bg-primary-300 px-4 py-3 text-sm font-extrabold text-[#171717] shadow-lg shadow-primary-500/25"
           >
-            Inscribirme
+            Quiero mi cupo
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

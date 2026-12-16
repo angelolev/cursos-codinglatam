@@ -11,18 +11,21 @@ const ADS_PIXEL_ID = "1099535653834248";
 type Fbq = (...args: unknown[]) => void;
 
 // Meta Pixel solo para /claude-de-0-a-100: registra la visita (PageView) y
-// cada clic en un enlace de WhatsApp como "Contact", para medir cuántas
-// personas que llegan desde los anuncios pasan a escribir por WhatsApp.
+// cada clic en un enlace de WhatsApp como "Contact" y cada clic al checkout
+// de Hotmart como "InitiateCheckout", para medir cuántas personas que llegan
+// desde los anuncios escriben por WhatsApp o van a pagar.
 export function MetaPixel() {
   useEffect(() => {
     function onClick(event: MouseEvent) {
       const target = event.target as Element | null;
-      const link = target?.closest?.('a[href*="wa.me/"]');
+      const link = target?.closest?.('a[href*="wa.me/"], a[href*="pay.hotmart.com/"]');
       if (!link) return;
       const fbq = (window as unknown as { fbq?: Fbq }).fbq;
-      fbq?.("track", "Contact", {
+      const isCheckout = link.getAttribute("href")?.includes("pay.hotmart.com/");
+      fbq?.("track", isCheckout ? "InitiateCheckout" : "Contact", {
         content_name: "Claude de 0 a 100",
         content_category: "Curso en vivo",
+        ...(isCheckout && { value: 399, currency: "PEN" }),
       });
     }
     document.addEventListener("click", onClick, { capture: true });
