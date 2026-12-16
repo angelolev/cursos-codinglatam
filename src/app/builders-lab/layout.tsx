@@ -6,7 +6,7 @@ import { generatePageMetadata } from "@/utils/metadata";
 export const metadata: Metadata = {
   ...generatePageMetadata(
     "Builders Lab — Conviértete en builder (solo 20 cupos)",
-    "Un grupo privado de máximo 20 personas para construir con IA junto a Angelo Leva, Claude Certified Associate. Lab Night mensual en vivo, aprendizaje de la semana, acceso anticipado a los videos y material premium de certificación. Precio de lanzamiento por Black Friday hasta el lunes 30 de noviembre.",
+    "Un grupo privado de máximo 20 personas para construir con IA junto a Angelo Leva, Claude Certified Associate. Lab Night mensual en vivo, aprendizaje de la semana, acceso anticipado a los videos y material premium de certificación. Cupos limitados: únete a la lista de espera.",
     "/builders-lab"
   ),
   keywords: [

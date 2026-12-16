@@ -1,34 +1,29 @@
 import Link from "next/link";
-import { ArrowRight, Terminal, Briefcase, Play } from "lucide-react";
+import { ArrowRight, Sparkles, Terminal } from "lucide-react";
+import { FECHA_INICIO } from "@/app/claude/config";
 import { cardClass, TopAccent } from "@/components/claude-brochure/primitives";
 import SectionHeader from "./SectionHeader";
 import Reveal from "./Reveal";
 import { focusRing } from "@/components/ui/actions";
 
+// El catálogo de cursos grabados y el taller para no programadores no se
+// muestran aquí: la sección destaca solo los programas en vivo con fecha.
 const programs = [
   {
+    icon: Sparkles,
+    tag: `En vivo · Inicia el ${FECHA_INICIO}`,
+    title: "Claude de 0 a 100",
+    text: "De nunca haber usado IA a tener tu propio sistema de trabajo con Claude, sin saber programar: 8 clases en vivo, 16 horas de práctica guiada y 5 entregables propios.",
+    href: "/claude",
+    cta: "Ver curso",
+  },
+  {
     icon: Terminal,
-    tag: "Equipos técnicos",
+    tag: "Equipos técnicos · Inicia en febrero 2027",
     title: "Certificación en Claude Code",
     text: "Programa intensivo para desarrolladores: agentes, flujos de trabajo con IA y buenas prácticas para llevar código a producción.",
-    href: "/claude",
+    href: "/claude-code",
     cta: "Ver programa",
-  },
-  {
-    icon: Briefcase,
-    tag: "Equipos no técnicos",
-    title: "Claude Code para no programadores",
-    text: "Taller práctico para profesionales de negocio: tu propio asistente con IA leyendo archivos, armando reportes y enviando correos.",
-    href: "/claude-no-programadores",
-    cta: "Ver taller",
-  },
-  {
-    icon: Play,
-    tag: "A tu ritmo",
-    title: "Catálogo de cursos",
-    text: "Cursos grabados y proyectos reales para que cada persona del equipo avance a su ritmo, con certificado al terminar.",
-    href: "/aprende",
-    cta: "Explorar cursos",
   },
 ];
 
@@ -45,7 +40,7 @@ export default function Programs() {
 
       {/* Única sección con cards: son destinos navegables, y el halo ámbar del
           hover es la señal de que se puede entrar. */}
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {programs.map((p) => (
           <Link
             key={p.href}

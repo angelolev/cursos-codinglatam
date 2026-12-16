@@ -31,7 +31,7 @@ const columns = [
     title: "Formación",
     links: [
       { label: "Para profesionales", href: "/aprende" },
-      { label: "Certificación Claude Code", href: "/claude" },
+      { label: "Certificación Claude Code", href: "/claude-code" },
       { label: "Claude para no programadores", href: "/claude-no-programadores" },
       { label: "Cursos", href: "/cursos" },
       { label: "Workshops", href: "/workshops" },

@@ -155,7 +155,7 @@ export const TerminalSnippet = ({
   className?: string;
 }) => (
   <div
-    className={`mx-auto max-w-md overflow-hidden rounded-xl border border-white/10 bg-black/50 text-left shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)] ${className}`}
+    className={`mx-auto max-w-md overflow-hidden rounded-xl border border-white/10 bg-black/50 font-mono text-left shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)] ${className}`}
   >
     <div className="flex items-center gap-2 border-b border-white/10 bg-white/[0.03] px-4 py-2.5">
       <span className="flex items-center gap-1.5">
