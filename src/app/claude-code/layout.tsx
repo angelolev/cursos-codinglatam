@@ -3,8 +3,8 @@ import { generatePageMetadata } from "@/utils/metadata";
 
 export const metadata: Metadata = {
   ...generatePageMetadata(
-    "Claude Code para programadores — Inicia el 20 de octubre",
-    "Domina Claude Code, el agente de programación de Anthropic, y aprende a construir, revisar y desplegar software con agentes de IA. 8 clases en vivo, 4 semanas, 16 horas 100% prácticas. Del 20 de octubre al 12 de noviembre de 2026, martes y jueves de 8:00 a 10:00 PM hora Perú. Dictado por un miembro del Claude Partner Network.",
+    "Claude Code para programadores — Inicia en febrero 2027",
+    "Domina Claude Code, el agente de programación de Anthropic, y aprende a construir, revisar y desplegar software con agentes de IA. 8 clases en vivo, 4 semanas, 16 horas 100% prácticas. Inicia en febrero de 2027, martes y jueves de 8:00 a 10:00 PM hora Perú. Dictado por un miembro del Claude Partner Network.",
     "/claude-code",
     "https://codinglatam.dev/claude-og.png"
   ),

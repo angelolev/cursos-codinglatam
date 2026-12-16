@@ -37,16 +37,16 @@ import plinImage from "@/assets/plin.svg";
 import yapeQR from "@/assets/yape-qr.jpeg";
 
 const CHECKOUT_URL = "https://mpago.la/1hKznJw";
-const FECHA_INICIO = "20 de octubre";
-const FECHA_FIN = "12 de noviembre de 2026";
-const FECHAS_SESIONES = "Octubre 20, 22, 27 y 29 · Noviembre 3, 5, 10 y 12";
+// Aún sin día exacto: solo se anuncia el mes de inicio.
+const FECHA_INICIO = "febrero 2027";
+const FECHAS_SESIONES = "se anuncian pronto";
 const FRECUENCIA = "Martes y jueves · 4 semanas";
 const HORARIO_CURSO = "8:00 – 10:00 PM (hora Perú)";
 const CONTACTO_WHATSAPP = "+51 964225808";
 const CONTACTO_WHATSAPP_URL =
   "https://wa.me/51964225808?text=" +
   encodeURIComponent(
-    "Hola, quiero inscribirme al curso Claude Code para programadores (inicia el 20 de octubre)."
+    "Hola, quiero inscribirme al curso Claude Code para programadores (inicia en febrero 2027)."
   );
 
 // Precios fijos en soles peruanos (PEN)
@@ -417,7 +417,7 @@ export default function ClaudeCodePage() {
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-claude" />
             </span>
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-claude-deep">
-              Inscripciones abiertas · Inicia el {FECHA_INICIO}
+              Inscripciones abiertas · Inicia en {FECHA_INICIO}
             </span>
           </div>
 
@@ -437,7 +437,7 @@ export default function ClaudeCodePage() {
 
           {/* Chips de formato */}
           <div className="flex flex-wrap items-center justify-center gap-2.5 mb-10">
-            {[`Inicia el ${FECHA_INICIO}`, "Martes y jueves · 8–10 PM (Perú)", "Certificación incluida"].map(
+            {[`Inicia en ${FECHA_INICIO}`, "Martes y jueves · 8–10 PM (Perú)", "Certificación incluida"].map(
               (p) => (
                 <span
                   key={p}
@@ -755,8 +755,7 @@ export default function ClaudeCodePage() {
               </div>
               <dl className="text-sm border-t border-white/10">
                 {[
-                  ["Inicio", `Martes ${FECHA_INICIO}`],
-                  ["Fin", `Jueves ${FECHA_FIN}`],
+                  ["Inicio", "Febrero 2027"],
                   ["Formato", "8 clases en vivo"],
                   ["Horario", "Mar y Jue, 8–10 PM"],
                   ["Zona horaria", "Hora Perú (GMT-5)"],
@@ -795,7 +794,7 @@ export default function ClaudeCodePage() {
             Asegura tu lugar con descuento
           </h2>
           <p className="text-white/50 mb-1 text-lg">
-            Inicia el martes {FECHA_INICIO} de 2026
+            Inicia en {FECHA_INICIO}
           </p>
           <p className="text-white/50 mb-6 text-sm">
             Precio Early Bird de lanzamiento: {EARLY_BIRD_PRICE_PEN} en lugar
@@ -1175,7 +1174,7 @@ export default function ClaudeCodePage() {
                   <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-claude" />
                 </span>
                 <span className="text-xs font-semibold uppercase tracking-[0.2em] text-claude-deep">
-                  Inscripciones abiertas · Inicia el {FECHA_INICIO}
+                  Inscripciones abiertas · Inicia en {FECHA_INICIO}
                 </span>
               </div>
 
@@ -1192,7 +1191,7 @@ export default function ClaudeCodePage() {
               <div className="flex flex-wrap items-center justify-center gap-3 mb-8 text-sm text-white/70">
                 <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2">
                   <CalendarDays className="h-4 w-4 text-claude" />
-                  Del {FECHA_INICIO} al {FECHA_FIN.replace(" de 2026", "")} · {FRECUENCIA}
+                  Inicia en {FECHA_INICIO} · {FRECUENCIA}
                 </span>
                 <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2">
                   <Clock className="h-4 w-4 text-claude" />
@@ -1241,7 +1240,7 @@ export default function ClaudeCodePage() {
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-claude" />
               </span>
               <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-claude-deep">
-                Inicia el {FECHA_INICIO}
+                Inicia en {FECHA_INICIO}
               </span>
             </div>
             <span className="shrink-0 rotate-3 rounded-md border border-terminal-green/40 bg-terminal-green/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.15em] text-terminal-green">
@@ -1345,7 +1344,7 @@ export default function ClaudeCodePage() {
             </div>
             <p className="text-xs leading-relaxed text-white/50">
               Más de {certCount ?? 176} desarrolladores ya llevaron el curso de
-              Claude Code. Sé parte de la cohorte que inicia el {FECHA_INICIO}.
+              Claude Code. Sé parte de la cohorte que inicia en {FECHA_INICIO}.
             </p>
           </div>
 
@@ -1404,7 +1403,7 @@ export default function ClaudeCodePage() {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
           <div className="min-w-0">
             <p className="truncate text-xs font-semibold uppercase tracking-[0.1em] text-white/50 sm:text-[10px] sm:tracking-[0.15em] sm:text-white/40">
-              Inicia el {FECHA_INICIO}
+              Inicia en {FECHA_INICIO}
             </p>
             <p className="flex items-baseline gap-2">
               <span className="text-3xl font-bold text-white">
