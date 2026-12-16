@@ -10,7 +10,7 @@ import {
   useScrollReveal,
 } from "@/components/claude-brochure";
 import angeloImage from "@/assets/angelo-devfest.jpg";
-import { Countdown } from "../claude-de-0-a-100/Countdown";
+import { Countdown } from "../claude/Countdown";
 import {
   CIERRE_FUNDADOR,
   CUPOS_TOTALES,

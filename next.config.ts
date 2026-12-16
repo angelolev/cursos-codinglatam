@@ -37,6 +37,18 @@ const nextConfig: NextConfig = {
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production',
   },
+  // "Claude de 0 a 100" pasó de /claude-de-0-a-100 a /claude (y el curso de
+  // Claude Code, que estaba en /claude, ahora vive en /claude-code). La URL
+  // anterior ya circula en anuncios y mensajes, así que redirige a la nueva.
+  async redirects() {
+    return [
+      {
+        source: "/claude-de-0-a-100",
+        destination: "/claude",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

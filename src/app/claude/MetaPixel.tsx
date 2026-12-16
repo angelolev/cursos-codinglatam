@@ -10,7 +10,7 @@ const ADS_PIXEL_ID = "1099535653834248";
 
 type Fbq = (...args: unknown[]) => void;
 
-// Meta Pixel solo para /claude-de-0-a-100: registra la visita (PageView) y
+// Meta Pixel solo para /claude (Claude de 0 a 100): registra la visita (PageView) y
 // cada clic en un enlace de WhatsApp como "Contact" y cada clic al checkout
 // de Hotmart como "InitiateCheckout", para medir cuántas personas que llegan
 // desde los anuncios escriben por WhatsApp o van a pagar.

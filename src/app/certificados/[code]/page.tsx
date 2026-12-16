@@ -166,7 +166,7 @@ export default async function CertificatePage({ params }: { params: Params }) {
             vivo, desde cero.
           </p>
           <Link
-            href="/claude"
+            href="/claude-code"
             className="inline-flex items-center gap-2 px-6 py-3 bg-primary-300 text-white text-sm rounded-md font-medium hover:bg-primary-400 transition-colors"
           >
             Quiero ser parte
