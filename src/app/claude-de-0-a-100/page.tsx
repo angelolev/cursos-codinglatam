@@ -53,12 +53,14 @@ const CONTACTO_WHATSAPP_URL =
   );
 
 // Checkout de Hotmart (tarjeta, cuotas y métodos locales de cada país): es el
-// destino de todos los botones principales. Es el mismo producto que usa
-// /claude-negocios; el precio se fija en el panel de Hotmart. Yape, Plin,
+// destino de todos los botones principales. El precio se fija en el panel
+// de Hotmart. Yape, Plin,
 // transferencia (solo Perú) y el pago en 2 partes siguen yendo por WhatsApp.
 // En el Meta Pixel (layout) los clics a Hotmart cuentan como
 // "InitiateCheckout" y los de WhatsApp como "Contact".
-const CHECKOUT_URL = "https://pay.hotmart.com/T107518538H?checkoutMode=10";
+// "off=816qvirb" es la oferta de Navidad (S/ 399); sin ella Hotmart cobra S/ 499.
+const CHECKOUT_URL =
+  "https://pay.hotmart.com/T107518538H?off=816qvirb&checkoutMode=10";
 const CHECKOUT_NOTE =
   "Pago seguro con Hotmart desde cualquier país · Tarjeta, cuotas y métodos locales";
 
