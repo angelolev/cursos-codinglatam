@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Check,
   ArrowRight,
+  BadgeCheck,
   Video,
   CalendarDays,
   Download,
@@ -28,7 +29,7 @@ import {
   CLFlag,
   useScrollReveal,
 } from "@/components/claude-brochure";
-import angeloImage from "@/assets/angelo.jpeg";
+import angeloCertificadoImage from "@/assets/angelo-certificado.jpg";
 import yapeImage from "@/assets/yape.svg";
 import plinImage from "@/assets/plin.svg";
 import yapeQR from "@/assets/yape-qr.jpeg";
@@ -560,21 +561,41 @@ export default function ClaudeDe0a100Page() {
           </p>
 
           {/* Quién enseña, desde el primer vistazo */}
-          <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-[#3d3d3d] bg-[#1e1e1e] py-1.5 pl-1.5 pr-4 text-left">
-            <Image
-              src={angeloImage}
-              alt="Angelo Leva"
-              width={40}
-              height={40}
-              className="h-10 w-10 rounded-full object-cover"
-            />
-            <p className="text-sm text-[#b5b5b5]">
-              Te enseño yo,{" "}
-              <strong className="text-white">Angelo Leva</strong>
-              <span className="block text-xs text-[#d97757]">
-                Certificado por Anthropic
+          <div className="mb-8 inline-flex items-center gap-3 sm:gap-4 rounded-full border border-[#d97757]/40 bg-[#1e1e1e] py-2 pl-2 pr-5 sm:pr-7 text-left shadow-[0_0_40px_-12px_rgba(217,119,87,0.45)]">
+            <span className="relative shrink-0">
+              <Image
+                src={angeloCertificadoImage}
+                alt="Angelo Leva"
+                width={64}
+                height={64}
+                className="h-14 w-14 sm:h-16 sm:w-16 rounded-full object-cover ring-2 ring-[#d97757]/70"
+              />
+              {/* Chispa de Claude como sello sobre la foto */}
+              <span className="absolute -bottom-0.5 -right-0.5 flex h-6 w-6 items-center justify-center rounded-full border-2 border-[#1e1e1e] bg-[#262626]">
+                <Image
+                  src={claudeSpark}
+                  alt=""
+                  aria-hidden
+                  width={16}
+                  height={16}
+                  className="h-3.5 w-3.5"
+                />
               </span>
-            </p>
+            </span>
+            <div>
+              <p className="text-base sm:text-lg text-[#b5b5b5] leading-tight">
+                Aprende con{" "}
+                <strong className="text-white">Angelo Leva</strong>
+              </p>
+              <p className="mt-1 flex items-center gap-1.5 text-sm sm:text-base font-semibold text-[#d97757] leading-tight">
+                <BadgeCheck className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
+                {/* En celular se acorta para que entre en una sola línea */}
+                <span className="sm:hidden">Certificado por Anthropic</span>
+                <span className="hidden sm:inline">
+                  Instructor certificado por Anthropic
+                </span>
+              </p>
+            </div>
           </div>
 
           {/* CTAs del hero */}
@@ -1143,7 +1164,7 @@ export default function ClaudeDe0a100Page() {
             <Eyebrow>Quién te guía</Eyebrow>
             <div className="mt-4 flex items-center gap-5">
               <Image
-                src={angeloImage}
+                src={angeloCertificadoImage}
                 alt="Angelo Leva"
                 width={80}
                 height={80}
