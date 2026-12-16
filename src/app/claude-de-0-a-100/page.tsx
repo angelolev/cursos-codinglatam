@@ -59,8 +59,10 @@ const CONTACTO_WHATSAPP_URL =
 // En el Meta Pixel (layout) los clics a Hotmart cuentan como
 // "InitiateCheckout" y los de WhatsApp como "Contact".
 // "off=816qvirb" es la oferta de Navidad (S/ 399); sin ella Hotmart cobra S/ 499.
-const CHECKOUT_URL =
-  "https://pay.hotmart.com/T107518538H?off=816qvirb&checkoutMode=10";
+// Sin "checkoutMode=10" a propósito: ese checkout personalizado muestra el
+// contenido de "Claude para Negocios". Volver a ponerlo solo si se actualiza
+// en el panel de Hotmart.
+const CHECKOUT_URL = "https://pay.hotmart.com/T107518538H?off=816qvirb";
 const CHECKOUT_NOTE =
   "Pago seguro con Hotmart desde cualquier país · Tarjeta, cuotas y métodos locales";
 
