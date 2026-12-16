@@ -11,7 +11,7 @@ const programs = [
     tag: "Equipos técnicos",
     title: "Certificación en Claude Code",
     text: "Programa intensivo para desarrolladores: agentes, flujos de trabajo con IA y buenas prácticas para llevar código a producción.",
-    href: "/claude",
+    href: "/claude-code",
     cta: "Ver programa",
   },
   {
