@@ -22,6 +22,9 @@
 /* Acento de las landings tipo brochure: terracota (Claude) por defecto, sobreescribible
    por página con --accent / --accent-deep (el home usa el dorado de la marca). */
 @theme inline {
+  /* Fuentes cargadas con next/font en app/layout.tsx */
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-fira), ui-monospace, SFMono-Regular, monospace;
   --color-accent: var(--accent);
   --color-accent-deep: var(--accent-deep);
 }

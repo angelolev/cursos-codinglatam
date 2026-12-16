@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { Fira_Code } from "next/font/google";
+import { Fira_Code, Plus_Jakarta_Sans } from "next/font/google";
 import { Navbar } from "@/components/Navbar";
 import PromoBanner from "@/components/PromoBanner";
 import WhastappButton from "@/components/buttons/WhastappButton";
@@ -15,7 +15,14 @@ import JsonLd from "@/components/JsonLd";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-const firaCode = Fira_Code({ subsets: ["latin"] });
+// Tipografía del sitio: Plus Jakarta Sans para textos y títulos, y Fira Code
+// (la de la marca) solo para detalles de código con `font-mono`. Ambas se
+// exponen como variables y Tailwind las usa en globals.css (@theme).
+const sans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
+});
+const mono = Fira_Code({ subsets: ["latin"], variable: "--font-fira" });
 
 export const metadata: Metadata = generateSiteMetadata();
 
@@ -43,7 +50,10 @@ export default async function RootLayout({
   const countryCode = headersList.get("x-vercel-ip-country") ?? undefined;
 
   return (
-    <html lang="es" className="overflow-x-hidden">
+    <html
+      lang="es"
+      className={`overflow-x-hidden ${sans.variable} ${mono.variable}`}
+    >
       <head>
         <JsonLd data={organizationSchema} />
         <Script
@@ -71,7 +81,7 @@ export default async function RootLayout({
         </Script>
       </head>
       <body
-        className={`bg-light-black ${firaCode.className} relative min-h-screen flex flex-col`}
+        className="bg-light-black font-sans relative min-h-screen flex flex-col"
       >
         <SessionProvider session={session}>
           <CurrencyProvider initialCountryCode={countryCode}>
