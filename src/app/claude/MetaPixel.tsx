@@ -10,11 +10,17 @@ const ADS_PIXEL_ID = "1099535653834248";
 
 type Fbq = (...args: unknown[]) => void;
 
-// Meta Pixel solo para /claude (Claude de 0 a 100): registra la visita (PageView) y
+// Meta Pixel de las landings con anuncios (/claude y /lanzalo): registra la visita (PageView) y
 // cada clic en un enlace de WhatsApp como "Contact" y cada clic al checkout
 // de Hotmart como "InitiateCheckout", para medir cuántas personas que llegan
 // desde los anuncios escriben por WhatsApp o van a pagar.
-export function MetaPixel() {
+export function MetaPixel({
+  contentName = "Claude de 0 a 100",
+  value = 399,
+}: {
+  contentName?: string;
+  value?: number;
+}) {
   useEffect(() => {
     function onClick(event: MouseEvent) {
       const target = event.target as Element | null;
@@ -23,15 +29,15 @@ export function MetaPixel() {
       const fbq = (window as unknown as { fbq?: Fbq }).fbq;
       const isCheckout = link.getAttribute("href")?.includes("pay.hotmart.com/");
       fbq?.("track", isCheckout ? "InitiateCheckout" : "Contact", {
-        content_name: "Claude de 0 a 100",
+        content_name: contentName,
         content_category: "Curso en vivo",
-        ...(isCheckout && { value: 399, currency: "PEN" }),
+        ...(isCheckout && { value, currency: "PEN" }),
       });
     }
     document.addEventListener("click", onClick, { capture: true });
     return () =>
       document.removeEventListener("click", onClick, { capture: true });
-  }, []);
+  }, [contentName, value]);
 
   return (
     <>
