@@ -143,7 +143,12 @@ export default function LanzaloPage() {
               <BotonCupo />
               <BotonBrochure />
             </div>
-            <p className="mt-4 text-base text-[#4a4a4a]">
+            {FECHAS && (
+              <p className="mt-6 text-lg font-bold">{mayuscula(FECHAS)}</p>
+            )}
+            <p
+              className={`${FECHAS ? "mt-1" : "mt-4"} text-base text-[#4a4a4a]`}
+            >
               <strong className="text-[#171717]">{soles(PRECIO)}</strong> por
               persona. Claude Pro se paga aparte (US$ 20 al mes).
             </p>
@@ -419,8 +424,8 @@ export default function LanzaloPage() {
               </div>
               {!CHECKOUT_URL && (
                 <p className="mt-4 max-w-[46ch] text-base">
-                  Escríbenos por WhatsApp con tu idea. Te confirmamos la fecha,
-                  el horario y cómo pagar.
+                  Escríbenos por WhatsApp con tu idea. Te confirmamos{" "}
+                  {SE_COORDINA}.
                 </p>
               )}
             </div>
@@ -500,7 +505,7 @@ export default function LanzaloPage() {
             <Pregunta pregunta="¿Cuándo empieza?">
               <p>
                 {FECHA_INICIO
-                  ? `El ${FECHA_INICIO}${HORARIO ? `, de ${HORARIO}` : ""}.`
+                  ? `El ${FECHA_INICIO}. ${HORARIO ? `Las clases son de ${HORARIO}.` : "La hora está por confirmar: escríbenos por WhatsApp y te avisamos."}`
                   : "La fecha y la hora están por confirmar. Escríbenos por WhatsApp y te avisamos apenas se abra la inscripción."}
               </p>
             </Pregunta>
@@ -525,7 +530,8 @@ export default function LanzaloPage() {
           <div className="min-w-0">
             <p className="truncate font-bold">{NOMBRE}, 5 días en vivo</p>
             <p className="truncate text-sm text-[#4a4a4a]">
-              {soles(PRECIO)} por persona
+              {soles(PRECIO)}
+              {FECHAS ? `, ${FECHAS}` : " por persona"}
             </p>
           </div>
           <a
