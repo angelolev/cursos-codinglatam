@@ -13,13 +13,16 @@ export const PRECIO_REGULAR: number | null = null;
 // Condición del precio vigente, ej. "Precio para los primeros 10 cupos".
 export const PRECIO_NOTA: string | null = null;
 
-// Al cambiar de edición se actualizan las dos fechas.
+// Al cambiar de edición se actualizan las dos fechas y DIAS_DEL_MES.
 export const FECHAS: string | null = "del 4 al 8 de enero de 2027";
 export const FECHA_INICIO: string | null = "lunes 4 de enero";
 export const HORARIO: string | null = "6:00 a 8:00 p.m. (hora Perú)";
 // El mismo horario en otros países. Si cambia HORARIO, se actualiza también.
 export const HORARIO_OTROS_PAISES: string | null =
   "Bogotá y Quito, 6:00 a 8:00 p.m. Ciudad de México, 5:00 a 7:00 p.m. Buenos Aires y Santiago, 8:00 a 10:00 p.m.";
+// Los mismos datos para los dibujos del calendario y el reloj (hora en 24 h).
+export const DIAS_DEL_MES: number[] | null = [4, 5, 6, 7, 8];
+export const FRANJA: [number, number] | null = [18, 20];
 export const CUPOS: number | null = 15;
 
 // Link de pago (Hotmart u otro). Mientras sea null, los botones principales

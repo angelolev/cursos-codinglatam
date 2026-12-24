@@ -1,17 +1,53 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, Download, Plus, X } from "lucide-react";
+import {
+  ArrowRight,
+  Award,
+  BriefcaseBusiness,
+  Check,
+  Clock,
+  CloudUpload,
+  Database,
+  Download,
+  GitBranch,
+  KeyRound,
+  Laptop,
+  Layers,
+  Lightbulb,
+  Link2,
+  MessageCircle,
+  Plus,
+  Receipt,
+  Rocket,
+  Store,
+  TrendingUp,
+  Users,
+  Video,
+  Workflow,
+  type LucideIcon,
+} from "lucide-react";
 import angeloImage from "@/assets/angelo-devfest.jpg";
 import { WhatsAppIcon } from "@/components/claude-brochure/primitives";
-import { SemanaDemo } from "./SemanaDemo";
+import { AlVer } from "./AlVer";
+import { Semana } from "./Semana";
 import contenido from "./contenido.json";
+import {
+  Calendario,
+  Cupos,
+  DeIdeaAProducto,
+  ParaQuien,
+  Recorte,
+  Reloj,
+} from "./dibujos";
+import "./lanzalo.css";
 import {
   BROCHURE_URL,
   CHECKOUT_URL,
   CUPOS,
+  DIAS_DEL_MES,
   EXTRAS,
-  FECHA_INICIO,
   FECHAS,
+  FRANJA,
   HORARIO,
   HORARIO_OTROS_PAISES,
   NOMBRE,
@@ -28,8 +64,10 @@ import {
 
 // Landing de "Lánzalo": de una idea a un producto publicado en 5 días.
 // A diferencia de /claude, es una página clara: papel, tinta y el dorado de
-// la marca solo como relleno. Los textos largos viven en ./contenido.json
-// (los comparte el brochure) y los datos de cada edición en ./config.ts.
+// la marca solo como relleno. Se apoya en dibujos (./dibujos.tsx) y textos
+// cortos; la explicación completa va en el brochure. Ambos leen
+// ./contenido.json (los campos "corto" son los de esta página) y los datos de
+// cada edición en ./config.ts.
 
 const CONSULTA_URL = waLink(
   `Hola, tengo una consulta sobre ${NOMBRE} (de idea a producto en 5 días).`,
@@ -40,11 +78,27 @@ const CUPO_URL =
     `Hola, quiero un cupo en ${NOMBRE} (de idea a producto en 5 días). Mi idea es: `,
   );
 
-const DATOS = [
-  { label: "Días", value: "Lunes a viernes, 2 horas al día" },
-  { label: "Fechas", value: FECHAS ? mayuscula(FECHAS) : POR_CONFIRMAR },
-  { label: "Hora", value: HORARIO ?? POR_CONFIRMAR },
-  { label: "Cupos", value: CUPOS ? String(CUPOS) : POR_CONFIRMAR },
+const ICONOS_CABE: LucideIcon[] = [Workflow, Database, Link2, MessageCircle];
+const ICONOS_NO_CABE: LucideIcon[] = [Store, Layers, Receipt, TrendingUp];
+const ICONOS_NECESITAS: LucideIcon[] = [Lightbulb, Laptop, Clock];
+const ICONOS_CUENTAS: LucideIcon[] = [Rocket, CloudUpload, Database, GitBranch];
+const ICONOS_INCLUYE: LucideIcon[] = [Video, Lightbulb, Rocket, KeyRound];
+const ANGELO: { icono: LucideIcon; dato: string; detalle: string }[] = [
+  {
+    icono: Award,
+    dato: "Certificado por Anthropic",
+    detalle: "Claude Certified Associate",
+  },
+  {
+    icono: BriefcaseBusiness,
+    dato: "Ingeniero desde 2016",
+    detalle: "Senior Software Engineer en Tranzact",
+  },
+  {
+    icono: Users,
+    dato: "Más de 500 personas",
+    detalle: "formadas en IA con Coding Latam",
+  },
 ];
 
 // 83rem = los 80rem del navbar más el margen lateral (1.5rem por lado): el
@@ -61,10 +115,10 @@ function BotonCupo({ className = "" }: { className?: string }) {
       href={CUPO_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center justify-center gap-2 rounded-lg bg-[#171717] px-7 py-4 text-lg font-bold text-white transition-colors hover:bg-[#3d3d3d] ${foco} ${className}`}
+      className={`group inline-flex items-center justify-center gap-2 rounded-lg bg-[#171717] px-7 py-4 text-lg font-bold text-white transition hover:bg-[#3d3d3d] active:scale-[0.98] ${foco} ${className}`}
     >
       Quiero mi cupo
-      <ArrowRight className="h-5 w-5" />
+      <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
     </a>
   );
 }
@@ -103,7 +157,7 @@ function Pregunta({
   children: React.ReactNode;
 }) {
   return (
-    <details className="group border-b border-[#171717]/15 py-5 [&_summary::-webkit-details-marker]:hidden">
+    <details className="lz-pregunta group border-b border-[#171717]/15 py-5 [&_summary::-webkit-details-marker]:hidden">
       <summary
         className={`flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold ${foco}`}
       >
@@ -114,6 +168,87 @@ function Pregunta({
         {children}
       </div>
     </details>
+  );
+}
+
+/** Un dato de la edición con su dibujo. En pantalla manda el dibujo. */
+function Dato({
+  nombre,
+  dibujo,
+  children,
+}: {
+  nombre: string;
+  dibujo: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  return (
+    <div>
+      <dt className="sr-only">{nombre}</dt>
+      <dd>
+        {dibujo}
+        <p className="mt-3.5 text-base font-bold">{children}</p>
+      </dd>
+    </div>
+  );
+}
+
+function Alcance({
+  titulo,
+  textos,
+  iconos,
+  tachado = false,
+  className,
+}: {
+  titulo: string;
+  textos: string[];
+  iconos: LucideIcon[];
+  tachado?: boolean;
+  className: string;
+}) {
+  return (
+    <div className={`rounded-3xl p-7 sm:p-10 ${className}`}>
+      <h3 className="text-2xl font-extrabold">{titulo}</h3>
+      <AlVer>
+        <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-9">
+          {textos.map((t, i) => {
+            const Icono = iconos[i];
+            return (
+              <li key={t}>
+                <span className="relative block h-11 w-11">
+                  <Icono
+                    className={`h-11 w-11 ${tachado ? "opacity-45" : ""}`}
+                    strokeWidth={1.75}
+                  />
+                  {tachado && (
+                    <svg
+                      aria-hidden
+                      viewBox="0 0 44 44"
+                      className="absolute inset-0"
+                    >
+                      <path
+                        className="lz-trazo"
+                        style={
+                          {
+                            "--d": `${0.2 + i * 0.15}s`,
+                            "--t": "0.4s",
+                          } as React.CSSProperties
+                        }
+                        pathLength={1}
+                        d="M2 42L42 2"
+                        stroke="#171717"
+                        strokeWidth="4"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  )}
+                </span>
+                <p className="mt-4 text-lg font-bold leading-snug">{t}</p>
+              </li>
+            );
+          })}
+        </ul>
+      </AlVer>
+    </div>
   );
 }
 
@@ -136,48 +271,56 @@ export default function LanzaloPage() {
               </span>{" "}
               de clases en vivo
             </h1>
-            <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-[#4a4a4a]">
-              De lunes a viernes, 2 horas al día, construyes con Claude la
-              primera versión de tu producto y la publicas. Tú traes la idea. No
-              necesitas saber programar.
+            <p className="mt-6 max-w-[42ch] text-xl leading-relaxed text-[#4a4a4a]">
+              Tú traes la idea. La construyes con Claude, 2 horas al día, sin
+              saber programar.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <BotonCupo />
               <BotonBrochure />
             </div>
-            {FECHAS && (
-              <p className="mt-6 text-lg font-bold">{mayuscula(FECHAS)}</p>
-            )}
-            <p
-              className={`${FECHAS ? "mt-1" : "mt-4"} text-base text-[#4a4a4a]`}
-            >
+            <p className="mt-6 text-base text-[#4a4a4a]">
               <strong className="text-[#171717]">{soles(PRECIO)}</strong> por
               persona. Claude Pro se paga aparte (US$ 20 al mes).
             </p>
           </div>
 
-          <div className="min-w-0">
-            <SemanaDemo />
+          <div className="mx-auto w-full min-w-0 max-w-xl lg:max-w-none">
+            <DeIdeaAProducto />
           </div>
         </section>
 
         {/* Datos de la edición */}
         <section
-          aria-label="Fechas y horario"
+          aria-label="Fechas, horario, cupos y precio"
           className="border-y border-[#171717]/15"
         >
           <dl
-            className={`${contenedor} grid grid-cols-2 gap-x-6 gap-y-6 py-8 lg:grid-cols-4`}
+            className={`${contenedor} grid grid-cols-1 gap-x-10 gap-y-9 py-10 min-[480px]:grid-cols-2 lg:grid-cols-[auto_auto_auto_auto] lg:justify-between`}
           >
-            {DATOS.map((d) => (
-              <div key={d.label}>
-                <dt className="text-base text-[#4a4a4a]">{d.label}</dt>
-                <dd className="mt-1 text-lg font-bold leading-snug">
-                  {d.value}
-                </dd>
-              </div>
-            ))}
+            <Dato nombre="Días" dibujo={<Calendario dias={DIAS_DEL_MES} />}>
+              {FECHAS ? mayuscula(FECHAS) : `Fechas: ${POR_CONFIRMAR}`}
+            </Dato>
+            <Dato nombre="Hora" dibujo={<Reloj franja={FRANJA} />}>
+              {HORARIO ?? `Hora: ${POR_CONFIRMAR}`}
+            </Dato>
+            <Dato
+              nombre="Cupos"
+              dibujo={CUPOS ? <Cupos total={CUPOS} /> : null}
+            >
+              {CUPOS ? `${CUPOS} cupos` : `Cupos: ${POR_CONFIRMAR}`}
+            </Dato>
+            <Dato
+              nombre="Precio"
+              dibujo={
+                <span className="flex h-14 items-end text-5xl font-extrabold leading-none tracking-tight">
+                  {soles(PRECIO)}
+                </span>
+              }
+            >
+              Por persona, la semana completa
+            </Dato>
           </dl>
         </section>
 
@@ -188,107 +331,64 @@ export default function LanzaloPage() {
         >
           <h2 className={h2}>Qué haces cada día</h2>
           <p className="mt-4 max-w-[60ch] text-lg text-[#4a4a4a]">
-            Cada clase termina con algo hecho. La del día siguiente empieza
-            desde ahí.
+            El ejemplo: un taller mecánico cansado de que lo llamen para
+            preguntar por cada auto.
           </p>
-          <ol className="mt-12">
-            {contenido.dias.map((d) => (
-              <li
-                key={d.dia}
-                className="grid grid-cols-1 gap-x-10 gap-y-5 border-t border-[#171717]/15 py-9 lg:grid-cols-[11rem_1fr_19rem]"
-              >
-                <p className="text-2xl font-extrabold lg:text-3xl">{d.dia}</p>
-                <div>
-                  <h3 className="text-xl font-bold lg:text-2xl">{d.titulo}</h3>
-                  <ul className="mt-3 max-w-[58ch] list-disc space-y-1.5 pl-5 text-base leading-relaxed text-[#4a4a4a] marker:text-[#171717]/40">
-                    {d.pasos.map((p) => (
-                      <li key={p}>{p}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="self-start rounded-xl bg-white p-5">
-                  <p className="text-sm font-bold text-[#4a4a4a]">
-                    Terminas con
-                  </p>
-                  <p className="mt-1 font-bold leading-snug">{d.resultado}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <Semana />
         </section>
 
         {/* Alcance */}
         <section className="bg-white">
           <div className={`${contenedor} py-20 lg:py-28`}>
-            <h2 className={h2}>Qué entra en una semana y qué no</h2>
+            <h2 className={h2}>Tu idea grande, en su primera versión</h2>
             <p className="mt-4 max-w-[60ch] text-lg text-[#4a4a4a]">
-              Sales con una primera versión pequeña que funciona, para
-              mostrarla, probarla con gente real y decidir qué sigue.
+              El lunes eliges la parte que más importa. Lo demás queda para
+              después.
             </p>
-            <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-2">
-              <div>
-                <h3 className="text-xl font-bold">Sí entra</h3>
-                <ul className="mt-5 space-y-4">
-                  {contenido.cabe.map((t) => (
-                    <li key={t} className="flex items-start gap-3 text-lg">
-                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary-400">
-                        <Check className="h-4 w-4" strokeWidth={3} />
-                      </span>
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold">No entra</h3>
-                <ul className="mt-5 space-y-4">
-                  {contenido.noCabe.map((t) => (
-                    <li
-                      key={t}
-                      className="flex items-start gap-3 text-lg text-[#4a4a4a]"
-                    >
-                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#171717]/[0.07]">
-                        <X className="h-4 w-4" strokeWidth={3} />
-                      </span>
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            <h3 className="mt-20 text-2xl font-extrabold sm:text-3xl">
-              Así se recorta una idea grande
-            </h3>
-            <dl className="mt-6">
-              {contenido.ideas.map((i) => (
-                <div
-                  key={i.idea}
-                  className="grid grid-cols-1 gap-x-8 gap-y-1.5 border-t border-[#171717]/15 py-5 md:grid-cols-[1fr_1.4fr]"
-                >
-                  <dt className="text-lg text-[#4a4a4a]">{i.idea}</dt>
-                  <dd className="flex items-start gap-3 text-lg font-bold">
-                    <ArrowRight className="mt-1 h-5 w-5 shrink-0" />
-                    {i.version}
-                  </dd>
-                </div>
+            <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
+              {contenido.ideas.map((i, n) => (
+                <li key={i.idea}>
+                  <Recorte indice={n} />
+                  <p className="mt-4 text-sm text-[#4a4a4a] sm:text-base">
+                    {i.corto.idea}
+                  </p>
+                  <p className="mt-0.5 text-lg font-extrabold leading-snug text-balance sm:text-xl">
+                    {i.corto.version}
+                  </p>
+                </li>
               ))}
-            </dl>
+            </ul>
+
+            <div className="mt-20 grid grid-cols-1 gap-5 lg:mt-28 lg:grid-cols-2">
+              <Alcance
+                titulo="Entra en la semana"
+                textos={contenido.cabeCorto}
+                iconos={ICONOS_CABE}
+                className="bg-primary-400"
+              />
+              <Alcance
+                titulo="No entra"
+                textos={contenido.noCabeCorto}
+                iconos={ICONOS_NO_CABE}
+                tachado
+                className="bg-[#f6f1e7]"
+              />
+            </div>
           </div>
         </section>
 
         {/* Para quién */}
         <section className={`${contenedor} py-20 lg:py-28`}>
           <h2 className={h2}>Es para ti si…</h2>
-          <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-3">
-            {contenido.paraQuien.map((p) => (
-              <div
-                key={p.titulo}
-                className="border-t-4 border-primary-400 pt-5"
-              >
-                <h3 className="text-xl font-bold">{p.titulo}</h3>
-                <p className="mt-2 text-base leading-relaxed text-[#4a4a4a]">
-                  {p.texto}
+          <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-10">
+            {contenido.paraQuien.map((p, i) => (
+              <div key={p.titulo}>
+                <ParaQuien indice={i} />
+                <h3 className="mt-6 text-xl font-extrabold leading-snug text-balance lg:text-2xl">
+                  {p.titulo}
+                </h3>
+                <p className="mt-2 max-w-[34ch] text-lg text-[#4a4a4a]">
+                  {p.corto}
                 </p>
               </div>
             ))}
@@ -300,46 +400,67 @@ export default function LanzaloPage() {
           id="costos"
           className="scroll-mt-20 border-t border-[#171717]/15"
         >
-          <div
-            className={`${contenedor} grid grid-cols-1 gap-12 py-20 lg:grid-cols-[1fr_1.6fr] lg:py-28`}
-          >
-            <div>
-              <h2 className={h2}>Qué necesitas</h2>
-              <ul className="mt-6 space-y-3">
-                {contenido.necesitas.map((n) => (
-                  <li key={n} className="flex items-start gap-3 text-lg">
-                    <Check className="mt-1 h-5 w-5 shrink-0" strokeWidth={3} />
-                    {n}
+          <div className={`${contenedor} py-20 lg:py-28`}>
+            <h2 className={h2}>Qué necesitas</h2>
+            <ul className="mt-10 grid grid-cols-1 gap-x-10 gap-y-5 md:grid-cols-3">
+              {contenido.necesitasCorto.map((n, i) => {
+                const Icono = ICONOS_NECESITAS[i];
+                return (
+                  <li key={n} className="flex items-center gap-4">
+                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-white">
+                      <Icono className="h-7 w-7" />
+                    </span>
+                    <span className="text-lg font-bold leading-snug">{n}</span>
                   </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-2xl font-extrabold">
-                Las cuentas que usamos y lo que cuestan
-              </h3>
-              <ul className="mt-5">
-                {contenido.cuentas.map((c) => (
+                );
+              })}
+            </ul>
+
+            <h3 className="mt-16 text-2xl font-extrabold sm:text-3xl">
+              Tus cuentas: solo una es de pago
+            </h3>
+            <ul className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-[1.7fr_1fr_1fr_1fr]">
+              {contenido.cuentas.map((c, i) => {
+                const Icono = ICONOS_CUENTAS[i];
+                const pago = i === 0;
+                return (
                   <li
                     key={c.nombre}
-                    className="grid grid-cols-[1fr_auto] gap-x-6 border-t border-[#171717]/15 py-4"
+                    className={`flex flex-col rounded-2xl p-6 ${pago ? "bg-[#171717] text-white sm:col-span-3 lg:col-span-1" : "bg-white"}`}
                   >
-                    <div>
-                      <p className="text-lg font-bold">{c.nombre}</p>
-                      <p className="mt-0.5 text-base text-[#4a4a4a]">{c.uso}</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="whitespace-nowrap text-lg font-bold">
-                        {c.costo}
-                      </p>
-                      <p className="text-sm text-[#4a4a4a]">{c.nota}</p>
-                    </div>
+                    <Icono
+                      className={`h-8 w-8 ${pago ? "text-primary-400" : ""}`}
+                    />
+                    <p className="mt-5 text-lg font-bold">{c.nombre}</p>
+                    <p
+                      className={`text-base ${pago ? "text-white/75" : "text-[#4a4a4a]"}`}
+                    >
+                      {c.corto}
+                    </p>
+                    <p className="mt-6 flex flex-wrap items-baseline gap-x-2 text-3xl font-extrabold tracking-tight">
+                      {pago ? "US$ 20" : c.costo}
+                      <span
+                        className={`text-base font-semibold tracking-normal ${pago ? "text-white/75" : "text-[#4a4a4a]"}`}
+                      >
+                        {pago ? "al mes, obligatorio" : "plan gratuito"}
+                      </span>
+                    </p>
                   </li>
-                ))}
-              </ul>
-              <p className="border-t border-[#171717]/15 pt-4 text-sm leading-relaxed text-[#4a4a4a]">
-                {contenido.cuentasNota}
-              </p>
+                );
+              })}
+            </ul>
+            <div className="mt-4 max-w-3xl">
+              <Pregunta pregunta="Límites y letra chica de cada plan">
+                <ul className="space-y-2">
+                  {contenido.cuentas.map((c) => (
+                    <li key={c.nombre}>
+                      <strong className="text-[#171717]">{c.nombre}.</strong>{" "}
+                      {c.uso}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-3">{contenido.cuentasNota}</p>
+              </Pregunta>
             </div>
           </div>
         </section>
@@ -358,20 +479,24 @@ export default function LanzaloPage() {
             />
             <div>
               <h2 className={h2}>Te acompaña Angelo Leva</h2>
-              <div className="mt-6 max-w-[62ch] space-y-4 text-lg leading-relaxed text-[#4a4a4a]">
-                <p>
-                  Ingeniero de software desde 2016 y certificado por Anthropic
-                  como Claude Certified Associate. Es Senior Software Engineer
-                  en Tranzact, donde fue pionero en integrar IA al trabajo de
-                  desarrollo.
-                </p>
-                <p>
-                  Con Coding Latam ha formado a más de 500 personas en IA.
-                  También lidera GDG Tacna, la comunidad de desarrolladores del
-                  sur del Perú.
-                </p>
-              </div>
-              <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-base font-bold">
+              <ul className="mt-8 space-y-5">
+                {ANGELO.map(({ icono: Icono, dato, detalle }) => (
+                  <li key={dato} className="flex items-center gap-4">
+                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-primary-400">
+                      <Icono className="h-7 w-7" />
+                    </span>
+                    <span>
+                      <span className="block text-xl font-extrabold leading-snug">
+                        {dato}
+                      </span>
+                      <span className="block text-base text-[#4a4a4a]">
+                        {detalle}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-base font-bold">
                 <a
                   href="https://www.credly.com/badges/e90d057c-84b6-4814-9f23-838bc8071f65"
                   target="_blank"
@@ -405,23 +530,26 @@ export default function LanzaloPage() {
                 <p className="mt-4 text-lg font-bold">{PRECIO_NOTA}</p>
               )}
               <p className="mt-5 max-w-[46ch] text-lg">
-                En soles peruanos, por la semana completa. No incluye tu cuenta
-                Claude Pro (US$ 20 al mes), que pagas directo a Anthropic.
+                Tu cuenta Claude Pro (US$ 20 al mes) se paga aparte, directo a
+                Anthropic.
               </p>
             </div>
             <div>
-              <ul className="space-y-4">
-                {[...contenido.incluye, ...EXTRAS].map((t) => (
-                  <li
-                    key={t}
-                    className="flex items-start gap-3 text-lg font-semibold"
-                  >
-                    <Check className="mt-1 h-5 w-5 shrink-0" strokeWidth={3} />
-                    {t}
-                  </li>
-                ))}
+              <ul className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
+                {[...contenido.incluyeCorto, ...EXTRAS].map((t, i) => {
+                  const Icono = ICONOS_INCLUYE[i] ?? Check;
+                  return (
+                    <li
+                      key={t}
+                      className="flex items-center gap-3.5 text-lg font-bold leading-snug"
+                    >
+                      <Icono className="h-8 w-8 shrink-0" />
+                      {t}
+                    </li>
+                  );
+                })}
               </ul>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <BotonCupo />
                 <BotonBrochure />
               </div>
@@ -452,46 +580,33 @@ export default function LanzaloPage() {
             </a>
           </div>
           <div className="border-t border-[#171717]/15">
-            <Pregunta pregunta="¿Necesito saber programar?">
+            <Pregunta pregunta="¿De verdad estará publicado el viernes?">
               <p>
-                No. Claude escribe el código. Tu trabajo es decidir qué se
-                construye, probarlo y explicar qué cambiar, y eso es lo que
-                practicas cada día.
+                Esa es la meta, y por eso construyes una sola función. Depende
+                de que asistas a las cinco clases. Lo que no prometemos son
+                ventas.
               </p>
             </Pregunta>
             <Pregunta pregunta="¿Y si mi idea no está clara?">
               <p>
-                Trae el problema que quieres resolver. El lunes lo dedicamos a
-                recortarlo hasta que quepa en una semana.
-              </p>
-            </Pregunta>
-            <Pregunta pregunta="¿De verdad estará publicado el viernes?">
-              <p>
-                Esa es la meta, y por eso elegimos una sola función y publicamos
-                una versión de prueba desde el jueves. Depende de que asistas a
-                las cinco clases y te pongas al día si te atrasas. Lo que no
-                prometemos son ventas.
+                Trae el problema que quieres resolver. El lunes lo recortamos
+                hasta que quepa en una semana.
               </p>
             </Pregunta>
             <Pregunta pregunta="¿Será una app para descargar?">
               <p>
-                Será una aplicación web: se abre con un enlace desde cualquier
-                celular o computadora. No se publica en App Store ni en Google
-                Play.
-              </p>
-            </Pregunta>
-            <Pregunta pregunta="¿Qué más tengo que pagar?">
-              <p>
-                Tu cuenta Claude Pro, US$ 20 al mes. Las demás cuentas empiezan
-                con un plan gratuito, y un dominio propio es opcional.
+                No. Se abre con un enlace, desde cualquier celular o
+                computadora.
               </p>
             </Pregunta>
             <Pregunta pregunta="¿De quién es lo que construyo?">
-              <p>
-                Tuyo. Las cuentas y el código quedan a tu nombre, así que puedes
-                seguir mejorándolo cuando termine la semana.
-              </p>
+              <p>Tuyo. Las cuentas y el código quedan a tu nombre.</p>
             </Pregunta>
+            {HORARIO && HORARIO_OTROS_PAISES && (
+              <Pregunta pregunta="¿A qué hora es fuera de Perú?">
+                <p>{HORARIO_OTROS_PAISES}</p>
+              </Pregunta>
+            )}
             <Pregunta pregunta="¿En qué se diferencia de Claude de 0 a 100?">
               <p>
                 <Link
@@ -500,20 +615,9 @@ export default function LanzaloPage() {
                 >
                   Claude de 0 a 100
                 </Link>{" "}
-                te enseña en 4 semanas a usar Claude en tu trabajo: correos,
-                documentos, diseño y automatización. {NOMBRE} es una semana
-                dedicada a una sola cosa, construir y publicar tu producto.
+                te enseña en 4 semanas a usar Claude en tu trabajo. {NOMBRE} es
+                una semana para construir y publicar tu producto.
               </p>
-            </Pregunta>
-            <Pregunta pregunta="¿Cuándo empieza y a qué hora es?">
-              <p>
-                {FECHA_INICIO
-                  ? `El ${FECHA_INICIO}. ${HORARIO ? `Las clases son de ${HORARIO}.` : "La hora está por confirmar: escríbenos por WhatsApp y te avisamos."}`
-                  : "La fecha y la hora están por confirmar. Escríbenos por WhatsApp y te avisamos apenas se abra la inscripción."}
-              </p>
-              {HORARIO && HORARIO_OTROS_PAISES && (
-                <p className="mt-3">{HORARIO_OTROS_PAISES}</p>
-              )}
             </Pregunta>
           </div>
         </section>

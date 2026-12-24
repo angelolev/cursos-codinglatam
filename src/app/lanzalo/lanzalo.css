@@ -1,0 +1,173 @@
+/* Movimiento de /lanzalo. Reglas de la casa:
+   - El estado final es el del HTML: cada animación solo define su punto de
+     partida, así que sin animación (o sin JS) todo se ve completo.
+   - Solo se animan dibujos, nunca los textos de la página.
+   - AlVer.tsx las deja en espera hasta que el dibujo entra en pantalla.
+   - Con "reducir movimiento" activado no se anima nada. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .lz-trazo,
+  .lz-aparece,
+  .lz-sube,
+  .lz-entra,
+  .lz-llena,
+  .lz-reloj,
+  .lz-gira,
+  .lz-se-va,
+  .lz-queda,
+  .lz-cursor,
+  .lz-clic {
+    animation-delay: var(--d, 0s);
+    animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Un trazo que se dibuja. Requiere pathLength={1}. */
+  .lz-trazo {
+    animation-name: lz-trazo;
+    animation-duration: var(--t, 0.8s);
+    animation-timing-function: var(--curva, ease-in-out);
+  }
+  .lz-aparece {
+    animation-name: lz-aparece;
+    animation-duration: 0.5s;
+    transform-origin: center;
+  }
+  .lz-sube {
+    animation-name: lz-sube;
+    animation-duration: 0.55s;
+  }
+  .lz-entra {
+    animation-name: lz-entra;
+    animation-duration: 0.55s;
+  }
+  .lz-llena {
+    animation-name: lz-llena;
+    animation-duration: var(--t, 0.6s);
+    transform-origin: left;
+  }
+  .lz-reloj {
+    animation-name: lz-reloj;
+    animation-duration: 1.2s;
+  }
+  .lz-gira {
+    animation-name: lz-gira;
+    animation-duration: 1.6s;
+    transform-origin: center;
+  }
+  .lz-se-va {
+    animation-name: lz-se-va;
+    animation-duration: 0.7s;
+  }
+  .lz-queda {
+    animation-name: lz-queda;
+    animation-duration: 0.8s;
+  }
+  .lz-cursor {
+    animation-name: lz-cursor;
+    animation-duration: 0.9s;
+  }
+  .lz-clic {
+    animation-name: lz-clic;
+    animation-duration: 0.35s;
+    transform-origin: center;
+  }
+
+  /* Las respuestas se despliegan en vez de saltar (donde el navegador puede). */
+  @supports (interpolate-size: allow-keywords) {
+    .lz-pregunta {
+      interpolate-size: allow-keywords;
+    }
+    .lz-pregunta::details-content {
+      block-size: 0;
+      overflow: hidden;
+      transition:
+        block-size 0.3s ease,
+        content-visibility 0.3s allow-discrete;
+    }
+    .lz-pregunta[open]::details-content {
+      block-size: auto;
+    }
+  }
+}
+
+/* En SVG el origen de las transformaciones es el propio elemento. */
+svg .lz-aparece,
+svg .lz-llena,
+svg .lz-gira,
+svg .lz-clic {
+  transform-box: fill-box;
+}
+
+@keyframes lz-trazo {
+  from {
+    stroke-dasharray: 1 1.1;
+    stroke-dashoffset: 1.02;
+  }
+  to {
+    stroke-dasharray: 1 1.1;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes lz-aparece {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+@keyframes lz-sube {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes lz-entra {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+@keyframes lz-llena {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes lz-reloj {
+  from {
+    stroke-dasharray: 0 12;
+  }
+}
+@keyframes lz-gira {
+  from {
+    transform: rotate(-270deg);
+  }
+}
+/* Recorte de una idea: lo que sobra empieza sólido y se apaga. */
+@keyframes lz-se-va {
+  from {
+    background-color: #171717;
+    border-color: #171717;
+    color: #fff;
+  }
+}
+@keyframes lz-queda {
+  0% {
+    background-color: #171717;
+    color: #fff;
+    transform: scale(1);
+  }
+  55% {
+    transform: scale(1.16);
+  }
+}
+@keyframes lz-cursor {
+  from {
+    opacity: 0;
+    transform: translate(150px, 60px);
+  }
+}
+@keyframes lz-clic {
+  50% {
+    transform: scale(0.94);
+  }
+}
