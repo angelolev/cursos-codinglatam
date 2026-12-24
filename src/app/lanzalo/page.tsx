@@ -29,16 +29,10 @@ import {
 import angeloImage from "@/assets/angelo-devfest.jpg";
 import { WhatsAppIcon } from "@/components/claude-brochure/primitives";
 import { AlVer } from "./AlVer";
+import { ClaseAClase } from "./ClaseAClase";
 import { Semana } from "./Semana";
 import contenido from "./contenido.json";
-import {
-  Calendario,
-  Cupos,
-  DeIdeaAProducto,
-  ParaQuien,
-  Recorte,
-  Reloj,
-} from "./dibujos";
+import { Calendario, Cupos, ParaQuien, Recorte, Reloj } from "./dibujos";
 import "./lanzalo.css";
 import {
   BROCHURE_URL,
@@ -286,12 +280,9 @@ export default function LanzaloPage() {
             </p>
           </div>
 
-          <AlVer
-            asoma={0.35}
-            className="mx-auto w-full min-w-0 max-w-xl lg:max-w-none"
-          >
-            <DeIdeaAProducto />
-          </AlVer>
+          <div className="mx-auto w-full min-w-0 max-w-xl lg:max-w-none">
+            <ClaseAClase />
+          </div>
         </section>
 
         {/* Datos de la edición */}
@@ -332,10 +323,10 @@ export default function LanzaloPage() {
           id="temario"
           className={`${contenedor} scroll-mt-20 py-20 lg:py-28`}
         >
-          <h2 className={h2}>Qué haces cada día</h2>
+          <h2 className={h2}>Qué haces en cada clase</h2>
           <p className="mt-4 max-w-[60ch] text-lg text-[#4a4a4a]">
-            El ejemplo: un taller mecánico cansado de que lo llamen para
-            preguntar por cada auto.
+            El mismo ejemplo de arriba: Carmen vende tortas y quiere dejar de
+            perder pedidos. Tú lo haces con tu propia idea.
           </p>
           <Semana />
         </section>
