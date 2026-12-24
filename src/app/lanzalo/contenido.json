@@ -8,7 +8,11 @@
         "Decides la única función que tendrá esta primera versión",
         "Escribes el plan con Claude y dejas listas tus cuentas"
       ],
-      "resultado": "Una página que dice qué hace tu producto, para quién es y qué queda para después"
+      "resultado": "Una página que dice qué hace tu producto, para quién es y qué queda para después",
+      "corto": {
+        "claves": ["Para quién es", "Una sola función", "El plan con Claude"],
+        "resultado": "Tu plan en una página"
+      }
     },
     {
       "dia": "Martes",
@@ -18,7 +22,11 @@
         "Ajustas textos, colores y botones conversando",
         "Compruebas que se lea y se use bien en el celular"
       ],
-      "resultado": "Tu producto se puede recorrer en tu computadora, con datos de ejemplo"
+      "resultado": "Tu producto se puede recorrer en tu computadora, con datos de ejemplo",
+      "corto": {
+        "claves": ["Tus pantallas", "Textos y colores", "Vista en el celular"],
+        "resultado": "Pantallas que ya puedes recorrer"
+      }
     },
     {
       "dia": "Miércoles",
@@ -28,7 +36,11 @@
         "Terminas la función principal de principio a fin",
         "Aprendes a explicarle un error a Claude para que lo corrija"
       ],
-      "resultado": "La función principal trabaja con datos reales"
+      "resultado": "La función principal trabaja con datos reales",
+      "corto": {
+        "claves": ["Base de datos", "Función completa", "Corregir errores"],
+        "resultado": "Tu función principal, con datos reales"
+      }
     },
     {
       "dia": "Jueves",
@@ -38,7 +50,15 @@
         "Corriges lo que no se entiende o falla",
         "Revisas quién puede ver y cambiar cada dato"
       ],
-      "resultado": "Otra persona ya lo usó y tú corregiste lo que encontró"
+      "resultado": "Otra persona ya lo usó y tú corregiste lo que encontró",
+      "corto": {
+        "claves": [
+          "Versión de prueba",
+          "Corregir lo que falla",
+          "Quién ve cada dato"
+        ],
+        "resultado": "Un producto que otra persona ya usó"
+      }
     },
     {
       "dia": "Viernes",
@@ -48,7 +68,15 @@
         "Agregas cómo contactarte o pagarte, si vas a vender",
         "Lo presentas al grupo y ordenas tus próximos cambios"
       ],
-      "resultado": "Un enlace público que funciona y que puedes compartir ese mismo día"
+      "resultado": "Un enlace público que funciona y que puedes compartir ese mismo día",
+      "corto": {
+        "claves": [
+          "Publicar en internet",
+          "Contacto o pago",
+          "Presentarlo al grupo"
+        ],
+        "resultado": "Un enlace público para compartir"
+      }
     }
   ],
   "cabe": [
@@ -66,33 +94,52 @@
   "ideas": [
     {
       "idea": "Una plataforma de clases particulares",
-      "version": "La página de un profesor, con sus horarios y un formulario para pedir clase"
+      "version": "La página de un profesor, con sus horarios y un formulario para pedir clase",
+      "corto": {
+        "idea": "Plataforma de clases",
+        "version": "Horarios y pedir una clase"
+      }
     },
     {
       "idea": "Un sistema para controlar todo mi negocio",
-      "version": "El registro de ventas del día, con el total al cierre"
+      "version": "El registro de ventas del día, con el total al cierre",
+      "corto": {
+        "idea": "Sistema para todo mi negocio",
+        "version": "Registro de ventas del día"
+      }
     },
     {
       "idea": "Un marketplace de alquiler de herramientas",
-      "version": "Una lista de herramientas que dice cuáles están libres y deja pedirlas"
+      "version": "Una lista de herramientas que dice cuáles están libres y deja pedirlas",
+      "corto": {
+        "idea": "Marketplace de herramientas",
+        "version": "Ver cuáles están libres y pedirlas"
+      }
     },
     {
       "idea": "Una comunidad para dueños de mascotas",
-      "version": "Un directorio de veterinarias por distrito donde la gente sugiere nuevas"
+      "version": "Un directorio de veterinarias por distrito donde la gente sugiere nuevas",
+      "corto": {
+        "idea": "Comunidad de mascotas",
+        "version": "Directorio de veterinarias"
+      }
     }
   ],
   "paraQuien": [
     {
       "titulo": "Tienes una idea dando vueltas",
-      "texto": "La has contado muchas veces y todavía no existe. Aquí le pones fecha."
+      "texto": "La has contado muchas veces y todavía no existe. Aquí le pones fecha.",
+      "corto": "Aquí le pones fecha."
     },
     {
       "titulo": "Tienes un negocio con un problema repetido",
-      "texto": "Algo que hoy resuelves con llamadas, cuadernos o un Excel, y que podría ser una herramienta propia."
+      "texto": "Algo que hoy resuelves con llamadas, cuadernos o un Excel, y que podría ser una herramienta propia.",
+      "corto": "Hoy lo resuelves con llamadas, cuadernos o Excel."
     },
     {
       "titulo": "Nunca has programado",
-      "texto": "Claude escribe el código. Tú decides qué se construye, lo pruebas y pides los cambios."
+      "texto": "Claude escribe el código. Tú decides qué se construye, lo pruebas y pides los cambios.",
+      "corto": "Claude escribe el código. Tú decides y pruebas."
     }
   ],
   "necesitas": [
@@ -105,25 +152,29 @@
       "nombre": "Claude Pro",
       "uso": "Construir tu producto. Incluye Claude Code; el plan gratuito no.",
       "costo": "US$ 20 al mes",
-      "nota": "Obligatorio"
+      "nota": "Obligatorio",
+      "corto": "Construye tu producto"
     },
     {
       "nombre": "Netlify",
       "uso": "Publicarlo en internet. Trae 300 créditos al mes y cada publicación usa 15.",
       "costo": "US$ 0",
-      "nota": "Plan gratuito"
+      "nota": "Plan gratuito",
+      "corto": "Lo publica en internet"
     },
     {
       "nombre": "Supabase",
       "uso": "Guardar los datos. Pausa los proyectos gratuitos tras una semana sin uso.",
       "costo": "US$ 0",
-      "nota": "Plan gratuito"
+      "nota": "Plan gratuito",
+      "corto": "Guarda los datos"
     },
     {
       "nombre": "GitHub",
       "uso": "Guardar una copia de tu código.",
       "costo": "US$ 0",
-      "nota": "Plan gratuito"
+      "nota": "Plan gratuito",
+      "corto": "Guarda tu código"
     }
   ],
   "cuentasNota": "Precios oficiales revisados el 23 de diciembre de 2026. Claude puede sumar impuestos según tu país. Un dominio propio es opcional y se paga aparte. Si tu producto crece, los planes de pago de cada servicio corren por tu cuenta.",
@@ -131,5 +182,28 @@
     "5 clases en vivo por videollamada, 10 horas en total",
     "Práctica guiada sobre tu propia idea, no sobre un ejercicio de ejemplo",
     "Tu primera versión publicada, con las cuentas y el código a tu nombre"
+  ],
+  "cabeCorto": [
+    "Una función completa",
+    "Datos que se guardan",
+    "Un enlace público",
+    "WhatsApp o enlace de pago"
+  ],
+  "noCabeCorto": [
+    "App Store y Google Play",
+    "Muchas funciones a la vez",
+    "Pagos automáticos y facturas",
+    "Ventas garantizadas"
+  ],
+  "necesitasCorto": [
+    "Una idea, aunque esté verde",
+    "Computadora con Windows o macOS",
+    "Dos horas al día e internet"
+  ],
+  "incluyeCorto": [
+    "5 clases en vivo, 10 horas",
+    "Práctica sobre tu propia idea",
+    "Tu primera versión publicada",
+    "Cuentas y código a tu nombre"
   ]
 }
