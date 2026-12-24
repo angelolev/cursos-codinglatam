@@ -47,7 +47,9 @@ const DATOS = [
   { label: "Cupos", value: CUPOS ? String(CUPOS) : POR_CONFIRMAR },
 ];
 
-const contenedor = "mx-auto w-full max-w-7xl px-4 sm:px-6 xl:px-0";
+// 83rem = los 80rem del navbar más el margen lateral (1.5rem por lado): el
+// contenido queda alineado con el logo y nunca toca el borde de la pantalla.
+const contenedor = "mx-auto w-full max-w-[83rem] px-4 sm:px-6";
 const h2 =
   "text-3xl font-extrabold leading-[1.1] tracking-tight text-balance sm:text-4xl lg:text-5xl";
 const foco =
