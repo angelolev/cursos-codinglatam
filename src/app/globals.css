@@ -229,10 +229,4 @@ body::before {
   body:has(#mobile-price-bar) #whatsapp-float {
     bottom: 5.5rem;
   }
-
-  /* El footer comparte z-index con <main>, que contiene la barra: sin esto
-     se pinta encima de ella al llegar al final de la página. */
-  body:has(#mobile-price-bar) > footer {
-    z-index: 0;
-  }
 }
