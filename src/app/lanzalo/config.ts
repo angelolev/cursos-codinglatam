@@ -13,7 +13,9 @@ export const PRECIO_REGULAR: number | null = null;
 // Condición del precio vigente, ej. "Precio para los primeros 10 cupos".
 export const PRECIO_NOTA: string | null = null;
 
-export const FECHA_INICIO: string | null = null; // ej. "lunes 8 de febrero"
+// Al cambiar de edición se actualizan las dos fechas.
+export const FECHAS: string | null = "del 4 al 8 de enero de 2027";
+export const FECHA_INICIO: string | null = "lunes 4 de enero";
 export const HORARIO: string | null = null; // ej. "8:00 a 10:00 p.m. (hora Perú)"
 export const CUPOS: number | null = null; // ej. 15
 
@@ -30,6 +32,18 @@ export const WHATSAPP_VISIBLE = "+51 964 225 808";
 export const BROCHURE_URL = "/brochures/lanzalo.pdf";
 
 export const POR_CONFIRMAR = "Por confirmar";
+
+// Lo que se coordina por WhatsApp mientras falten datos o link de pago.
+export const SE_COORDINA = [
+  !FECHAS && "la fecha",
+  !HORARIO && "el horario",
+  "cómo pagar",
+]
+  .filter(Boolean)
+  .join(", ")
+  .replace(/, ([^,]*)$/, " y $1");
+
+export const mayuscula = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
 export const soles = (monto: number) => `S/ ${monto}`;
 

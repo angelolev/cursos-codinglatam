@@ -11,13 +11,16 @@ import {
   CUPOS,
   EXTRAS,
   FECHA_INICIO,
+  FECHAS,
   HORARIO,
   NOMBRE,
   POR_CONFIRMAR,
   PRECIO,
   PRECIO_NOTA,
   PRECIO_REGULAR,
+  SE_COORDINA,
   WHATSAPP_VISIBLE,
+  mayuscula,
   soles,
   waLink,
 } from "./config";
@@ -38,7 +41,7 @@ const CUPO_URL =
 
 const DATOS = [
   { label: "Días", value: "Lunes a viernes, 2 horas al día" },
-  { label: "Inicio", value: FECHA_INICIO ?? POR_CONFIRMAR },
+  { label: "Fechas", value: FECHAS ? mayuscula(FECHAS) : POR_CONFIRMAR },
   { label: "Hora", value: HORARIO ?? POR_CONFIRMAR },
   { label: "Cupos", value: CUPOS ? String(CUPOS) : POR_CONFIRMAR },
 ];
