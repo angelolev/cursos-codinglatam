@@ -382,7 +382,7 @@ const trazo = {
 /** La idea que da vueltas: un foco con su órbita. */
 function IdeaDandoVueltas() {
   return (
-    <svg aria-hidden viewBox="0 0 160 120" className="h-32 w-auto">
+    <svg aria-hidden viewBox="26 0 108 120" className="h-32 w-auto">
       <g className="lz-gira" style={m(0.1)}>
         <circle
           cx="80"
@@ -408,7 +408,7 @@ function IdeaDandoVueltas() {
 /** El problema repetido: teléfono y cuaderno en un ciclo. */
 function ProblemaRepetido() {
   return (
-    <svg aria-hidden viewBox="0 0 160 120" className="h-32 w-auto">
+    <svg aria-hidden viewBox="10 0 144 120" className="h-32 w-auto">
       <rect
         x="14"
         y="32"
@@ -471,7 +471,7 @@ function ProblemaRepetido() {
 /** Tú lo dices, Claude lo escribe: del mensaje a la pantalla. */
 function TuLoDices() {
   return (
-    <svg aria-hidden viewBox="0 0 160 120" className="h-32 w-auto">
+    <svg aria-hidden viewBox="8 0 146 120" className="h-32 w-auto">
       <path
         d="M20 10h64a10 10 0 0 1 10 10v22a10 10 0 0 1-10 10H40L26 64V52h-6a10 10 0 0 1-10-10V20a10 10 0 0 1 10-10z"
         {...trazo}
