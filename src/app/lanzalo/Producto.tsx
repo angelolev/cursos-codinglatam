@@ -246,7 +246,7 @@ function Tienda({ clase }: { clase: number }) {
         ) : (
           <>
             <Check className="h-4 w-4 shrink-0" strokeWidth={3} />
-            Pedido guardado: Chocolate, sábado
+            Guardado: Chocolate, sábado
           </>
         )}
       </p>
