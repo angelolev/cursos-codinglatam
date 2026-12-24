@@ -39,7 +39,11 @@ export const CLASES = [
   },
 ];
 
-const d = (retraso: number) => ({ "--d": `${retraso}s` }) as CSSProperties;
+const d = (retraso: number, fondo?: string) =>
+  ({
+    "--d": `${retraso}s`,
+    ...(fondo && { "--fondo": fondo }),
+  }) as CSSProperties;
 
 const TORTAS = [
   { nombre: "Chocolate", masa: "#6b4230", crema: "#3f251a" },
@@ -151,7 +155,13 @@ function Tienda({ clase }: { clase: number }) {
           return (
             <div
               key={t.nombre}
-              style={boceto ? d(0.3 + i * 0.2) : pide && suya ? d(0.7) : {}}
+              style={
+                boceto
+                  ? d(0.3 + i * 0.2)
+                  : pide && suya
+                    ? d(0.7, "#f6f1e7")
+                    : {}
+              }
               className={`flex flex-col items-center rounded-lg border-2 pb-1.5 pt-2.5 ${
                 suya
                   ? `border-[#171717] bg-primary-100 ${pide ? "lz-elige" : ""}`
@@ -192,7 +202,7 @@ function Tienda({ clase }: { clase: number }) {
             style={prueba ? d(1.9) : undefined}
           >
             <p className="mb-1 flex items-center gap-1.5 text-xs font-bold text-[#4a4a4a]">
-              ¿Para cuántos?
+              ¿Cuántos?
               {prueba && (
                 <span className="rounded bg-[#171717] px-1.5 py-px text-[0.65rem] text-white">
                   Nuevo
@@ -219,7 +229,7 @@ function Tienda({ clase }: { clase: number }) {
 
       {/* Lo que ve Carmen */}
       <p
-        className={`flex h-10 items-center gap-2 rounded-lg px-3 text-sm font-bold ${
+        className={`flex h-10 items-center gap-2 rounded-lg px-3 text-[0.8rem] font-bold leading-tight sm:text-sm ${
           boceto
             ? "lz-sube border-2 border-dashed border-[#171717]/20 text-[#6b6b6b]"
             : `bg-primary-400 ${pide ? "lz-sube" : lista ? "lz-aparece" : ""}`

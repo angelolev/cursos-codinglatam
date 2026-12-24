@@ -162,8 +162,8 @@ svg .lz-clic {
 /* Una opción que se marca, y una tarjeta que pasa de boceto a color. */
 @keyframes lz-elige {
   from {
-    background-color: transparent;
-    border-color: rgb(23 23 23 / 0.15);
+    background-color: var(--fondo, transparent);
+    border-color: var(--fondo, rgb(23 23 23 / 0.15));
   }
 }
 @keyframes lz-boceto {

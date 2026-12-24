@@ -47,7 +47,7 @@ function Ventana({ clase }: { clase: number }) {
           <p className="text-sm font-bold text-primary-400">
             Le escribes a Claude
           </p>
-          <p className="mt-0.5 min-h-[2.75em] text-base font-semibold leading-snug">
+          <p className="mt-0.5 flex min-h-[2.75em] items-center text-base font-semibold leading-snug">
             {CLASES[clase].mensaje}
           </p>
         </div>
