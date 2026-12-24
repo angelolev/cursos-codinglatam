@@ -1,0 +1,135 @@
+{
+  "dias": [
+    {
+      "dia": "Lunes",
+      "titulo": "Recortas tu idea a lo esencial",
+      "pasos": [
+        "Eliges a quién le sirve y qué problema le resuelve",
+        "Decides la única función que tendrá esta primera versión",
+        "Escribes el plan con Claude y dejas listas tus cuentas"
+      ],
+      "resultado": "Una página que dice qué hace tu producto, para quién es y qué queda para después"
+    },
+    {
+      "dia": "Martes",
+      "titulo": "Le das forma en pantalla",
+      "pasos": [
+        "Le describes a Claude cada pantalla y la ves aparecer",
+        "Ajustas textos, colores y botones conversando",
+        "Compruebas que se lea y se use bien en el celular"
+      ],
+      "resultado": "Tu producto se puede recorrer en tu computadora, con datos de ejemplo"
+    },
+    {
+      "dia": "Miércoles",
+      "titulo": "Haces que funcione de verdad",
+      "pasos": [
+        "Conectas una base de datos para que la información se guarde",
+        "Terminas la función principal de principio a fin",
+        "Aprendes a explicarle un error a Claude para que lo corrija"
+      ],
+      "resultado": "La función principal trabaja con datos reales"
+    },
+    {
+      "dia": "Jueves",
+      "titulo": "Lo prueba alguien que no eres tú",
+      "pasos": [
+        "Publicas una versión de prueba y la compartes con una persona",
+        "Corriges lo que no se entiende o falla",
+        "Revisas quién puede ver y cambiar cada dato"
+      ],
+      "resultado": "Otra persona ya lo usó y tú corregiste lo que encontró"
+    },
+    {
+      "dia": "Viernes",
+      "titulo": "Lo publicas y lo muestras",
+      "pasos": [
+        "Publicas la versión final en internet",
+        "Agregas cómo contactarte o pagarte, si vas a vender",
+        "Lo presentas al grupo y ordenas tus próximos cambios"
+      ],
+      "resultado": "Un enlace público que funciona y que puedes compartir ese mismo día"
+    }
+  ],
+  "cabe": [
+    "Una función principal que funciona completa",
+    "Datos que se guardan de un día para otro",
+    "Un enlace público que abre en celular y computadora",
+    "Un botón de WhatsApp o tu enlace de pago"
+  ],
+  "noCabe": [
+    "Una app para descargar de App Store o Google Play",
+    "Muchas funciones a la vez, como una plataforma ya madura",
+    "Pagos automáticos, facturación o integraciones complejas",
+    "Ventas garantizadas: te llevas el producto, y venderlo es el siguiente trabajo"
+  ],
+  "ideas": [
+    {
+      "idea": "Una plataforma de clases particulares",
+      "version": "La página de un profesor, con sus horarios y un formulario para pedir clase"
+    },
+    {
+      "idea": "Un sistema para controlar todo mi negocio",
+      "version": "El registro de ventas del día, con el total al cierre"
+    },
+    {
+      "idea": "Un marketplace de alquiler de herramientas",
+      "version": "Una lista de herramientas que dice cuáles están libres y deja pedirlas"
+    },
+    {
+      "idea": "Una comunidad para dueños de mascotas",
+      "version": "Un directorio de veterinarias por distrito donde la gente sugiere nuevas"
+    }
+  ],
+  "paraQuien": [
+    {
+      "titulo": "Tienes una idea dando vueltas",
+      "texto": "La has contado muchas veces y todavía no existe. Aquí le pones fecha."
+    },
+    {
+      "titulo": "Tienes un negocio con un problema repetido",
+      "texto": "Algo que hoy resuelves con llamadas, cuadernos o un Excel, y que podría ser una herramienta propia."
+    },
+    {
+      "titulo": "Nunca has programado",
+      "texto": "Claude escribe el código. Tú decides qué se construye, lo pruebas y pides los cambios."
+    }
+  ],
+  "necesitas": [
+    "Una idea, aunque todavía esté verde",
+    "Una computadora con Windows o macOS y buena conexión a internet",
+    "Dos horas al día, de lunes a viernes"
+  ],
+  "cuentas": [
+    {
+      "nombre": "Claude Pro",
+      "uso": "Construir tu producto. Incluye Claude Code; el plan gratuito no.",
+      "costo": "US$ 20 al mes",
+      "nota": "Obligatorio"
+    },
+    {
+      "nombre": "Netlify",
+      "uso": "Publicarlo en internet. Trae 300 créditos al mes y cada publicación usa 15.",
+      "costo": "US$ 0",
+      "nota": "Plan gratuito"
+    },
+    {
+      "nombre": "Supabase",
+      "uso": "Guardar los datos. Pausa los proyectos gratuitos tras una semana sin uso.",
+      "costo": "US$ 0",
+      "nota": "Plan gratuito"
+    },
+    {
+      "nombre": "GitHub",
+      "uso": "Guardar una copia de tu código.",
+      "costo": "US$ 0",
+      "nota": "Plan gratuito"
+    }
+  ],
+  "cuentasNota": "Precios oficiales revisados el 23 de diciembre de 2026. Claude puede sumar impuestos según tu país. Un dominio propio es opcional y se paga aparte. Si tu producto crece, los planes de pago de cada servicio corren por tu cuenta.",
+  "incluye": [
+    "5 clases en vivo por videollamada, 10 horas en total",
+    "Práctica guiada sobre tu propia idea, no sobre un ejercicio de ejemplo",
+    "Tu primera versión publicada, con las cuentas y el código a tu nombre"
+  ]
+}

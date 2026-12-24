@@ -1,0 +1,37 @@
+// Datos de "Lánzalo" que cambian con cada edición. Los leen la página, los
+// meta tags (layout.tsx) y la imagen para compartir (opengraph-image.tsx).
+// Para abrir una fecha o cambiar el precio se edita solo este archivo.
+//
+// Lo que está en `null` se muestra en la página como "Por confirmar".
+
+export const NOMBRE = "Lánzalo";
+
+// Precio por persona en soles. PRECIO_REGULAR es opcional: si se llena, el
+// precio regular sale tachado al lado del vigente.
+export const PRECIO = 129;
+export const PRECIO_REGULAR: number | null = null;
+// Condición del precio vigente, ej. "Precio para los primeros 10 cupos".
+export const PRECIO_NOTA: string | null = null;
+
+export const FECHA_INICIO: string | null = null; // ej. "lunes 8 de febrero"
+export const HORARIO: string | null = null; // ej. "8:00 a 10:00 p.m. (hora Perú)"
+export const CUPOS: number | null = null; // ej. 15
+
+// Link de pago (Hotmart u otro). Mientras sea null, los botones principales
+// abren WhatsApp.
+export const CHECKOUT_URL: string | null = null;
+
+// Extras de la inscripción por definir. Lo que se agregue aquí aparece en
+// "Qué incluye", ej. "Clases grabadas", "Grupo privado de WhatsApp".
+export const EXTRAS: string[] = [];
+
+export const WHATSAPP_NUMERO = "51964225808";
+export const WHATSAPP_VISIBLE = "+51 964 225 808";
+export const BROCHURE_URL = "/brochures/lanzalo.pdf";
+
+export const POR_CONFIRMAR = "Por confirmar";
+
+export const soles = (monto: number) => `S/ ${monto}`;
+
+export const waLink = (mensaje: string) =>
+  `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)}`;

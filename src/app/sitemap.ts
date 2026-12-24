@@ -24,6 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/en-vivo",
     "/repositorios",
     "/claude",
+    "/lanzalo",
     "/claude-code",
     "/claude-no-programadores",
     "/claude-no-programadores-curso",
