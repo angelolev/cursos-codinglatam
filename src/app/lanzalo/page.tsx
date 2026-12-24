@@ -43,7 +43,7 @@ const DATOS = [
   { label: "Cupos", value: CUPOS ? String(CUPOS) : POR_CONFIRMAR },
 ];
 
-const contenedor = "mx-auto w-full max-w-6xl px-4 sm:px-6";
+const contenedor = "mx-auto w-full max-w-7xl px-4 sm:px-6 xl:px-0";
 const h2 =
   "text-3xl font-extrabold leading-[1.1] tracking-tight text-balance sm:text-4xl lg:text-5xl";
 const foco =
@@ -122,9 +122,9 @@ export default function LanzaloPage() {
           <p className="text-lg font-bold">
             {NOMBRE}, programa en vivo con Claude
           </p>
-          <h1 className="mt-4 text-[2.6rem] font-extrabold leading-[1.05] tracking-tight text-balance sm:text-6xl">
+          <h1 className="mt-4 text-[2.6rem] font-extrabold leading-[1.1] tracking-tight text-balance sm:text-6xl xl:text-7xl xl:leading-[1.1]">
             Lleva tu idea a internet en{" "}
-            <span className="whitespace-nowrap rounded-md bg-primary-400 box-decoration-clone px-2">
+            <span className="inline-block whitespace-nowrap rounded-md bg-primary-400 px-2 pb-[0.06em] leading-none">
               5 días
             </span>{" "}
             de clases en vivo
