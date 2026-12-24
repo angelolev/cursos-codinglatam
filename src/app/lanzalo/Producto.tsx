@@ -202,7 +202,7 @@ function Tienda({ clase }: { clase: number }) {
             style={prueba ? d(1.9) : undefined}
           >
             <p className="mb-1 flex items-center gap-1.5 text-xs font-bold text-[#4a4a4a]">
-              ¿Cuántos?
+              Personas
               {prueba && (
                 <span className="rounded bg-[#171717] px-1.5 py-px text-[0.65rem] text-white">
                   Nuevo

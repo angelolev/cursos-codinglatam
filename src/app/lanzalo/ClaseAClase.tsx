@@ -155,7 +155,7 @@ export function ClaseAClase() {
           <p
             aria-hidden
             style={{ "--d": "0.5s" } as CSSProperties}
-            className="lz-aparece absolute -bottom-5 -right-3 flex items-center gap-2 rounded-full bg-primary-400 px-5 py-3 text-lg font-extrabold sm:-right-6"
+            className="lz-aparece absolute -bottom-7 -right-3 flex items-center gap-2 rounded-full border-[3px] border-[#171717] bg-primary-400 px-5 py-2.5 text-lg font-extrabold sm:-right-6"
           >
             <Check className="h-5 w-5" strokeWidth={3.5} />
             Publicado
