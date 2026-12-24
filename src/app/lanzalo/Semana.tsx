@@ -222,7 +222,7 @@ export function Semana() {
   }, []);
 
   return (
-    <div className="mt-10 grid grid-cols-1 gap-x-16 lg:mt-0 lg:grid-cols-2 xl:gap-x-24">
+    <div className="mt-10 grid grid-cols-1 gap-x-16 lg:mt-14 lg:grid-cols-2 xl:gap-x-24">
       <ol>
         {contenido.dias.map((x, i) => (
           <li
@@ -230,7 +230,7 @@ export function Semana() {
             ref={(el) => {
               items.current[i] = el;
             }}
-            className="relative pb-14 pl-10 last:pb-0 sm:pl-14 lg:flex lg:min-h-[62vh] lg:flex-col lg:justify-center lg:pb-0"
+            className="relative pb-14 pl-10 last:pb-0 sm:pl-14 lg:flex lg:min-h-[min(62vh,31rem)] lg:flex-col lg:justify-center lg:pb-0"
           >
             {/* Línea de la semana: se pinta conforme avanzan los días */}
             <span

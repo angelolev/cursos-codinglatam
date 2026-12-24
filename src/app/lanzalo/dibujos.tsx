@@ -193,12 +193,12 @@ export function DeIdeaAProducto() {
 /** Lunes a viernes como una fila de calendario; sin fechas, muestra las letras. */
 export function Calendario({ dias }: { dias: number[] | null }) {
   return (
-    <div aria-hidden className="flex h-14 items-end gap-1.5">
+    <div aria-hidden className="flex h-14 items-end gap-1 sm:gap-1.5">
       {["L", "M", "M", "J", "V"].map((letra, i) => (
         <span
           key={i}
           style={m(0.1 + i * 0.12)}
-          className="lz-aparece flex h-14 w-9 flex-col items-center justify-center rounded-lg bg-primary-400 font-extrabold leading-none sm:w-10"
+          className="lz-aparece flex h-14 w-[1.8rem] flex-col items-center justify-center rounded-lg bg-primary-400 font-extrabold leading-none sm:w-10"
         >
           <span className="mb-1.5 text-xs font-bold">{letra}</span>
           {dias && <span className="text-xl">{dias[i]}</span>}
@@ -257,15 +257,15 @@ export function Cupos({ total }: { total: number }) {
   return (
     <div
       aria-hidden
-      className="grid h-14 w-fit content-center gap-x-2 gap-y-1.5"
+      className="grid h-14 w-fit content-center gap-x-1.5 gap-y-1.5"
       style={{
-        gridTemplateColumns: `repeat(${Math.ceil(total / 2)}, 0.95rem)`,
+        gridTemplateColumns: `repeat(${Math.ceil(total / 2)}, 0.875rem)`,
       }}
     >
       {Array.from({ length: total }, (_, i) => (
         <svg
           key={i}
-          viewBox="0 0 16 24"
+          viewBox="0 0 16 25"
           className="lz-aparece h-6"
           style={m(0.2 + i * 0.05)}
           fill={TINTA}

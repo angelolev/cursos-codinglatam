@@ -271,7 +271,7 @@ export default function LanzaloPage() {
               </span>{" "}
               de clases en vivo
             </h1>
-            <p className="mt-6 max-w-[42ch] text-xl leading-relaxed text-[#4a4a4a]">
+            <p className="mt-6 max-w-[42ch] text-pretty text-xl leading-relaxed text-[#4a4a4a]">
               Tú traes la idea. La construyes con Claude, 2 horas al día, sin
               saber programar.
             </p>
@@ -297,7 +297,7 @@ export default function LanzaloPage() {
           className="border-y border-[#171717]/15"
         >
           <dl
-            className={`${contenedor} grid grid-cols-1 gap-x-10 gap-y-9 py-10 min-[480px]:grid-cols-2 lg:grid-cols-[auto_auto_auto_auto] lg:justify-between`}
+            className={`${contenedor} grid grid-cols-2 gap-x-5 gap-y-9 py-10 sm:gap-x-10 lg:grid-cols-[auto_auto_auto_auto] lg:justify-between`}
           >
             <Dato nombre="Días" dibujo={<Calendario dias={DIAS_DEL_MES} />}>
               {FECHAS ? mayuscula(FECHAS) : `Fechas: ${POR_CONFIRMAR}`}
@@ -314,7 +314,7 @@ export default function LanzaloPage() {
             <Dato
               nombre="Precio"
               dibujo={
-                <span className="flex h-14 items-end text-5xl font-extrabold leading-none tracking-tight">
+                <span className="flex h-14 items-end text-[2.5rem] sm:text-5xl font-extrabold leading-none tracking-tight">
                   {soles(PRECIO)}
                 </span>
               }
@@ -426,21 +426,25 @@ export default function LanzaloPage() {
                 return (
                   <li
                     key={c.nombre}
-                    className={`flex flex-col rounded-2xl p-6 ${pago ? "bg-[#171717] text-white sm:col-span-3 lg:col-span-1" : "bg-white"}`}
+                    className={`rounded-2xl p-6 ${pago ? "bg-[#171717] text-white sm:col-span-3 lg:col-span-1" : "bg-white max-sm:grid max-sm:grid-cols-[auto_1fr_auto] max-sm:items-center max-sm:gap-x-4 max-sm:p-5"}`}
                   >
                     <Icono
                       className={`h-8 w-8 ${pago ? "text-primary-400" : ""}`}
                     />
-                    <p className="mt-5 text-lg font-bold">{c.nombre}</p>
+                    <div className={pago ? "mt-5" : "sm:mt-5"}>
+                      <p className="text-lg font-bold">{c.nombre}</p>
+                      <p
+                        className={`text-base ${pago ? "text-white/75" : "text-[#4a4a4a]"}`}
+                      >
+                        {c.corto}
+                      </p>
+                    </div>
                     <p
-                      className={`text-base ${pago ? "text-white/75" : "text-[#4a4a4a]"}`}
+                      className={`flex flex-wrap items-baseline gap-x-2 font-extrabold tracking-tight ${pago ? "mt-6 text-4xl" : "text-2xl max-sm:flex-col max-sm:items-end sm:mt-6 sm:text-3xl"}`}
                     >
-                      {c.corto}
-                    </p>
-                    <p className="mt-6 flex flex-wrap items-baseline gap-x-2 text-3xl font-extrabold tracking-tight">
                       {pago ? "US$ 20" : c.costo}
                       <span
-                        className={`text-base font-semibold tracking-normal ${pago ? "text-white/75" : "text-[#4a4a4a]"}`}
+                        className={`font-semibold tracking-normal ${pago ? "text-base text-white/75" : "text-sm text-[#4a4a4a] sm:text-base"}`}
                       >
                         {pago ? "al mes, obligatorio" : "plan gratuito"}
                       </span>
