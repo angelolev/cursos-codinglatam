@@ -531,7 +531,9 @@ export default function LanzaloPage() {
             <p className="truncate font-bold">{NOMBRE}, 5 días en vivo</p>
             <p className="truncate text-sm text-[#4a4a4a]">
               {soles(PRECIO)}
-              {FECHAS ? `, ${FECHAS}` : " por persona"}
+              {FECHAS
+                ? `, ${FECHAS.replace(/ de \d{4}$/, "")}`
+                : " por persona"}
             </p>
           </div>
           <a
