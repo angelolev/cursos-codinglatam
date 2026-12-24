@@ -16,8 +16,11 @@ export const PRECIO_NOTA: string | null = null;
 // Al cambiar de edición se actualizan las dos fechas.
 export const FECHAS: string | null = "del 4 al 8 de enero de 2027";
 export const FECHA_INICIO: string | null = "lunes 4 de enero";
-export const HORARIO: string | null = null; // ej. "8:00 a 10:00 p.m. (hora Perú)"
-export const CUPOS: number | null = null; // ej. 15
+export const HORARIO: string | null = "6:00 a 8:00 p.m. (hora Perú)";
+// El mismo horario en otros países. Si cambia HORARIO, se actualiza también.
+export const HORARIO_OTROS_PAISES: string | null =
+  "Bogotá y Quito, 6:00 a 8:00 p.m. Ciudad de México, 5:00 a 7:00 p.m. Buenos Aires y Santiago, 8:00 a 10:00 p.m.";
+export const CUPOS: number | null = 15;
 
 // Link de pago (Hotmart u otro). Mientras sea null, los botones principales
 // abren WhatsApp.

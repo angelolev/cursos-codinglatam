@@ -13,6 +13,7 @@ import {
   FECHA_INICIO,
   FECHAS,
   HORARIO,
+  HORARIO_OTROS_PAISES,
   NOMBRE,
   POR_CONFIRMAR,
   PRECIO,
@@ -502,12 +503,15 @@ export default function LanzaloPage() {
                 dedicada a una sola cosa, construir y publicar tu producto.
               </p>
             </Pregunta>
-            <Pregunta pregunta="¿Cuándo empieza?">
+            <Pregunta pregunta="¿Cuándo empieza y a qué hora es?">
               <p>
                 {FECHA_INICIO
                   ? `El ${FECHA_INICIO}. ${HORARIO ? `Las clases son de ${HORARIO}.` : "La hora está por confirmar: escríbenos por WhatsApp y te avisamos."}`
                   : "La fecha y la hora están por confirmar. Escríbenos por WhatsApp y te avisamos apenas se abra la inscripción."}
               </p>
+              {HORARIO && HORARIO_OTROS_PAISES && (
+                <p className="mt-3">{HORARIO_OTROS_PAISES}</p>
+              )}
             </Pregunta>
           </div>
         </section>
