@@ -57,6 +57,12 @@ export function DeIdeaAProducto() {
       fontWeight="700"
       fill={TINTA}
     >
+      <path
+        className="lz-aparece"
+        style={m(3.2)}
+        fill="#fff"
+        d="M558 228V516a24 24 0 0 1-24 24H64a24 24 0 0 1-24-24V252a24 24 0 0 1 24-24z"
+      />
       <g
         fill="none"
         stroke={TINTA}
@@ -80,7 +86,6 @@ export function DeIdeaAProducto() {
           className="lz-trazo"
           style={m(2.6, 1)}
           pathLength={1}
-          fill="#fff"
           d="M558 228V516a24 24 0 0 1-24 24H64a24 24 0 0 1-24-24V252a24 24 0 0 1 24-24H558"
         />
       </g>
@@ -120,7 +125,14 @@ export function DeIdeaAProducto() {
             rx="5.5"
             fill={ORO}
           />
-          <text x={76 + i * 150} y="409" fontSize="18" fontWeight="600">
+          <text
+            className="lz-sube"
+            style={m(3.75 + i * 0.25)}
+            x={76 + i * 150}
+            y="409"
+            fontSize="18"
+            fontWeight="600"
+          >
             {e}
           </text>
         </g>

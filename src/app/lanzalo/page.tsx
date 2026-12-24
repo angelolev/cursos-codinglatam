@@ -286,9 +286,12 @@ export default function LanzaloPage() {
             </p>
           </div>
 
-          <div className="mx-auto w-full min-w-0 max-w-xl lg:max-w-none">
+          <AlVer
+            asoma={0.35}
+            className="mx-auto w-full min-w-0 max-w-xl lg:max-w-none"
+          >
             <DeIdeaAProducto />
-          </div>
+          </AlVer>
         </section>
 
         {/* Datos de la edición */}
