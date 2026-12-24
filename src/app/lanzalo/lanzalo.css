@@ -10,12 +10,13 @@
   .lz-aparece,
   .lz-sube,
   .lz-entra,
-  .lz-llena,
   .lz-reloj,
   .lz-gira,
   .lz-se-va,
   .lz-queda,
-  .lz-cursor,
+  .lz-elige,
+  .lz-boceto,
+  .lz-recorre,
   .lz-clic {
     animation-delay: var(--d, 0s);
     animation-fill-mode: both;
@@ -41,11 +42,6 @@
     animation-name: lz-entra;
     animation-duration: 0.55s;
   }
-  .lz-llena {
-    animation-name: lz-llena;
-    animation-duration: var(--t, 0.6s);
-    transform-origin: left;
-  }
   .lz-reloj {
     animation-name: lz-reloj;
     animation-duration: 1.2s;
@@ -63,9 +59,18 @@
     animation-name: lz-queda;
     animation-duration: 0.8s;
   }
-  .lz-cursor {
-    animation-name: lz-cursor;
+  .lz-elige {
+    animation-name: lz-elige;
+    animation-duration: 0.35s;
+  }
+  .lz-boceto {
+    animation-name: lz-boceto;
     animation-duration: 0.9s;
+  }
+  .lz-recorre {
+    animation-name: lz-recorre;
+    animation-duration: 3.4s;
+    animation-timing-function: ease-in-out;
   }
   .lz-clic {
     animation-name: lz-clic;
@@ -93,7 +98,6 @@
 
 /* En SVG el origen de las transformaciones es el propio elemento. */
 svg .lz-aparece,
-svg .lz-llena,
 svg .lz-gira,
 svg .lz-clic {
   transform-box: fill-box;
@@ -127,11 +131,6 @@ svg .lz-clic {
     transform: translateX(28px);
   }
 }
-@keyframes lz-llena {
-  from {
-    transform: scaleX(0);
-  }
-}
 @keyframes lz-reloj {
   from {
     stroke-dasharray: 0 12;
@@ -160,10 +159,51 @@ svg .lz-clic {
     transform: scale(1.16);
   }
 }
-@keyframes lz-cursor {
+/* Una opción que se marca, y una tarjeta que pasa de boceto a color. */
+@keyframes lz-elige {
   from {
+    background-color: var(--fondo, transparent);
+    border-color: var(--fondo, rgb(23 23 23 / 0.15));
+  }
+}
+@keyframes lz-boceto {
+  0%,
+  40% {
+    background-color: transparent;
+    border-color: rgb(23 23 23 / 0.3);
+    border-style: dashed;
+  }
+}
+/* El cursor elige la torta, luego el día y pide. */
+@keyframes lz-recorre {
+  0% {
     opacity: 0;
-    transform: translate(150px, 60px);
+    top: 95%;
+    left: 70%;
+  }
+  8% {
+    opacity: 1;
+  }
+  20%,
+  26% {
+    top: 32%;
+    left: 18%;
+  }
+  42%,
+  48% {
+    top: 60%;
+    left: 24%;
+  }
+  68%,
+  88% {
+    opacity: 1;
+    top: 77%;
+    left: 56%;
+  }
+  100% {
+    opacity: 0;
+    top: 77%;
+    left: 56%;
   }
 }
 @keyframes lz-clic {
