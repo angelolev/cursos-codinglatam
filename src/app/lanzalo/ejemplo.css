@@ -284,6 +284,7 @@
 
 /* Clases 2 y 5: la tienda */
 .tc-tienda {
+  isolation: isolate;
   height: 100%;
   background: var(--crema);
 }
@@ -295,6 +296,7 @@
   padding: 0 calc(var(--u) * 2.6);
 }
 .tc-nav .tc-marca {
+  white-space: nowrap;
   font-size: calc(var(--u) * 1.95);
   color: var(--vino);
 }
@@ -313,7 +315,7 @@
   position: relative;
   display: flex;
   align-items: center;
-  height: calc(var(--u) * 16.4);
+  height: calc(var(--u) * 17.2);
   margin: 0 calc(var(--u) * 1.6);
   padding-left: calc(var(--u) * 2.6);
   border-radius: calc(var(--u) * 1.8);
@@ -324,7 +326,7 @@
   width: calc(var(--u) * 26);
 }
 .tc-portada .tc-marca {
-  font-size: calc(var(--u) * 3.3);
+  font-size: calc(var(--u) * 3.1);
   line-height: 1.08;
 }
 .tc-portada .tc-marca + p {
@@ -728,9 +730,10 @@
     margin: calc(var(--u) * 1) 0 calc(var(--u) * 1.2);
   }
   .tc-enlaces {
-    visibility: hidden;
+    display: none;
   }
   .tc-nav {
+    justify-content: space-between;
     padding: 0 calc(var(--u) * 1.8);
   }
   .tc-portada {
@@ -743,7 +746,10 @@
     width: calc(var(--u) * 17);
   }
   .tc-portada .tc-marca {
-    font-size: calc(var(--u) * 2.9);
+    font-size: calc(var(--u) * 2.7);
+  }
+  .tc-portada .tc-marca + p {
+    margin: calc(var(--u) * 0.7) 0 calc(var(--u) * 1.1);
   }
   .tc-estrella {
     right: calc(var(--u) * -1.4);

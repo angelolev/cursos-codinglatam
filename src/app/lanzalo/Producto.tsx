@@ -173,7 +173,7 @@ function Tienda({ arma = false }: { arma?: boolean }) {
       <div {...paso("tc-portada", 0.35)}>
         <div>
           <p className="tc-marca">Una torta hecha para tu día</p>
-          <p>Horneada en casa, con dos días de anticipación.</p>
+          <p>Horneada en casa, a tu medida.</p>
           <span className="tc-boton tc-boton-claro">Ver tortas</span>
         </div>
         <span
