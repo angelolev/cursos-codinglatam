@@ -9,15 +9,12 @@ import {
   ChevronLeft,
   ChevronRight,
   ClipboardList,
-  Clock,
   House,
   Lock,
-  Package,
   PawPrint,
   Plus,
   Search,
   Store,
-  Syringe,
   Users,
   Wrench,
   type LucideIcon,
@@ -152,7 +149,7 @@ const SEMANA: { dia: string; n: number; clases: Clase[]; libres: number[] }[] =
       n: 11,
       clases: [
         [0, 1, "Mateo", "Fracciones", 0],
-        [2, 2, "Grupo de 5.º", "Repaso", 1],
+        [2, 2, "5.º grado", "Repaso", 1],
       ],
       libres: [1],
     },
@@ -163,7 +160,7 @@ const SEMANA: { dia: string; n: number; clases: Clase[]; libres: number[] }[] =
         [1, 1, "Camila", "Álgebra", 2],
         [3, 1, "Diego", "Geometría", 3],
       ],
-      libres: [0, 4],
+      libres: [0],
     },
     {
       dia: "Mié",
@@ -178,8 +175,8 @@ const SEMANA: { dia: string; n: number; clases: Clase[]; libres: number[] }[] =
       dia: "Jue",
       n: 14,
       clases: [
-        [1, 2, "Grupo de 5.º", "Simulacro", 1],
-        [4, 1, "Camila", "Álgebra", 2],
+        [1, 2, "5.º grado", "Simulacro", 1],
+        [3, 1, "Camila", "Álgebra", 2],
       ],
       libres: [0],
     },
@@ -190,7 +187,7 @@ const SEMANA: { dia: string; n: number; clases: Clase[]; libres: number[] }[] =
         [0, 1, "Diego", "Áreas", 3],
         [2, 1, "Renata", "Porcentajes", 4],
       ],
-      libres: [1, 3],
+      libres: [1, 3, 4],
     },
   ];
 
@@ -204,7 +201,6 @@ function Profesora() {
       menu={[
         [CalendarDays, "Agenda"],
         [Users, "Alumnos"],
-        [Clock, "Horarios"],
       ]}
       celular={
         <>
@@ -233,7 +229,7 @@ function Profesora() {
             ))}
           </div>
           <div className="ng-resumen">
-            <b>Matemática con Andrea</b>
+            <b>Matemática</b>
             <span>Viernes 15, 5:00 p. m.</span>
           </div>
           <p className="ng-boton">Reservar</p>
@@ -291,7 +287,7 @@ function Profesora() {
           <span>
             <Bell />
           </span>
-          Renata reservó el viernes a las 5 p. m.
+          Renata reservó: viernes, 5 p. m.
         </p>
       </div>
     </Sistema>
@@ -332,7 +328,6 @@ function Bodega() {
       menu={[
         [House, "Hoy"],
         [ClipboardList, "Ventas"],
-        [Package, "Productos"],
       ]}
       celular={
         <>
@@ -343,7 +338,7 @@ function Bodega() {
           <div className="ng-cuenta">
             {[
               ["2", "Arroz, 1 kg", "9.00"],
-              ["3", "Leche en tarro", "12.60"],
+              ["3", "Leche, 1 lata", "12.60"],
               ["1", "Huevos, 1 kg", "8.90"],
             ].map(([cant, que, monto], i) => (
               <p key={que} className="lz-sube" style={d(0.9 + i * 0.25)}>
@@ -455,7 +450,6 @@ function Alquiler() {
       menu={[
         [Wrench, "Catálogo"],
         [CalendarCheck, "Reservas"],
-        [Users, "Clientes"],
       ]}
       celular={
         <>
@@ -530,7 +524,6 @@ function Veterinaria() {
       menu={[
         [CalendarDays, "Citas"],
         [PawPrint, "Mascotas"],
-        [Syringe, "Vacunas"],
       ]}
       celular={
         <div className="ng-confirmada">
