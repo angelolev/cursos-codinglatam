@@ -74,13 +74,14 @@ export default async function OpengraphImage() {
           }}
         >
           <div style={{ display: "flex" }}>Que tu equipo use</div>
-          <div style={{ display: "flex", alignItems: "center" }}>
+          <div style={{ display: "flex", alignItems: "center", marginTop: 10 }}>
             la IA
             <span
               style={{
                 backgroundColor: "#ecb033",
                 borderRadius: 14,
-                padding: "0 22px",
+                padding: "0 22px 8px",
+                lineHeight: 1,
                 marginLeft: 24,
               }}
             >
