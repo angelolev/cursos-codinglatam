@@ -258,16 +258,20 @@ export default function LanzaloPage() {
             <p className="text-lg font-bold">
               {NOMBRE}, programa en vivo con Claude
             </p>
-            <h1 className="mt-4 text-[2.6rem] font-extrabold leading-[1.1] tracking-tight text-balance sm:text-6xl xl:text-7xl xl:leading-[1.1]">
-              Lleva tu idea a internet en{" "}
-              <span className="inline-block whitespace-nowrap rounded-md bg-primary-400 px-2 pb-[0.06em] leading-none">
-                5 días
-              </span>{" "}
-              de clases en vivo
+            <h1 className="mt-4 text-[2.3rem] font-extrabold leading-[1.1] tracking-tight sm:text-5xl xl:text-6xl xl:leading-[1.1]">
+              <span className="block text-balance">
+                El lunes lo anotas en un cuaderno.
+              </span>
+              <span className="mt-[0.35em] block text-balance">
+                <span className="inline-block whitespace-nowrap rounded-md bg-primary-400 px-2 pb-[0.06em] leading-none">
+                  El viernes
+                </span>{" "}
+                lo maneja tu propia herramienta.
+              </span>
             </h1>
-            <p className="mt-6 max-w-[42ch] text-pretty text-xl leading-relaxed text-[#4a4a4a]">
-              Tú traes la idea. La construyes con Claude, 2 horas al día, sin
-              saber programar.
+            <p className="mt-6 max-w-[44ch] text-pretty text-xl leading-relaxed text-[#4a4a4a]">
+              Tú traes el problema de tu negocio. En 5 clases en vivo construyes
+              la solución con Claude, sin saber programar.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -513,6 +517,51 @@ export default function LanzaloPage() {
                 </a>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* Testimonios. Son de otros cursos y la página lo dice: al terminar la
+            primera edición, cambiarlos por los de Lánzalo. */}
+        <section className={`${contenedor} py-20 lg:py-28`}>
+          <h2 className={h2}>Ya aprendieron con Angelo</h2>
+          <p className="mt-4 max-w-[60ch] text-lg text-[#4a4a4a]">
+            Son alumnos de otros cursos de Coding Latam. Esta es la primera
+            edición de {NOMBRE}.
+          </p>
+          <div className="mt-10 grid grid-cols-1 items-center gap-10 lg:mt-12 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
+            <div className="relative aspect-video overflow-hidden rounded-2xl bg-[#171717]">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/9HbxKQGKzhM"
+                title="Lo que opinan los alumnos del curso de Claude"
+                className="absolute inset-0 h-full w-full"
+                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                loading="lazy"
+              />
+            </div>
+            <figure>
+              <blockquote className="border-l-4 border-primary-400 pl-6 text-2xl font-extrabold leading-snug text-balance sm:text-3xl sm:leading-snug">
+                “Excelente curso de 6 semanas para aprender a usar Claude Code
+                desde cero.”
+              </blockquote>
+              <figcaption className="mt-6 pl-7">
+                <span className="block text-lg font-bold">
+                  Luis Fernando Ormachea
+                </span>
+                <span className="block text-base text-[#4a4a4a]">
+                  NoSQL Team Lead, curso Claude Code desde Cero
+                </span>
+                <a
+                  href="https://www.linkedin.com/feed/update/urn:li:share:7445646280707604480/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`mt-3 inline-block font-bold underline decoration-primary-400 decoration-4 underline-offset-4 ${foco}`}
+                >
+                  Ver su publicación
+                </a>
+              </figcaption>
+            </figure>
           </div>
         </section>
 

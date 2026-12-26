@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import Image from "next/image";
 import {
   Bell,
   Check,
@@ -7,6 +8,9 @@ import {
   MessageCircle,
   X,
 } from "lucide-react";
+import tortaChocolate from "@/assets/lanzalo/torta-chocolate.webp";
+import tortaFresa from "@/assets/lanzalo/torta-fresa.webp";
+import tortaVainilla from "@/assets/lanzalo/torta-vainilla.webp";
 
 // El ejemplo de la página: Carmen vende tortas por WhatsApp y se le pierden
 // los pedidos. Es siempre la misma ventana, y en cada clase gana algo nuevo.
@@ -45,32 +49,12 @@ const d = (retraso: number, fondo?: string) =>
     ...(fondo && { "--fondo": fondo }),
   }) as CSSProperties;
 
+// Fotos generadas con IA y recortadas; son parte del ejemplo ilustrativo.
 const TORTAS = [
-  { nombre: "Chocolate", masa: "#6b4230", crema: "#3f251a" },
-  { nombre: "Vainilla", masa: "#f0d08c", crema: "#fff6df" },
-  { nombre: "Fresa", masa: "#f3b6ae", crema: "#d9675f" },
+  { nombre: "Chocolate", foto: tortaChocolate },
+  { nombre: "Vainilla", foto: tortaVainilla },
+  { nombre: "Fresa", foto: tortaFresa },
 ];
-
-function Torta({ masa, crema }: { masa: string; crema: string }) {
-  return (
-    <svg viewBox="0 0 64 44" className="h-11 w-auto sm:h-12">
-      <ellipse cx="32" cy="39" rx="29" ry="4" fill="#171717" opacity="0.12" />
-      <path d="M9 18h46v17a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4z" fill={masa} />
-      <path
-        d="M9 20a5 5 0 0 1 5-5h36a5 5 0 0 1 5 5v4c0 5-6 5-6 1 0 6-8 6-8 0 0 4-7 4-7 0 0 7-8 7-8 0 0 4-7 4-7 0 0 5-10 5-10-1z"
-        fill={crema}
-      />
-      <circle cx="32" cy="10" r="4.5" fill="#d23b3b" />
-      <path
-        d="M32 6c1-3 3-4 5-4"
-        fill="none"
-        stroke="#171717"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
 
 function Opcion({
   children,
@@ -162,7 +146,7 @@ function Tienda({ clase }: { clase: number }) {
                     ? d(0.7, "#f6f1e7")
                     : {}
               }
-              className={`flex flex-col items-center rounded-lg border-2 pb-1.5 pt-2.5 ${
+              className={`flex flex-col items-center rounded-lg border-2 pb-1.5 pt-2 ${
                 suya
                   ? `border-[#171717] bg-primary-100 ${pide ? "lz-elige" : ""}`
                   : `border-transparent bg-[#f6f1e7] ${boceto ? "lz-boceto" : ""}`
@@ -172,7 +156,13 @@ function Tienda({ clase }: { clase: number }) {
                 className={boceto ? "lz-aparece" : ""}
                 style={boceto ? d(0.9 + i * 0.2) : undefined}
               >
-                <Torta masa={t.masa} crema={t.crema} />
+                <Image
+                  src={t.foto}
+                  alt=""
+                  sizes="96px"
+                  loading="eager"
+                  className="h-14 w-auto sm:h-[3.75rem]"
+                />
               </span>
               <span className="mt-1 text-xs font-bold sm:text-sm">
                 {t.nombre}
