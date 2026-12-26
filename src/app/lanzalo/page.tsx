@@ -336,8 +336,10 @@ export default function LanzaloPage() {
         {/* Alcance */}
         <section className="bg-white">
           <div className={`${contenedor} py-20 lg:py-28`}>
-            <h2 className={h2}>Tu idea grande, en su primera versión</h2>
-            <p className="mt-4 max-w-[60ch] text-lg text-[#4a4a4a]">
+            <h2 className={`${h2} text-center`}>
+              Tu idea grande, en su primera versión
+            </h2>
+            <p className="mx-auto mt-4 max-w-[60ch] text-balance text-center text-lg text-[#4a4a4a]">
               El lunes eliges la parte que más importa. Lo demás queda para
               después.
             </p>
@@ -375,7 +377,7 @@ export default function LanzaloPage() {
 
         {/* Para quién */}
         <section className={`${contenedor} py-20 lg:py-28`}>
-          <h2 className={h2}>Es para ti si…</h2>
+          <h2 className={`${h2} text-center`}>Es para ti si…</h2>
           <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-10">
             {contenido.paraQuien.map((p, i) => (
               <div
@@ -386,7 +388,7 @@ export default function LanzaloPage() {
                 <h3 className="mt-6 text-xl font-extrabold leading-snug text-balance lg:text-2xl">
                   {p.titulo}
                 </h3>
-                <p className="mt-2 max-w-[34ch] text-lg text-[#4a4a4a]">
+                <p className="mt-2 max-w-[34ch] text-balance text-lg text-[#4a4a4a]">
                   {p.corto}
                 </p>
               </div>

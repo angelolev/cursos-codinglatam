@@ -226,7 +226,11 @@ const trazo = {
 /** La idea que da vueltas: un foco con su órbita. */
 function IdeaDandoVueltas() {
   return (
-    <svg aria-hidden viewBox="26 0 108 120" className="h-32 w-auto">
+    <svg
+      aria-hidden
+      viewBox="26 0 108 120"
+      className="h-32 w-auto overflow-visible"
+    >
       <g className="lz-gira" style={m(0.1)}>
         <circle
           cx="80"
