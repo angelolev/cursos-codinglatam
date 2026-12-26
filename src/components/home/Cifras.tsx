@@ -1,22 +1,8 @@
 import Image from "next/image";
-import Link from "next/link";
-import { unstable_cache } from "next/cache";
 import { AlVer } from "@/app/lanzalo/AlVer";
 import { logos } from "@/components/CompanyLogos";
-import { adminDb } from "@/utils/firebaseAdmin";
-import { PERSONAS_FORMADAS } from "./datos";
-import { contenedor, enlace } from "./estilos";
-
-// Certificados emitidos, contados en la base (se actualiza cada hora). Si la
-// consulta falla, la cifra no se muestra.
-const contarCertificados = unstable_cache(
-  async () => {
-    const snapshot = await adminDb.collection("certificates").count().get();
-    return snapshot.data().count;
-  },
-  ["home-certificados"],
-  { revalidate: 3600 },
-);
+import { CAPACITACIONES, EMPRESAS, PERSONAS_FORMADAS } from "./datos";
+import { contenedor, m } from "./estilos";
 
 // Estos tres vienen sobre un fondo sólido: en silueta serían un rectángulo.
 const CON_FONDO = ["GYS", "IPG Mediabrands", "La Positiva"];
@@ -42,12 +28,7 @@ function Pista({ oculta = false }: { oculta?: boolean }) {
   );
 }
 
-export async function Cifras() {
-  const certificados = await contarCertificados().catch((error) => {
-    console.error("Failed to count certificates:", error);
-    return null;
-  });
-
+export function Cifras() {
   return (
     <section aria-label="Resultados" className="bg-white">
       <div
@@ -59,7 +40,7 @@ export async function Cifras() {
           </AlVer>
           <p className="mt-7 flex flex-wrap items-end gap-x-5 gap-y-2">
             <strong className="text-7xl font-extrabold leading-[0.85] tracking-tight sm:text-8xl">
-              +{PERSONAS_FORMADAS}
+              +{PERSONAS_FORMADAS.toLocaleString("en-US")}
             </strong>
             <span className="text-xl font-bold leading-snug">
               personas formadas en IA.
@@ -70,25 +51,31 @@ export async function Cifras() {
         </div>
 
         <dl className="grid grid-cols-1 content-center gap-9 sm:grid-cols-2 lg:grid-cols-1">
-          {certificados ? (
-            <div className="flex flex-col-reverse">
-              <dt className="mt-2 text-lg">
-                certificados emitidos.{" "}
-                <Link href="/certificados" className={enlace}>
-                  Verifica uno
-                </Link>
-              </dt>
-              <dd className="text-5xl font-extrabold leading-none tracking-tight sm:text-6xl">
-                {certificados}
-              </dd>
-            </div>
-          ) : null}
+          <div className="flex flex-col-reverse">
+            <dt className="mt-3 text-lg">
+              <AlVer>
+                <span aria-hidden className="mb-3 flex flex-wrap gap-1">
+                  {Array.from({ length: CAPACITACIONES }, (_, i) => (
+                    <span
+                      key={i}
+                      style={m(0.2 + i * 0.04)}
+                      className="hm-aparece h-2.5 w-2.5 rounded-[3px] bg-primary-400"
+                    />
+                  ))}
+                </span>
+              </AlVer>
+              capacitaciones en inteligencia artificial dictadas
+            </dt>
+            <dd className="text-6xl font-extrabold leading-none tracking-tight sm:text-7xl">
+              +{CAPACITACIONES}
+            </dd>
+          </div>
           <div className="flex flex-col-reverse">
             <dt className="mt-2 text-lg">
               empresas donde trabajan las personas que formamos
             </dt>
-            <dd className="text-5xl font-extrabold leading-none tracking-tight sm:text-6xl">
-              +20
+            <dd className="text-6xl font-extrabold leading-none tracking-tight sm:text-7xl">
+              +{EMPRESAS}
             </dd>
           </div>
         </dl>

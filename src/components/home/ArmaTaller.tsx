@@ -11,13 +11,14 @@ import { boton, contenedor, enlace, foco, h2 } from "./estilos";
 
 const AREAS = [
   { nombre: "Ventas", en: "del área de Ventas" },
-  { nombre: "Administración", en: "del área de Administración" },
   { nombre: "RR. HH.", en: "del área de RR. HH." },
+  { nombre: "Administración", en: "del área de Administración" },
+  { nombre: "Contabilidad", en: "del área de Contabilidad" },
   { nombre: "Operaciones", en: "del área de Operaciones" },
-  { nombre: "Sistemas", en: "del área de Sistemas" },
+  { nombre: "Desarrollo", en: "del equipo de Desarrollo" },
   { nombre: "Varias áreas", en: "de varias áreas" },
 ];
-const MODALIDADES = ["Virtual", "Presencial", "Por definir"];
+const MODALIDADES = ["Remoto", "Presencial", "Por definir"];
 const SEMANAS = 4;
 const JORNADA = 8;
 
@@ -99,22 +100,22 @@ export function ArmaTaller() {
   const [area, setArea] = useState("Ventas");
   const [personas, setPersonas] = useState(12);
   const [horas, setHoras] = useState(5);
-  const [modalidad, setModalidad] = useState("Virtual");
+  const [modalidad, setModalidad] = useState("Remoto");
 
   const horasAlMes = personas * horas * SEMANAS;
   const jornadas = Math.round(horasAlMes / JORNADA);
   const grupos = Math.ceil(personas / 20);
   const programa =
-    area === "Sistemas"
-      ? "Claude Code para TI, 18 horas"
-      : "Claude para equipos, 8 horas";
+    area === "Desarrollo"
+      ? "Claude Code para desarrollo, 18 horas"
+      : "IA para áreas de negocio, 8 horas";
   const en = AREAS.find((a) => a.nombre === area)?.en;
-  const mensaje = `Hola, vengo de la web de Coding Latam. Quiero un taller para ${personas} personas ${en}${modalidad === "Por definir" ? "" : `, ${modalidad.toLowerCase()}`}. Hoy cada una dedica unas ${horas} ${horas === 1 ? "hora" : "horas"} a la semana a tareas repetitivas. ¿Conversamos?`;
+  const mensaje = `Hola, vengo de la web de Coding Latam. Quiero una capacitación en IA para ${personas} personas ${en}${modalidad === "Por definir" ? "" : `, en modalidad ${modalidad === "Remoto" ? "remota" : "presencial"}`}. Hoy cada una dedica unas ${horas} ${horas === 1 ? "hora" : "horas"} a la semana a tareas repetitivas. ¿Conversamos?`;
 
   return (
     <section id="contacto" className="scroll-mt-16 bg-primary-400">
       <div className={`${contenedor} py-16 lg:py-28`}>
-        <h2 className={h2}>Cuéntanos de tu equipo</h2>
+        <h2 className={h2}>Arma la capacitación de tu equipo</h2>
         <p className="mt-4 max-w-[52ch] text-lg">
           Mueve los controles. Te mostramos cuánto tiempo se va hoy en tareas
           repetitivas y te dejamos el mensaje escrito.
@@ -215,7 +216,7 @@ export function ArmaTaller() {
               de 30 minutos, sin compromiso.
             </p>
             <a
-              href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Taller de IA para mi equipo")}&body=${encodeURIComponent(mensaje)}`}
+              href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Capacitación en IA para mi equipo")}&body=${encodeURIComponent(mensaje)}`}
               className={`text-lg font-bold ${foco}`}
             >
               {CONTACT_EMAIL}

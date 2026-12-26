@@ -1,76 +1,73 @@
 // Textos de la página de inicio. La oferta sale del brochure corporativo 2027;
 // si cambia un formato o una cifra, se edita solo aquí.
 
-export const PERSONAS_FORMADAS = 500;
+// Cifras aproximadas que dio Angelo (diciembre de 2026).
+export const PERSONAS_FORMADAS = 1500;
+export const CAPACITACIONES = 25;
+export const EMPRESAS = 20;
 
-export interface Programa {
-  nombre: string;
-  para: string;
-  /** Horas en vivo; `null` cuando se mide en meses. */
-  horas: number | null;
-  meses?: number;
-  puntos: string[];
-  resultado: string;
-}
+export const CREDLY_URL =
+  "https://www.credly.com/badges/e90d057c-84b6-4814-9f23-838bc8071f65";
 
-export const PROGRAMAS: Programa[] = [
+/** Lo que cada área practica en "IA para áreas de negocio". */
+export const TAREAS: { area: string; aprenden: string[] }[] = [
   {
-    nombre: "Charla ejecutiva",
-    para: "Gerencia y jefaturas, hasta 40 personas",
-    horas: 2,
-    puntos: [
-      "Qué puede hacer hoy la IA y qué no",
-      "Casos de tu sector",
-      "Riesgos, datos y políticas de uso",
+    area: "Ventas",
+    aprenden: [
+      "Armar propuestas con tus precios y tu tono",
+      "Resumir reuniones y dejar listos los próximos pasos",
+      "Dar seguimiento a cada cliente por correo",
     ],
-    resultado: "Una hoja de ruta de adopción a 90 días",
   },
   {
-    nombre: "Claude para equipos",
-    para: "Áreas de negocio, hasta 20 personas por grupo",
-    horas: 8,
-    puntos: [
-      "Redactar, analizar y resumir con Claude",
-      "Proyectos con el contexto de cada área",
-      "Cowork para tareas de varios pasos",
+    area: "RR. HH.",
+    aprenden: [
+      "Escribir perfiles de puesto y avisos",
+      "Preparar la primera semana de quien ingresa",
+      "Responder las dudas frecuentes del personal",
     ],
-    resultado: "Cada persona con su asistente y sus plantillas listas",
   },
   {
-    nombre: "Claude Code para TI",
-    para: "Desarrollo y sistemas, hasta 20 personas por grupo",
-    horas: 18,
-    puntos: [
-      "Trabajo diario con un agente de código",
-      "Especificar antes de pedir: planes y revisiones",
-      "Pruebas, documentación y seguridad",
+    area: "Administración",
+    aprenden: [
+      "Preparar informes para gerencia",
+      "Comparar cotizaciones de proveedores",
+      "Convertir reuniones en acuerdos con responsable",
     ],
-    resultado: "Un flujo de desarrollo con IA aplicado a un proyecto real",
   },
   {
-    nombre: "Acompañamiento",
-    para: "Para equipos que ya se capacitaron",
-    horas: null,
-    meses: 3,
-    puntos: [
-      "Casos prioritarios por área",
-      "Sesiones mensuales de seguimiento",
-      "Guía interna de uso responsable",
+    area: "Contabilidad",
+    aprenden: [
+      "Cruzar facturas con el reporte del sistema",
+      "Revisar hojas de Excel largas y encontrar errores",
+      "Explicar las variaciones del mes en palabras simples",
     ],
-    resultado: "El tiempo ahorrado, medido por área",
+  },
+  {
+    area: "Operaciones",
+    aprenden: [
+      "Escribir procedimientos paso a paso",
+      "Resumir los reportes de cada turno",
+      "Ordenar los pendientes por responsable",
+    ],
   },
 ];
 
 export const PREGUNTAS = [
   {
-    pregunta: "¿Qué pasa con la información de la empresa?",
+    pregunta: "¿Es remoto o presencial?",
     respuesta:
-      "Antes de empezar definimos contigo qué datos nunca se suben a la IA. En el taller, cada persona aprende a revisar lo que entrega Claude antes de usarlo.",
+      "Como prefieras. Las clases son en vivo, por videollamada o en tus oficinas, para equipos de todo el Perú, en horario de oficina o fuera de él.",
   },
   {
     pregunta: "¿Hay que saber programar?",
     respuesta:
-      "No. Si alguien sabe explicar una tarea por escrito, puede seguir el taller. Solo el programa para TI trabaja con código.",
+      "No para el programa de áreas de negocio: si alguien sabe explicar una tarea por escrito, puede seguir el taller. Solo el programa de Claude Code trabaja con código.",
+  },
+  {
+    pregunta: "¿Qué pasa con la información de la empresa?",
+    respuesta:
+      "Antes de empezar definimos contigo qué datos nunca se suben a la IA. En el taller, cada persona aprende a revisar lo que entrega Claude antes de usarlo.",
   },
   {
     pregunta: "¿Qué necesita cada persona?",
@@ -78,13 +75,8 @@ export const PREGUNTAS = [
       "Una computadora con Windows o macOS, internet y una cuenta de Claude, plan Pro o Team. La empresa la contrata directo con Anthropic y te ayudamos a elegir el plan.",
   },
   {
-    pregunta: "¿Es presencial o virtual?",
-    respuesta:
-      "Como prefieras, para equipos de todo el Perú, en horario de oficina o fuera de él.",
-  },
-  {
     pregunta: "¿Entregan certificado y factura?",
     respuesta:
-      "Sí. Cada participante que completa el programa recibe su certificado, y la factura la emite Innodesign E.I.R.L.",
+      "Sí. Cada participante que completa el programa recibe su certificado de Coding Latam, y la factura la emite Innodesign E.I.R.L.",
   },
 ];

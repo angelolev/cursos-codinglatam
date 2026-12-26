@@ -2,12 +2,14 @@
 import { useEffect, useRef, useState } from "react";
 import {
   BookOpen,
+  Braces,
   Check,
   CircleHelp,
   FileSpreadsheet,
   FileText,
   ListTodo,
   Mail,
+  MessageSquareText,
   NotebookPen,
   Pause,
   Play,
@@ -19,7 +21,7 @@ import { foco, m } from "./estilos";
 
 // Portada: el trabajo de un área antes y después. Los papeles que llegan, lo
 // que el equipo le escribe a Claude y lo que queda listo para revisar. Avanza
-// sola por las cuatro áreas una vez; los botones llevan a cualquiera.
+// sola por las cinco áreas una vez; los botones llevan a cualquiera.
 
 interface Area {
   nombre: string;
@@ -150,6 +152,44 @@ function Resumen() {
   );
 }
 
+function Cambio() {
+  const lineas: [number, boolean][] = [
+    [58, false],
+    [82, true],
+    [64, true],
+    [40, false],
+  ];
+  return (
+    <div>
+      <div className="space-y-2.5">
+        {lineas.map(([ancho, nueva], i) => (
+          <div key={i} className="flex items-center gap-3">
+            <span className="w-3 text-lg font-extrabold leading-none">
+              {nueva ? "+" : ""}
+            </span>
+            <span
+              style={{ ...m(R + i * 0.18), width: `${ancho}%` }}
+              className={`hm-crece-x h-3 rounded-full ${nueva ? "bg-primary-400" : "bg-[#171717]/15"}`}
+            />
+          </div>
+        ))}
+      </div>
+      <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-1">
+        {["Plan revisado", "Pruebas en verde"].map((t, i) => (
+          <li
+            key={t}
+            style={m(R + 0.8 + i * 0.2)}
+            className="hm-aparece flex items-center gap-2 text-sm font-bold sm:text-base"
+          >
+            <Check className="h-5 w-5" strokeWidth={3.5} />
+            {t}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 const AREAS: Area[] = [
   {
     nombre: "Ventas",
@@ -163,7 +203,7 @@ const AREAS: Area[] = [
     Resultado: Propuesta,
   },
   {
-    nombre: "Administración",
+    nombre: "Contabilidad",
     llega: [
       { icono: FileText, texto: "Facturas del mes" },
       { icono: FileSpreadsheet, texto: "Reporte del sistema" },
@@ -185,7 +225,7 @@ const AREAS: Area[] = [
     Resultado: Semana,
   },
   {
-    nombre: "Operaciones",
+    nombre: "Administración",
     llega: [
       { icono: ListTodo, texto: "Pendientes" },
       { icono: FileText, texto: "Reportes de turno" },
@@ -194,6 +234,17 @@ const AREAS: Area[] = [
     pide: "Resume la semana para gerencia: qué avanzó, qué está parado y qué no tiene dueño.",
     titulo: "Resumen de la semana",
     Resultado: Resumen,
+  },
+  {
+    nombre: "Desarrollo",
+    llega: [
+      { icono: MessageSquareText, texto: "Pedido del cliente" },
+      { icono: Braces, texto: "Código actual" },
+      { icono: ListTodo, texto: "Reglas del equipo" },
+    ],
+    pide: "Agrega el filtro por fecha al reporte. Muéstrame el plan primero y escribe las pruebas.",
+    titulo: "Cambio con sus pruebas",
+    Resultado: Cambio,
   },
 ];
 const ULTIMA = AREAS.length - 1;
@@ -255,7 +306,7 @@ export function Trabajo() {
       <div
         role="group"
         aria-label="Elige un área"
-        className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"
+        className="flex flex-wrap gap-2"
       >
         {AREAS.map((a, i) => (
           <button

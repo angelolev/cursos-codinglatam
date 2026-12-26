@@ -4,7 +4,7 @@ import { contenedor, h2, m } from "./estilos";
 const ORO = "#ecb033";
 const trazo = {
   fill: "none",
-  stroke: "#fff",
+  stroke: "#171717",
   strokeWidth: 4,
   strokeLinecap: "round",
   strokeLinejoin: "round",
@@ -77,10 +77,10 @@ function Practicar() {
       />
       {[26, 70, 114].map((x, i) => (
         <g key={x} className="hm-sube" style={m(0.1 + i * 0.15)}>
-          <circle cx={x} cy="68" r="8" fill={i === 1 ? ORO : "#fff"} />
+          <circle cx={x} cy="68" r="8" fill={i === 1 ? ORO : "#171717"} />
           <path
             d={`M${x - 16} 96a16 16 0 0 1 32 0z`}
-            fill={i === 1 ? ORO : "#fff"}
+            fill={i === 1 ? ORO : "#171717"}
           />
         </g>
       ))}
@@ -114,24 +114,24 @@ function Acompanar() {
 const PASOS = [
   {
     Dibujo: Conversar,
-    titulo: "Conversamos",
+    titulo: "Entendemos tu caso",
     texto:
       "Media hora para entender cómo trabaja tu equipo y dónde se le va el tiempo.",
   },
   {
     Dibujo: Disenar,
-    titulo: "Preparamos",
+    titulo: "Preparamos tu taller",
     texto: "Armamos los ejercicios con tus documentos y tus casos reales.",
   },
   {
     Dibujo: Practicar,
-    titulo: "Practican",
+    titulo: "Practican en vivo",
     texto:
-      "En el taller, cada persona resuelve una tarea suya de principio a fin.",
+      "Cada persona resuelve una tarea suya de principio a fin, con ayuda del instructor.",
   },
   {
     Dibujo: Acompanar,
-    titulo: "Seguimos",
+    titulo: "Seguimos contigo",
     texto:
       "Revisamos el uso, resolvemos dudas y te entregamos un informe final.",
   },
@@ -139,19 +139,16 @@ const PASOS = [
 
 export function Proceso() {
   return (
-    <section
-      id="proceso"
-      className="scroll-mt-16 bg-[#171717] text-white [&_:focus-visible]:outline-white"
-    >
+    <section id="proceso" className="scroll-mt-16">
       <div className={`${contenedor} py-16 lg:py-28`}>
-        <h2 className={`${h2} max-w-[20ch]`}>
-          Primero tu caso, después la teoría
+        <h2 className={`${h2} max-w-[22ch]`}>
+          Nuestro método: primero tu caso, después la teoría
         </h2>
 
         <ol className="relative mt-14 grid grid-cols-1 gap-14 pl-10 lg:grid-cols-4 lg:gap-8 lg:pl-0 lg:pt-16">
           <li
             aria-hidden
-            className="absolute bottom-0 left-[9px] top-0 w-1 rounded-full bg-white/20 lg:bottom-auto lg:left-0 lg:right-0 lg:top-[9px] lg:h-1 lg:w-auto"
+            className="absolute bottom-0 left-[9px] top-0 w-1 rounded-full bg-[#171717]/15 lg:bottom-auto lg:left-0 lg:right-0 lg:top-[9px] lg:h-1 lg:w-auto"
           >
             <span className="hm-riel block h-full w-full rounded-full bg-primary-400" />
           </li>
@@ -159,13 +156,15 @@ export function Proceso() {
             <li key={titulo} className="relative">
               <span
                 aria-hidden
-                className="absolute -left-10 top-0 h-[22px] w-[22px] rounded-full border-4 border-[#171717] bg-primary-400 lg:-top-16 lg:left-0"
+                className="absolute -left-10 top-0 h-[22px] w-[22px] rounded-full border-4 border-[#f6f1e7] bg-[#171717] lg:-top-16 lg:left-0"
               />
               <AlVer>
                 <Dibujo />
               </AlVer>
               <h3 className="mt-6 text-2xl font-extrabold">{titulo}</h3>
-              <p className="mt-2 max-w-[32ch] text-lg text-white/75">{texto}</p>
+              <p className="mt-2 max-w-[32ch] text-lg text-[#4a4a4a]">
+                {texto}
+              </p>
             </li>
           ))}
         </ol>

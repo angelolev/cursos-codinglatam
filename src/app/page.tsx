@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CalendarDays } from "lucide-react";
+import { ArrowRight, BadgeCheck, CalendarDays } from "lucide-react";
 import { getRecentCourseActivity } from "@/utils/progress";
 import { auth } from "./auth";
 import { generatePageMetadata } from "@/utils/metadata";
@@ -7,12 +7,15 @@ import { generatePageMetadata } from "@/utils/metadata";
 import ContinueLearningServerSide from "@/components/ContinueLearningServerSide";
 import { ArmaTaller } from "@/components/home/ArmaTaller";
 import { Cifras } from "@/components/home/Cifras";
-import { Instructor } from "@/components/home/Instructor";
+import { Certificacion } from "@/components/home/Certificacion";
+import { Modalidad } from "@/components/home/Modalidad";
 import { ParaTi } from "@/components/home/ParaTi";
 import { Preguntas } from "@/components/home/Preguntas";
 import { Proceso } from "@/components/home/Proceso";
 import { Programas } from "@/components/home/Programas";
 import { Resultados } from "@/components/home/Resultados";
+import { Testimonio } from "@/components/home/Testimonio";
+import { Titulo } from "@/components/home/Titulo";
 import { Trabajo } from "@/components/home/Trabajo";
 import { CALENDAR_URL } from "@/components/home/constants";
 import {
@@ -20,6 +23,7 @@ import {
   botonLinea,
   contenedor,
   enlace,
+  foco,
 } from "@/components/home/estilos";
 import "@/components/home/home.css";
 
@@ -29,7 +33,7 @@ export const revalidate = 300; // Revalidate every 5 minutes
 export function generateMetadata() {
   return generatePageMetadata(
     "Capacitación en IA para empresas",
-    "Talleres y cursos de Claude para equipos, presenciales o virtuales en todo el Perú. Cada persona practica con su propio trabajo, sin saber programar.",
+    "Capacitación en Claude para áreas de negocio y equipos de desarrollo, con un instructor certificado por Anthropic. Remota o presencial, en todo el Perú.",
     "/",
   );
 }
@@ -38,6 +42,7 @@ export function generateMetadata() {
 // clara de la misma familia que /lanzalo: papel, tinta y el dorado de la marca
 // solo como relleno. Las cifras se dibujan en unidades que se pueden contar:
 // un punto es una persona, un bloque es una hora.
+// Titulo.tsx muestra un selector de titulares solo en la vista previa.
 export default async function Home() {
   try {
     const session = await auth().catch((err) => {
@@ -70,16 +75,18 @@ export default async function Home() {
           className={`${contenedor} grid grid-cols-1 items-center gap-14 pb-20 pt-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-24 lg:pt-14`}
         >
           <div className="min-w-0">
-            <h1 className="text-[2.6rem] font-extrabold leading-[1.1] tracking-tight text-balance sm:text-6xl xl:text-7xl xl:leading-[1.1]">
-              Tu equipo aprende IA haciendo{" "}
-              <span className="inline-block whitespace-nowrap rounded-md bg-primary-400 px-2 pb-[0.06em] leading-none">
-                su trabajo
-              </span>
-            </h1>
-            <p className="mt-6 max-w-[42ch] text-pretty text-xl leading-relaxed text-[#4a4a4a]">
-              Talleres y cursos de Claude para empresas de todo el Perú. Cada
-              persona practica con sus correos, reportes y documentos, sin saber
-              programar.
+            <a
+              href="#certificacion"
+              className={`mb-6 inline-flex items-center gap-2 rounded-full bg-[#171717] py-2 pl-3 pr-4 text-base font-bold text-white transition-colors hover:bg-[#3d3d3d] ${foco}`}
+            >
+              <BadgeCheck className="h-5 w-5 text-primary-400" />
+              Instructor certificado por Anthropic
+            </a>
+            <Titulo comparar={process.env.VERCEL_ENV === "preview"} />
+            <p className="mt-6 max-w-[44ch] text-pretty text-xl leading-relaxed text-[#4a4a4a]">
+              Capacitación personalizada en Claude para áreas de negocio y
+              equipos de desarrollo. En vivo, remota o presencial, en todo el
+              Perú.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a
@@ -110,17 +117,20 @@ export default async function Home() {
         </section>
 
         <Cifras />
-        <Resultados />
+        <Certificacion />
         <Programas />
+        <Resultados />
         <Proceso />
+        <Modalidad />
         <ArmaTaller />
-        <Instructor />
+        <Testimonio />
         <Preguntas />
         <ParaTi />
 
         <p className={`${contenedor} pb-10 text-sm text-[#4a4a4a]`}>
-          Claude es una marca de Anthropic. Coding Latam (Innodesign E.I.R.L.)
-          es una empresa independiente. Los logos pertenecen a sus dueños.
+          Claude y Claude Partner Network son marcas de Anthropic. Coding Latam
+          (Innodesign E.I.R.L.) es una empresa independiente. Los logos
+          pertenecen a sus dueños.
         </p>
       </main>
     );

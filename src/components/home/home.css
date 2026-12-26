@@ -21,8 +21,8 @@ body:has(.hm-inicio) > nav > div:first-child {
 
 /* Un punto por persona: la cuadrícula define cuántos caben. */
 .hm-puntos {
-  --col: 25;
-  --fil: 20;
+  --col: 50;
+  --fil: 30;
   aspect-ratio: var(--col) / var(--fil);
   background-image: radial-gradient(
     circle closest-side,
@@ -33,8 +33,8 @@ body:has(.hm-inicio) > nav > div:first-child {
 }
 @media (min-width: 40rem) {
   .hm-puntos {
-    --col: 50;
-    --fil: 10;
+    --col: 75;
+    --fil: 20;
   }
 }
 
@@ -166,6 +166,14 @@ body:has(.hm-inicio) > nav > div:first-child {
     }
   }
 
+  .hm-anillo {
+    animation: hm-anillo 48s linear infinite;
+  }
+  .hm-voz {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hm-voz 0.9s ease-in-out infinite alternate;
+  }
   .hm-pista {
     animation: hm-pista 60s linear infinite;
   }
@@ -263,6 +271,16 @@ svg .hm-crece-y {
   }
   to {
     clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes hm-anillo {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes hm-voz {
+  from {
+    transform: scaleY(0.3);
   }
 }
 @keyframes hm-pista {
