@@ -5,7 +5,6 @@ import anthropicWordmark from "@/assets/anthropic-wordmark.png";
 import claudeSpark from "@/assets/claude-spark.png";
 import { CAPACITADAS, CREDLY_URL } from "./datos";
 import { contenedor, foco } from "./estilos";
-import { CON_MARCAS } from "./marcas";
 
 const enlaceClaro = `font-bold underline decoration-primary-400 decoration-4 underline-offset-4 ${foco}`;
 
@@ -59,34 +58,26 @@ export function Certificacion() {
             </div>
 
             <div className="flex flex-col gap-7 rounded-2xl bg-white/[0.07] p-6 sm:flex-row sm:items-center sm:p-8">
-              {CON_MARCAS && (
-                <Image
-                  src={claudeSpark}
-                  alt="Claude"
-                  className="h-20 w-20 shrink-0 sm:h-24 sm:w-24"
-                />
-              )}
+              <Image
+                src={claudeSpark}
+                alt="Claude"
+                className="h-20 w-20 shrink-0 sm:h-24 sm:w-24"
+              />
               <div className="min-w-0 flex-1">
                 <p className="text-xl font-extrabold leading-snug sm:text-2xl">
                   Claude Certified Associate – Foundations
                 </p>
                 <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-lg text-white/80">
                   Certificación oficial emitida por
-                  {CON_MARCAS ? (
-                    <Image
-                      src={anthropicWordmark}
-                      alt="Anthropic"
-                      className="h-4 w-auto"
-                    />
-                  ) : (
-                    " Anthropic"
-                  )}
+                  <Image
+                    src={anthropicWordmark}
+                    alt="Anthropic"
+                    className="h-4 w-auto"
+                  />
                 </p>
-                {CON_MARCAS && (
-                  <p className="mt-2 text-lg text-white/80">
-                    Coding Latam es miembro del Claude Partner Network.
-                  </p>
-                )}
+                <p className="mt-2 text-lg text-white/80">
+                  Coding Latam es miembro del Claude Partner Network.
+                </p>
                 <p className="mt-5 text-lg">
                   <a
                     href={CREDLY_URL}
