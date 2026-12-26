@@ -737,7 +737,7 @@
     padding: 0 calc(var(--u) * 1.8);
   }
   .tc-portada {
-    height: calc(var(--u) * 18);
+    height: calc(var(--u) * 20.6);
     padding-left: calc(var(--u) * 2);
   }
   .tc-portada > div {
@@ -765,7 +765,7 @@
   }
   .tc-pedido {
     grid-template-columns: 1fr;
-    grid-template-rows: calc(var(--u) * 30) 1fr;
+    grid-template-rows: calc(var(--u) * 31.4) 1fr;
   }
   .tc-form {
     padding: calc(var(--u) * 1.6) calc(var(--u) * 1.8);
@@ -799,7 +799,7 @@
   }
   .tc-ventana .tc-cursor {
     left: calc(var(--u) * 32);
-    top: calc(var(--u) * 27.4);
+    top: calc(var(--u) * 28.8);
   }
   .tc-prueba {
     grid-template-columns: calc(var(--u) * 18.5) 1fr;
