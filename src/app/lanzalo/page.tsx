@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
+  BadgeCheck,
   Check,
   Clock,
   Database,
@@ -22,7 +23,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import angeloImage from "@/assets/angelo-devfest.jpg";
-import anthropicWordmark from "@/assets/anthropic-wordmark.png";
 import { WhatsAppIcon } from "@/components/claude-brochure/primitives";
 import { AlVer } from "./AlVer";
 import { ClaseAClase } from "./ClaseAClase";
@@ -523,27 +523,20 @@ export default function LanzaloPage() {
               </div>
             </div>
 
-            {/* Certificación. Los logos señalan quién la emite; la certificación
-                es de Angelo, no del programa, y la tarjeta lo dice. */}
+            {/* Certificación. Solo texto, sin logos: Anthropic pide aprobar antes
+                el uso de sus marcas. Es de Angelo, no del programa. */}
             <div className="relative mt-14 overflow-hidden rounded-3xl bg-[#171717] text-white lg:mt-20">
               <div
                 aria-hidden
-                className="pointer-events-none absolute -left-40 top-1/2 h-[36rem] w-[36rem] -translate-y-1/2 rounded-full bg-[#d97757]/30 blur-[110px] max-lg:left-1/2 max-lg:top-0 max-lg:-translate-x-1/2"
+                className="pointer-events-none absolute -left-40 top-1/2 h-[36rem] w-[36rem] -translate-y-1/2 rounded-full bg-primary-400/25 blur-[110px] max-lg:left-1/2 max-lg:top-0 max-lg:-translate-x-1/2"
               />
               <div className="relative grid grid-cols-1 items-center gap-10 px-6 py-12 sm:px-12 lg:grid-cols-[0.8fr_1fr] lg:gap-16 lg:px-16 lg:py-16">
                 <AlVer>
-                  <div className="flex flex-col items-center gap-9">
-                    <div className="lz-aparece">
-                      <Logo
-                        id="claude"
-                        className="h-36 w-36 drop-shadow-[0_0_40px_rgba(217,119,87,0.55)] sm:h-48 sm:w-48"
-                      />
-                    </div>
-                    <Image
-                      src={anthropicWordmark}
-                      alt="Anthropic"
-                      sizes="300px"
-                      className="h-auto w-56 sm:w-72"
+                  <div className="lz-aparece flex justify-center">
+                    <BadgeCheck
+                      aria-hidden
+                      strokeWidth={1.25}
+                      className="h-40 w-40 text-primary-400 sm:h-56 sm:w-56"
                     />
                   </div>
                 </AlVer>
@@ -556,7 +549,7 @@ export default function LanzaloPage() {
                     <strong className="text-white">
                       Claude Certified Associate – Foundations
                     </strong>
-                    , y Coding Latam es miembro del Claude Partner Network.
+                    .
                   </p>
                   <a
                     href="https://www.credly.com/badges/e90d057c-84b6-4814-9f23-838bc8071f65"
