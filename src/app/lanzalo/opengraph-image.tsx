@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { FECHA_INICIO, NOMBRE, PRECIO, soles } from "./config";
 
-export const alt = `${NOMBRE}: lleva tu idea a internet en 5 días de clases en vivo con Claude.`;
+export const alt = `${NOMBRE}: lleva tu idea a un producto en 5 días, en vivo con Claude.`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -47,20 +47,19 @@ export default async function OpengraphImage() {
           letterSpacing: -3,
         }}
       >
-        <div style={{ display: "flex" }}>Lleva tu idea a internet</div>
+        <div style={{ display: "flex" }}>Lleva tu idea a un</div>
         <div style={{ display: "flex", alignItems: "center" }}>
-          en
+          producto en
           <span
             style={{
               backgroundColor: "#ecb033",
               borderRadius: 12,
               padding: "0 18px",
-              margin: "0 20px",
+              marginLeft: 20,
             }}
           >
             5 días
           </span>
-          de clases en vivo
         </div>
       </div>
 

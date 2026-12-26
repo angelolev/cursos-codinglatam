@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  BadgeCheck,
   Check,
   Clock,
   Database,
@@ -23,6 +22,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import angeloImage from "@/assets/angelo-devfest.jpg";
+import anthropicWordmark from "@/assets/anthropic-wordmark.png";
 import { WhatsAppIcon } from "@/components/claude-brochure/primitives";
 import { AlVer } from "./AlVer";
 import { ClaseAClase } from "./ClaseAClase";
@@ -75,6 +75,9 @@ const ICONOS_NECESITAS: LucideIcon[] = [Lightbulb, Laptop, Clock];
 // Mismo orden que `cuentas` en contenido.json.
 const CUENTAS: IdHerramienta[] = ["claude", "netlify", "supabase", "github"];
 const ICONOS_INCLUYE: LucideIcon[] = [Video, Lightbulb, Rocket, KeyRound];
+// Logos de Claude y Anthropic y mención al Claude Partner Network en la
+// certificación. Anthropic pide aprobarlos antes: con `false` queda solo texto.
+const CON_MARCAS: boolean = false;
 // Cifras de Angelo y Coding Latam. Deben coincidir con las de las otras páginas.
 const CIFRAS = [
   { valor: "+1,500", texto: "personas formadas en IA" },
@@ -277,11 +280,10 @@ export default function LanzaloPage() {
               {NOMBRE}, programa en vivo con Claude
             </p>
             <h1 className="mt-4 text-[2.6rem] font-extrabold leading-[1.1] tracking-tight text-balance sm:text-6xl xl:text-7xl xl:leading-[1.1]">
-              Lleva tu idea a internet en{" "}
+              Lleva tu idea a un producto en{" "}
               <span className="inline-block whitespace-nowrap rounded-md bg-primary-400 px-2 pb-[0.06em] leading-none">
                 5 días
-              </span>{" "}
-              de clases en vivo
+              </span>
             </h1>
             <p className="mt-6 max-w-[42ch] text-pretty text-xl leading-relaxed text-[#4a4a4a]">
               Tú traes la idea. La construyes con Claude, 2 horas al día, sin
@@ -497,109 +499,98 @@ export default function LanzaloPage() {
           </div>
         </section>
 
-        {/* Instructor. La biografía es la de /claude, adaptada a este programa. */}
-        <section id="instructor" className="scroll-mt-20 bg-white">
+        {/* Instructor: mismo diseño que la certificación de la página principal. */}
+        <section
+          id="instructor"
+          className="scroll-mt-16 bg-[#171717] text-white"
+        >
           <div className={`${contenedor} py-20 lg:py-28`}>
-            <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-[20rem_1fr] lg:grid-cols-[25rem_1fr] lg:gap-16">
+            <h2 className="max-w-[17ch] text-4xl font-extrabold leading-[1.08] tracking-tight text-balance sm:text-6xl xl:text-7xl">
+              Aprende con un instructor{" "}
+              <span className="text-primary-400">
+                certificado por Anthropic
+              </span>
+            </h2>
+            <div className="mt-12 grid grid-cols-1 gap-10 lg:mt-16 lg:grid-cols-[22rem_1fr] lg:gap-16 xl:grid-cols-[26rem_1fr]">
               <Image
                 src={angeloImage}
                 alt="Angelo Leva dando una charla"
                 placeholder="blur"
-                sizes="(min-width: 1024px) 400px, (min-width: 768px) 320px, 100vw"
-                className="aspect-[4/5] w-full max-w-sm rounded-2xl object-cover max-md:mx-auto"
+                sizes="(min-width: 1280px) 416px, (min-width: 1024px) 352px, 100vw"
+                className="aspect-[4/5] w-full max-w-md rounded-2xl object-cover object-[50%_20%] lg:max-w-none"
               />
-              <div>
-                <h2 className={h2}>Te acompaña Angelo Leva</h2>
-                <p className="mt-3 text-lg font-bold text-[#4a4a4a]">
-                  Claude Certified Associate y fundador de Coding Latam
-                </p>
-                <p className="mt-7 max-w-[50ch] text-pretty text-xl font-bold leading-relaxed sm:text-2xl sm:leading-relaxed">
-                  “Ayudo a personas, equipos y empresas a usar la IA de verdad:
-                  con práctica, no con teoría.”
-                </p>
-                <div className="mt-6 max-w-[62ch] space-y-4 text-pretty text-lg leading-relaxed text-[#4a4a4a]">
-                  <p>
-                    En Coding Latam formo a personas y empresas para que usen
-                    Claude en su trabajo real. Ya son más de 1,500 personas en
-                    Latinoamérica y programas dentro de empresas como Enotria y
-                    Coinrefri.
+              <div className="flex flex-col justify-between gap-10">
+                <div className="max-w-[62ch] text-pretty">
+                  <h3 className="text-3xl font-extrabold">Angelo Leva</h3>
+                  <p className="mt-1 text-lg text-white/70">
+                    Claude Certified Associate · Fundador de Coding Latam
                   </p>
-                  <p>
-                    Enseño a quienes no programan a resolver su día a día con
-                    Claude, y a equipos de desarrollo a construir con Claude
-                    Code. Cada programa es práctico: trabajas en algo tuyo y
-                    sales usándolo.
+                  <p className="mt-6 text-xl font-semibold leading-relaxed">
+                    Ayudo a personas, equipos y empresas a usar la IA de verdad:
+                    con práctica, no con teoría, para que Claude se convierta en
+                    horas ahorradas y no en un experimento más.
                   </p>
-                  <p>
-                    En {NOMBRE} te enseño lo mismo que uso todos los días,{" "}
-                    <strong className="text-[#171717]">
-                      sin que tengas que programar.
-                    </strong>
+                  <p className="mt-4 text-lg leading-relaxed text-white/80">
+                    Estoy certificado por Anthropic como Claude Certified
+                    Associate. Con Coding Latam formé a más de 1,500 personas en
+                    Latinoamérica y dicté programas in-company para
+                    organizaciones como Enotria y Coinrefri.
+                  </p>
+                  <p className="mt-4 text-lg leading-relaxed text-white/80">
+                    Soy ingeniero de software desde 2016. Te enseño exactamente
+                    lo que uso todos los días.
                   </p>
                 </div>
-                <a
-                  href="https://www.linkedin.com/in/angeloleva/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`mt-7 inline-block text-base font-bold underline decoration-primary-400 decoration-4 underline-offset-4 ${foco}`}
-                >
-                  Ver su perfil en LinkedIn
-                </a>
-              </div>
-            </div>
 
-            {/* Certificación. Solo texto, sin logos: Anthropic pide aprobar antes
-                el uso de sus marcas. Es de Angelo, no del programa. */}
-            <div className="relative mt-14 overflow-hidden rounded-3xl bg-[#171717] text-white lg:mt-20">
-              <div
-                aria-hidden
-                className="pointer-events-none absolute -left-40 top-1/2 h-[36rem] w-[36rem] -translate-y-1/2 rounded-full bg-primary-400/25 blur-[110px] max-lg:left-1/2 max-lg:top-0 max-lg:-translate-x-1/2"
-              />
-              <div className="relative grid grid-cols-1 items-center gap-10 px-6 py-12 sm:px-12 lg:grid-cols-[0.8fr_1fr] lg:gap-16 lg:px-16 lg:py-16">
-                <AlVer>
-                  <div className="lz-aparece flex justify-center">
-                    <BadgeCheck
-                      aria-hidden
-                      strokeWidth={1.25}
-                      className="h-40 w-40 text-primary-400 sm:h-56 sm:w-56"
+                <div className="flex flex-col gap-7 rounded-2xl bg-white/[0.07] p-6 sm:flex-row sm:items-center sm:p-8">
+                  {CON_MARCAS && (
+                    <Logo
+                      id="claude"
+                      className="h-20 w-20 shrink-0 sm:h-24 sm:w-24"
                     />
-                  </div>
-                </AlVer>
-                <div className="max-lg:text-center">
-                  <h3 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-balance sm:text-5xl xl:text-6xl xl:leading-[1.05]">
-                    Certificado por Anthropic, los creadores de Claude
-                  </h3>
-                  <p className="mt-5 max-w-[52ch] text-pretty text-lg leading-relaxed text-white/80 max-lg:mx-auto">
-                    Angelo tiene la certificación oficial{" "}
-                    <strong className="text-white">
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xl font-extrabold leading-snug sm:text-2xl">
                       Claude Certified Associate – Foundations
-                    </strong>
-                    .
-                  </p>
-                  <a
-                    href="https://www.credly.com/badges/e90d057c-84b6-4814-9f23-838bc8071f65"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group mt-8 inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3.5 text-lg font-bold text-[#171717] transition hover:bg-[#f6f1e7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white active:scale-[0.98]"
-                  >
-                    Verificar en Credly
-                    <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
-                  </a>
-                  <p className="mt-6 text-sm text-white/65">
-                    La certificación es de Angelo. {NOMBRE} es un programa
-                    independiente de Coding Latam.
-                  </p>
+                    </p>
+                    <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-lg text-white/80">
+                      Certificación oficial emitida por{" "}
+                      {CON_MARCAS ? (
+                        <Image
+                          src={anthropicWordmark}
+                          alt="Anthropic"
+                          sizes="160px"
+                          className="h-4 w-auto"
+                        />
+                      ) : (
+                        "Anthropic"
+                      )}
+                    </p>
+                    {CON_MARCAS && (
+                      <p className="mt-2 text-lg text-white/80">
+                        Coding Latam es miembro del Claude Partner Network.
+                      </p>
+                    )}
+                    <a
+                      href="https://www.credly.com/badges/e90d057c-84b6-4814-9f23-838bc8071f65"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-5 inline-block text-lg font-bold underline decoration-primary-400 decoration-4 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                    >
+                      Verificar en Credly
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <dl className="mt-12 grid grid-cols-1 gap-x-6 gap-y-10 text-center sm:grid-cols-3 lg:mt-16">
+            <dl className="mt-12 grid grid-cols-1 gap-x-6 gap-y-10 border-t border-white/20 pt-12 text-center sm:grid-cols-3 lg:mt-20 lg:pt-16">
               {CIFRAS.map((c) => (
                 <div
                   key={c.valor}
                   className="flex flex-col-reverse justify-end"
                 >
-                  <dt className="mx-auto mt-2 max-w-[24ch] text-balance text-base text-[#4a4a4a] sm:text-lg">
+                  <dt className="mx-auto mt-2 max-w-[24ch] text-balance text-base text-white/80 sm:text-lg">
                     {c.texto}
                   </dt>
                   <dd className="text-4xl font-extrabold tracking-tight sm:text-6xl">
