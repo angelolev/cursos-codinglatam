@@ -6,10 +6,8 @@ import {
   BriefcaseBusiness,
   Check,
   Clock,
-  CloudUpload,
   Database,
   Download,
-  GitBranch,
   KeyRound,
   Laptop,
   Layers,
@@ -33,6 +31,7 @@ import { ClaseAClase } from "./ClaseAClase";
 import { Semana } from "./Semana";
 import contenido from "./contenido.json";
 import { Calendario, Cupos, ParaQuien, Recorte, Reloj } from "./dibujos";
+import { HERRAMIENTAS, Logo, type IdHerramienta } from "./herramientas";
 import "./lanzalo.css";
 import {
   BROCHURE_URL,
@@ -75,7 +74,8 @@ const CUPO_URL =
 const ICONOS_CABE: LucideIcon[] = [Workflow, Database, Link2, MessageCircle];
 const ICONOS_NO_CABE: LucideIcon[] = [Store, Layers, Receipt, TrendingUp];
 const ICONOS_NECESITAS: LucideIcon[] = [Lightbulb, Laptop, Clock];
-const ICONOS_CUENTAS: LucideIcon[] = [Rocket, CloudUpload, Database, GitBranch];
+// Mismo orden que `cuentas` en contenido.json.
+const CUENTAS: IdHerramienta[] = ["claude", "netlify", "supabase", "github"];
 const ICONOS_INCLUYE: LucideIcon[] = [Video, Lightbulb, Rocket, KeyRound];
 const ANGELO: { icono: LucideIcon; dato: string; detalle: string }[] = [
   {
@@ -252,26 +252,22 @@ export default function LanzaloPage() {
       <main className="w-full flex-grow bg-[#f6f1e7] pb-24 pt-16 text-[#171717] selection:bg-primary-400 selection:text-[#171717] lg:pb-0">
         {/* Portada */}
         <section
-          className={`${contenedor} grid grid-cols-1 items-center gap-12 pb-16 pt-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:pb-24 lg:pt-20`}
+          className={`${contenedor} grid grid-cols-1 items-center gap-12 pb-16 pt-12 lg:grid-cols-[1fr_1.08fr] lg:gap-14 lg:pb-24 lg:pt-20`}
         >
           <div className="min-w-0">
             <p className="text-lg font-bold">
               {NOMBRE}, programa en vivo con Claude
             </p>
-            <h1 className="mt-4 text-[2.3rem] font-extrabold leading-[1.1] tracking-tight sm:text-5xl xl:text-6xl xl:leading-[1.1]">
-              <span className="block text-balance">
-                El lunes lo anotas en un cuaderno.
-              </span>
-              <span className="mt-[0.35em] block text-balance">
-                <span className="inline-block whitespace-nowrap rounded-md bg-primary-400 px-2 pb-[0.06em] leading-none">
-                  El viernes
-                </span>{" "}
-                lo maneja tu propia herramienta.
-              </span>
+            <h1 className="mt-4 text-[2.6rem] font-extrabold leading-[1.1] tracking-tight text-balance sm:text-6xl xl:text-7xl xl:leading-[1.1]">
+              Lleva tu idea a internet en{" "}
+              <span className="inline-block whitespace-nowrap rounded-md bg-primary-400 px-2 pb-[0.06em] leading-none">
+                5 días
+              </span>{" "}
+              de clases en vivo
             </h1>
-            <p className="mt-6 max-w-[44ch] text-pretty text-xl leading-relaxed text-[#4a4a4a]">
-              Tú traes el problema de tu negocio. En 5 clases en vivo construyes
-              la solución con Claude, sin saber programar.
+            <p className="mt-6 max-w-[42ch] text-pretty text-xl leading-relaxed text-[#4a4a4a]">
+              Tú traes la idea. La construyes con Claude, 2 horas al día, sin
+              saber programar.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -282,6 +278,17 @@ export default function LanzaloPage() {
               <strong className="text-[#171717]">{soles(PRECIO)}</strong> por
               persona. Claude Pro se paga aparte (US$ 20 al mes).
             </p>
+            <ul
+              aria-label="Herramientas del programa"
+              className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-base font-bold"
+            >
+              {CUENTAS.map((id) => (
+                <li key={id} className="flex items-center gap-2">
+                  <Logo id={id} className="h-6 w-6" />
+                  {HERRAMIENTAS[id].nombre}
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="mx-auto w-full min-w-0 max-w-xl lg:max-w-none">
@@ -415,20 +422,17 @@ export default function LanzaloPage() {
             </ul>
 
             <h3 className="mt-16 text-2xl font-extrabold sm:text-3xl">
-              Tus cuentas: solo una es de pago
+              Tus herramientas: solo una es de pago
             </h3>
             <ul className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-[1.7fr_1fr_1fr_1fr]">
               {contenido.cuentas.map((c, i) => {
-                const Icono = ICONOS_CUENTAS[i];
                 const pago = i === 0;
                 return (
                   <li
                     key={c.nombre}
                     className={`rounded-2xl p-6 ${pago ? "bg-[#171717] text-white sm:col-span-3 lg:col-span-1" : "bg-white max-sm:grid max-sm:grid-cols-[auto_1fr_auto] max-sm:items-center max-sm:gap-x-4 max-sm:p-5"}`}
                   >
-                    <Icono
-                      className={`h-8 w-8 ${pago ? "text-primary-400" : ""}`}
-                    />
+                    <Logo id={CUENTAS[i]} className="h-9 w-9" />
                     <div className={pago ? "mt-5" : "sm:mt-5"}>
                       <p className="text-lg font-bold">{c.nombre}</p>
                       <p

@@ -9,6 +9,7 @@
         "Escribes el plan con Claude y dejas listas tus cuentas"
       ],
       "resultado": "Una página que dice qué hace tu producto, para quién es y qué queda para después",
+      "herramientas": ["claude"],
       "corto": {
         "claves": ["Para quién es", "Una sola función", "El plan con Claude"],
         "resultado": "Tu plan en una página"
@@ -23,6 +24,7 @@
         "Compruebas que se lea y se use bien en el celular"
       ],
       "resultado": "Tu producto se puede recorrer en tu computadora, con datos de ejemplo",
+      "herramientas": ["claudeCode", "github"],
       "corto": {
         "claves": ["Tus pantallas", "Textos y colores", "Vista en el celular"],
         "resultado": "Pantallas que ya puedes recorrer"
@@ -37,6 +39,7 @@
         "Aprendes a explicarle un error a Claude para que lo corrija"
       ],
       "resultado": "La función principal trabaja con datos reales",
+      "herramientas": ["claudeCode", "supabase"],
       "corto": {
         "claves": ["Base de datos", "Función completa", "Corregir errores"],
         "resultado": "Tu función principal, con datos reales"
@@ -51,6 +54,7 @@
         "Revisas quién puede ver y cambiar cada dato"
       ],
       "resultado": "Otra persona ya lo usó y tú corregiste lo que encontró",
+      "herramientas": ["claudeCode", "netlify"],
       "corto": {
         "claves": [
           "Versión de prueba",
@@ -69,6 +73,7 @@
         "Lo presentas al grupo y ordenas tus próximos cambios"
       ],
       "resultado": "Un enlace público que funciona y que puedes compartir ese mismo día",
+      "herramientas": ["netlify", "github", "whatsapp"],
       "corto": {
         "claves": [
           "Publicar en internet",

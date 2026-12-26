@@ -22,6 +22,7 @@ import {
 import { AlVer } from "./AlVer";
 import { CLASES, Producto } from "./Producto";
 import contenido from "./contenido.json";
+import { Ficha, type IdHerramienta } from "./herramientas";
 
 // El temario clase a clase, con el mismo ejemplo de la portada (Producto.tsx) y
 // lo que se le pide a Claude ese día. En escritorio la ventana queda fija y
@@ -52,7 +53,7 @@ function Ventana({ clase }: { clase: number }) {
           </p>
         </div>
       </div>
-      <div className="overflow-hidden rounded-2xl bg-white shadow-[0_30px_60px_-40px_rgba(23,23,23,0.55)]">
+      <div className="overflow-hidden rounded-2xl bg-white shadow-[0_30px_60px_-30px_rgba(53,32,27,0.5)] ring-1 ring-[#171717]/10">
         <Producto clase={clase} />
       </div>
     </div>
@@ -124,10 +125,25 @@ export function Semana() {
                 );
               })}
             </ul>
-            <p className="mt-6 flex w-fit items-start gap-2.5 rounded-lg bg-primary-400 px-4 py-2.5 font-bold leading-snug">
-              <Flag className="mt-0.5 h-5 w-5 shrink-0" />
-              {x.corto.resultado}
-            </p>
+            <div className="mt-6">
+              <p className="mb-2 text-sm font-bold text-[#4a4a4a]">
+                Herramientas
+              </p>
+              <ul className="flex flex-wrap gap-2">
+                {x.herramientas.map((id) => (
+                  <li key={id}>
+                    <Ficha id={id as IdHerramienta} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="mt-5 flex w-full max-w-md items-center gap-3.5 rounded-xl bg-primary-400 px-4 py-3">
+              <Flag className="h-6 w-6 shrink-0" />
+              <p className="text-lg font-extrabold leading-snug">
+                <span className="block text-sm font-bold">Entregable</span>
+                {x.corto.resultado}
+              </p>
+            </div>
             <div aria-hidden className="mt-7 lg:hidden">
               <AlVer>
                 <Ventana clase={i} />
