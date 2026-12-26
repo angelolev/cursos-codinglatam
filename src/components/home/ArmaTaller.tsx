@@ -105,7 +105,7 @@ export function ArmaTaller() {
     ["Modalidad", modalidad],
     [
       "Programa base",
-      `${programa}, ${horas} horas${grupos > 1 ? " por grupo" : ""}`,
+      `${programa}, ${horas}\u00a0horas${grupos > 1 ? " por grupo" : ""}`,
     ],
   ];
   const mensaje = `Hola, vengo de la web de Coding Latam. Quiero cotizar una capacitación en IA para mi empresa.\n\n${pedido.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n¿Me envían una propuesta?`;

@@ -29,12 +29,14 @@ export function Portada() {
       </div>
       {/* La certificación es de Angelo, no de la empresa: va con su nombre. */}
       <div className="mt-9 flex items-center gap-3">
-        <Image
-          src={angeloImage}
-          alt=""
-          sizes="160px"
-          className="h-14 w-14 rounded-full object-cover object-[50%_12%]"
-        />
+        <span className="h-14 w-14 shrink-0 overflow-hidden rounded-full">
+          <Image
+            src={angeloImage}
+            alt=""
+            sizes="256px"
+            className="h-full w-full origin-[54%_9%] scale-[2.2] object-cover object-[50%_12%]"
+          />
+        </span>
         <p className="text-lg leading-snug">
           <strong className="block font-extrabold">Angelo Leva</strong>
           Certificado oficialmente por Anthropic
