@@ -12,8 +12,6 @@
   .lz-entra,
   .lz-reloj,
   .lz-gira,
-  .lz-se-va,
-  .lz-queda,
   .lz-elige,
   .lz-boceto,
   .lz-recorre,
@@ -50,14 +48,6 @@
     animation-name: lz-gira;
     animation-duration: 1.6s;
     transform-origin: center;
-  }
-  .lz-se-va {
-    animation-name: lz-se-va;
-    animation-duration: 0.7s;
-  }
-  .lz-queda {
-    animation-name: lz-queda;
-    animation-duration: 0.8s;
   }
   .lz-elige {
     animation-name: lz-elige;
@@ -139,24 +129,6 @@ svg .lz-clic {
 @keyframes lz-gira {
   from {
     transform: rotate(-270deg);
-  }
-}
-/* Recorte de una idea: lo que sobra empieza sólido y se apaga. */
-@keyframes lz-se-va {
-  from {
-    background-color: #171717;
-    border-color: #171717;
-    color: #fff;
-  }
-}
-@keyframes lz-queda {
-  0% {
-    background-color: #171717;
-    color: #fff;
-    transform: scale(1);
-  }
-  55% {
-    transform: scale(1.16);
   }
 }
 /* Una opción que se marca, y una tarjeta que pasa de boceto a color. */
