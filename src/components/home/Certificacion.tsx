@@ -1,35 +1,18 @@
 import Image from "next/image";
-import {
-  ArrowRight,
-  BriefcaseBusiness,
-  Building2,
-  Network,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import angeloImage from "@/assets/angelo-devfest.jpg";
-import { CREDLY_URL } from "./datos";
+import anthropicWordmark from "@/assets/anthropic-wordmark.png";
+import claudeSpark from "@/assets/claude-spark.png";
+import { CAPACITADAS, CREDLY_URL } from "./datos";
 import { contenedor, foco } from "./estilos";
 
-// El diferencial. Dos hechos distintos y cada uno con sus palabras: la persona
-// está certificada por Anthropic (la certificación es individual) y la empresa
-// es miembro del Claude Partner Network. Sin logos ni insignias de Anthropic.
+// Los logos de Claude y Anthropic, y la mención del Claude Partner Network,
+// necesitan el visto bueno de Anthropic antes de publicarse
+// (anthropic.com/legal/trademark-guidelines). Mientras no llegue, se ven solo
+// en la vista previa. Con el permiso, cambiar esta línea a `true`.
+const CON_MARCAS = process.env.VERCEL_ENV !== "production";
 
-const HECHOS = [
-  {
-    Icono: Network,
-    dato: "Miembros del Claude Partner Network",
-    detalle: "Coding Latam es parte de la red de partners de Anthropic",
-  },
-  {
-    Icono: BriefcaseBusiness,
-    dato: "Ingeniero de software desde 2016",
-    detalle: "Enseña lo que usa todos los días en su trabajo",
-  },
-  {
-    Icono: Building2,
-    dato: "Programas dentro de empresas",
-    detalle: "Como Enotria y Coinrefri",
-  },
-];
+const enlaceClaro = `font-bold underline decoration-primary-400 decoration-4 underline-offset-4 ${foco}`;
 
 export function Certificacion() {
   return (
@@ -38,89 +21,117 @@ export function Certificacion() {
       className="scroll-mt-16 bg-[#171717] text-white [&_:focus-visible]:outline-white"
     >
       <div className={`${contenedor} py-16 lg:py-28`}>
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.45fr_1fr] lg:gap-20">
-          <div>
-            <h2 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-balance sm:text-6xl xl:text-7xl">
-              Tu equipo aprende con un instructor{" "}
-              <span className="text-primary-400">
-                certificado por Anthropic
-              </span>
-            </h2>
-            <p className="mt-7 max-w-[46ch] text-xl leading-relaxed text-white/80">
-              Angelo Leva aprobó la certificación oficial{" "}
-              <strong className="text-white">
-                Claude Certified Associate, nivel Foundations
-              </strong>
-              , de la empresa que crea Claude.
-            </p>
-            <a
-              href={CREDLY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`group mt-8 inline-flex items-center gap-2 rounded-lg bg-primary-400 px-7 py-4 text-lg font-bold text-[#171717] transition hover:bg-white active:scale-[0.98] ${foco}`}
-            >
-              Compruébalo en Credly
-              <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
-            </a>
-          </div>
+        <h2 className="max-w-[17ch] text-4xl font-extrabold leading-[1.08] tracking-tight text-balance sm:text-6xl xl:text-7xl">
+          Aprende con un instructor{" "}
+          <span className="text-primary-400">certificado por Anthropic</span>
+        </h2>
 
-          <div className="relative mx-auto aspect-square w-full max-w-[17rem] sm:max-w-sm">
-            <svg
-              aria-hidden
-              viewBox="0 0 400 400"
-              className="hm-anillo absolute inset-0 h-full w-full"
-            >
-              <defs>
-                <path
-                  id="hm-aro"
-                  d="M200 200m-174 0a174 174 0 1 1 348 0a174 174 0 1 1 -348 0"
+        <div className="mt-12 grid grid-cols-1 gap-10 lg:mt-16 lg:grid-cols-[22rem_1fr] lg:gap-16 xl:grid-cols-[26rem_1fr]">
+          <Image
+            src={angeloImage}
+            alt="Angelo Leva dando una charla"
+            placeholder="blur"
+            sizes="(min-width: 1280px) 416px, (min-width: 1024px) 352px, 100vw"
+            className="aspect-[4/5] w-full max-w-md rounded-2xl object-cover object-[50%_20%] lg:max-w-none"
+          />
+
+          <div className="flex flex-col justify-between gap-10">
+            {/* Biografía de /claude, con la cifra al día. */}
+            <div className="max-w-[62ch]">
+              <h3 className="text-3xl font-extrabold">Angelo Leva</h3>
+              <p className="mt-1 text-lg text-white/70">
+                Claude Certified Associate · Senior Software Engineer en
+                Tranzact
+              </p>
+              <p className="mt-6 text-xl font-semibold leading-relaxed">
+                Ayudo a personas, equipos y empresas a usar la IA de verdad: con
+                práctica, no con teoría, para que Claude se convierta en horas
+                ahorradas y no en un experimento más.
+              </p>
+              <p className="mt-4 text-lg leading-relaxed text-white/80">
+                Estoy certificado por Anthropic como Claude Certified Associate.
+                Con Coding Latam formé a más de 1,500 personas en Latinoamérica
+                y dicté programas in-company para organizaciones como Enotria y
+                Coinrefri. También lidero GDG Tacna, la comunidad de
+                desarrolladores del sur del Perú.
+              </p>
+              <p className="mt-4 text-lg leading-relaxed text-white/80">
+                Soy ingeniero de software desde 2016. En Tranzact fui pionero en
+                integrar IA al flujo de desarrollo: construí servidores MCP
+                propios y flujos de Figma a código. Te enseño exactamente lo que
+                uso todos los días.
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-7 rounded-2xl bg-white/[0.07] p-6 sm:flex-row sm:items-center sm:p-8">
+              {CON_MARCAS && (
+                <Image
+                  src={claudeSpark}
+                  alt="Claude"
+                  className="h-20 w-20 shrink-0 sm:h-24 sm:w-24"
                 />
-              </defs>
-              <circle
-                cx="200"
-                cy="200"
-                r="180"
-                fill="none"
-                stroke="#ecb033"
-                strokeWidth="38"
-              />
-              <text
-                fill="#171717"
-                fontSize="21"
-                fontWeight="800"
-                letterSpacing="1"
-              >
-                <textPath
-                  href="#hm-aro"
-                  textLength="1090"
-                  lengthAdjust="spacing"
-                >
-                  Instructor certificado · Sesiones a tu medida · Remoto o
-                  presencial · Todo el Perú ·
-                </textPath>
-              </text>
-            </svg>
-            <Image
-              src={angeloImage}
-              alt="Angelo Leva dando una charla"
-              placeholder="blur"
-              sizes="(min-width: 640px) 320px, 240px"
-              className="absolute inset-[11%] h-[78%] w-[78%] rounded-full object-cover object-[50%_18%]"
-            />
+              )}
+              <div className="min-w-0 flex-1">
+                <p className="text-xl font-extrabold leading-snug sm:text-2xl">
+                  Claude Certified Associate – Foundations
+                </p>
+                <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-lg text-white/80">
+                  Certificación oficial emitida por
+                  {CON_MARCAS ? (
+                    <Image
+                      src={anthropicWordmark}
+                      alt="Anthropic"
+                      className="h-4 w-auto"
+                    />
+                  ) : (
+                    " Anthropic"
+                  )}
+                </p>
+                {CON_MARCAS && (
+                  <p className="mt-2 text-lg text-white/80">
+                    Coding Latam es miembro del Claude Partner Network.
+                  </p>
+                )}
+                <p className="mt-5 text-lg">
+                  <a
+                    href={CREDLY_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={enlaceClaro}
+                  >
+                    Verificar en Credly
+                  </a>
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 
-        <ul className="mt-14 grid grid-cols-1 gap-8 border-t-2 border-white/25 pt-10 md:grid-cols-3 lg:mt-20">
-          {HECHOS.map(({ Icono, dato, detalle }) => (
-            <li key={dato}>
-              <Icono className="h-8 w-8 text-primary-400" />
-              <p className="mt-4 text-xl font-extrabold leading-snug">{dato}</p>
-              <p className="mt-1 max-w-[34ch] text-lg text-white/75">
-                {detalle}
-              </p>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-16 lg:mt-24">
+          <h3 className="text-2xl font-extrabold sm:text-3xl">
+            Empresas que ya capacitamos
+          </h3>
+          <ul className="mt-6 grid grid-cols-1 border-t-2 border-white/30 sm:grid-cols-2 sm:gap-x-12 lg:gap-x-20">
+            {CAPACITADAS.map(({ nombre, rubro, href }) => (
+              <li key={nombre} className="border-b border-white/20">
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`group flex items-center justify-between gap-6 py-5 ${foco}`}
+                >
+                  <span>
+                    <span className="block text-2xl font-extrabold leading-snug decoration-primary-400 decoration-4 underline-offset-4 group-hover:underline">
+                      {nombre}
+                    </span>
+                    <span className="block text-lg text-white/70">{rubro}</span>
+                  </span>
+                  <ArrowUpRight className="h-7 w-7 shrink-0 text-primary-400 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

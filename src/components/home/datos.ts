@@ -9,6 +9,30 @@ export const EMPRESAS = 20;
 export const CREDLY_URL =
   "https://www.credly.com/badges/e90d057c-84b6-4814-9f23-838bc8071f65";
 
+/** Empresas con capacitaciones dictadas por Coding Latam. */
+export const CAPACITADAS: { nombre: string; rubro: string; href: string }[] = [
+  {
+    nombre: "Enotria",
+    rubro: "Gestión de información y documentos",
+    href: "https://www.enotria.pe/",
+  },
+  {
+    nombre: "Coinrefri",
+    rubro: "Exportación de productos del mar congelados",
+    href: "https://www.coinrefri.com/",
+  },
+  {
+    nombre: "FUCSA",
+    rubro: "Fundición de acero y hierro para la industria",
+    href: "https://fucsa.pe/",
+  },
+  {
+    nombre: "BAIZA Construcciones",
+    rubro: "Construcción",
+    href: "https://pe.linkedin.com/company/baiza-construccioness",
+  },
+];
+
 /** Lo que cada área practica en "IA para áreas de negocio". */
 export const TAREAS: { area: string; aprenden: string[] }[] = [
   {
@@ -55,14 +79,19 @@ export const TAREAS: { area: string; aprenden: string[] }[] = [
 
 export const PREGUNTAS = [
   {
+    pregunta: "¿Puedo inscribirme solo, sin una empresa?",
+    respuesta:
+      "Sí. Te sumas a un grupo abierto, como Claude de 0 a 100, y aprendes en vivo con otras personas. Si después quieres capacitar a tu equipo, armamos un programa solo para ustedes.",
+  },
+  {
     pregunta: "¿Es remoto o presencial?",
     respuesta:
-      "Como prefieras. Las clases son en vivo, por videollamada o en tus oficinas, para equipos de todo el Perú, en horario de oficina o fuera de él.",
+      "Los grupos abiertos son en vivo por videollamada. Los programas para empresas pueden ser remotos o en tus oficinas, en todo el Perú, en horario de oficina o fuera de él.",
   },
   {
     pregunta: "¿Hay que saber programar?",
     respuesta:
-      "No para el programa de áreas de negocio: si alguien sabe explicar una tarea por escrito, puede seguir el taller. Solo el programa de Claude Code trabaja con código.",
+      "No para Claude de 0 a 100 ni para el programa de áreas de negocio: si sabes explicar una tarea por escrito, puedes seguirlos. Solo Claude Code trabaja con código.",
   },
   {
     pregunta: "¿Qué pasa con la información de la empresa?",

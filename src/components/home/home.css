@@ -21,25 +21,6 @@ body:has(.hm-inicio) footer > div:last-child {
   }
 }
 
-/* Un punto por persona: la cuadrícula define cuántos caben. */
-.hm-puntos {
-  --col: 50;
-  --fil: 30;
-  aspect-ratio: var(--col) / var(--fil);
-  background-image: radial-gradient(
-    circle closest-side,
-    #171717 58%,
-    transparent 64%
-  );
-  background-size: calc(100% / var(--col)) calc(100% / var(--fil));
-}
-@media (min-width: 40rem) {
-  .hm-puntos {
-    --col: 75;
-    --fil: 20;
-  }
-}
-
 /* Deslizadores de "Arma tu taller". */
 .hm-rango {
   appearance: none;
@@ -97,8 +78,7 @@ body:has(.hm-inicio) footer > div:last-child {
   .hm-crece-y,
   .hm-sube,
   .hm-gira,
-  .hm-marca,
-  .hm-barrido {
+  .hm-marca {
     animation-delay: var(--d, 0s);
     animation-fill-mode: both;
     animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
@@ -145,11 +125,6 @@ body:has(.hm-inicio) footer > div:last-child {
     animation-name: hm-marca;
     animation-duration: 0.5s;
   }
-  .hm-barrido {
-    animation-name: hm-barrido;
-    animation-duration: 2.2s;
-    animation-timing-function: linear;
-  }
 
   /* El riel del proceso se llena con el avance de la lectura. */
   @supports (animation-timeline: view()) {
@@ -168,9 +143,6 @@ body:has(.hm-inicio) footer > div:last-child {
     }
   }
 
-  .hm-anillo {
-    animation: hm-anillo 48s linear infinite;
-  }
   .hm-voz {
     transform-box: fill-box;
     transform-origin: center;
@@ -265,19 +237,6 @@ svg .hm-crece-y {
 @keyframes hm-marca {
   from {
     background-color: transparent;
-  }
-}
-@keyframes hm-barrido {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-@keyframes hm-anillo {
-  to {
-    transform: rotate(360deg);
   }
 }
 @keyframes hm-voz {

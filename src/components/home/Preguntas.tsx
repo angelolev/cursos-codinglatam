@@ -8,7 +8,7 @@ export function Preguntas() {
       <div
         className={`${contenedor} grid grid-cols-1 gap-10 py-20 lg:grid-cols-[1fr_1.8fr] lg:py-28`}
       >
-        <h2 className={h2}>Lo que suelen preguntar las empresas</h2>
+        <h2 className={h2}>Preguntas frecuentes</h2>
         <div className="border-t-2 border-[#171717]">
           {PREGUNTAS.map((p) => (
             <details

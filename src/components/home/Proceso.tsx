@@ -114,35 +114,36 @@ function Acompanar() {
 const PASOS = [
   {
     Dibujo: Conversar,
-    titulo: "Entendemos tu caso",
+    titulo: "Escuchamos",
     texto:
-      "Media hora para entender cómo trabaja tu equipo y dónde se le va el tiempo.",
+      "En 30 minutos nos cuentas cómo trabaja tu equipo y qué tareas le quitan más tiempo.",
   },
   {
     Dibujo: Disenar,
-    titulo: "Preparamos tu taller",
-    texto: "Armamos los ejercicios con tus documentos y tus casos reales.",
+    titulo: "Adaptamos",
+    texto:
+      "Elegimos los casos y preparamos los ejercicios con documentos de tu empresa.",
   },
   {
     Dibujo: Practicar,
-    titulo: "Practican en vivo",
+    titulo: "Practicamos",
     texto:
-      "Cada persona resuelve una tarea suya de principio a fin, con ayuda del instructor.",
+      "En cada clase, tu equipo resuelve una tarea real de principio a fin, con el instructor.",
   },
   {
     Dibujo: Acompanar,
-    titulo: "Seguimos contigo",
+    titulo: "Acompañamos",
     texto:
-      "Revisamos el uso, resolvemos dudas y te entregamos un informe final.",
+      "Vemos qué se está usando, resolvemos dudas y te entregamos un informe final.",
   },
 ];
 
 export function Proceso() {
   return (
-    <section id="proceso" className="scroll-mt-16">
+    <section id="proceso" className="scroll-mt-16 bg-white">
       <div className={`${contenedor} py-16 lg:py-28`}>
         <h2 className={`${h2} max-w-[22ch]`}>
-          Nuestro método: primero tu caso, después la teoría
+          Cuatro pasos para que la IA se quede en tu equipo
         </h2>
 
         <ol className="relative mt-14 grid grid-cols-1 gap-14 pl-10 lg:grid-cols-4 lg:gap-8 lg:pl-0 lg:pt-16">
@@ -156,7 +157,7 @@ export function Proceso() {
             <li key={titulo} className="relative">
               <span
                 aria-hidden
-                className="absolute -left-10 top-0 h-[22px] w-[22px] rounded-full border-4 border-[#f6f1e7] bg-[#171717] lg:-top-16 lg:left-0"
+                className="absolute -left-10 top-0 h-[22px] w-[22px] rounded-full border-4 border-white bg-[#171717] lg:-top-16 lg:left-0"
               />
               <AlVer>
                 <Dibujo />

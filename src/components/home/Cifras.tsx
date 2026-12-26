@@ -1,8 +1,9 @@
 import Image from "next/image";
-import { AlVer } from "@/app/lanzalo/AlVer";
+import { Building2, GraduationCap, Presentation } from "lucide-react";
 import { logos } from "@/components/CompanyLogos";
 import { CAPACITACIONES, EMPRESAS, PERSONAS_FORMADAS } from "./datos";
-import { contenedor, m } from "./estilos";
+import { Contador } from "./Contador";
+import { contenedor } from "./estilos";
 
 // Estos tres vienen sobre un fondo sólido: en silueta serían un rectángulo.
 const CON_FONDO = ["GYS", "IPG Mediabrands", "La Positiva"];
@@ -28,60 +29,44 @@ function Pista({ oculta = false }: { oculta?: boolean }) {
   );
 }
 
+const CIFRAS = [
+  {
+    Icono: GraduationCap,
+    valor: PERSONAS_FORMADAS,
+    texto: "personas formadas en inteligencia artificial",
+  },
+  {
+    Icono: Presentation,
+    valor: CAPACITACIONES,
+    texto: "capacitaciones de IA dictadas",
+  },
+  {
+    Icono: Building2,
+    valor: EMPRESAS,
+    texto: "empresas donde trabajan nuestros alumnos",
+  },
+];
+
 export function Cifras() {
   return (
-    <section aria-label="Resultados" className="bg-white">
-      <div
-        className={`${contenedor} grid grid-cols-1 gap-14 py-20 lg:grid-cols-[1.5fr_1fr] lg:gap-20 lg:py-24`}
+    <section aria-label="Coding Latam en cifras" className="bg-white">
+      <ul
+        className={`${contenedor} grid grid-cols-1 gap-10 py-16 md:grid-cols-[1.35fr_1fr_1fr] md:gap-8 lg:gap-16 lg:py-24`}
       >
-        <div>
-          <AlVer>
-            <div aria-hidden className="hm-puntos hm-barrido" />
-          </AlVer>
-          <p className="mt-7 flex flex-wrap items-end gap-x-5 gap-y-2">
-            <strong className="text-7xl font-extrabold leading-[0.85] tracking-tight sm:text-8xl">
-              +{PERSONAS_FORMADAS.toLocaleString("en-US")}
-            </strong>
-            <span className="text-xl font-bold leading-snug">
-              personas formadas en IA.
-              <br />
-              Cada punto es una.
-            </span>
-          </p>
-        </div>
+        {CIFRAS.map(({ Icono, valor, texto }) => (
+          <li key={texto}>
+            <Icono className="h-10 w-10" strokeWidth={1.75} />
+            <p className="mt-4 text-7xl font-extrabold leading-none tracking-tight lg:text-8xl">
+              <Contador hasta={valor} />
+            </p>
+            <p className="mt-4 max-w-[24ch] border-t-4 border-primary-400 pt-3 text-xl font-bold leading-snug">
+              {texto}
+            </p>
+          </li>
+        ))}
+      </ul>
 
-        <dl className="grid grid-cols-1 content-center gap-9 sm:grid-cols-2 lg:grid-cols-1">
-          <div className="flex flex-col-reverse">
-            <dt className="mt-3 text-lg">
-              <AlVer>
-                <span aria-hidden className="mb-3 flex flex-wrap gap-1">
-                  {Array.from({ length: CAPACITACIONES }, (_, i) => (
-                    <span
-                      key={i}
-                      style={m(0.2 + i * 0.04)}
-                      className="hm-aparece h-2.5 w-2.5 rounded-[3px] bg-primary-400"
-                    />
-                  ))}
-                </span>
-              </AlVer>
-              capacitaciones en inteligencia artificial dictadas
-            </dt>
-            <dd className="text-6xl font-extrabold leading-none tracking-tight sm:text-7xl">
-              +{CAPACITACIONES}
-            </dd>
-          </div>
-          <div className="flex flex-col-reverse">
-            <dt className="mt-2 text-lg">
-              empresas donde trabajan las personas que formamos
-            </dt>
-            <dd className="text-6xl font-extrabold leading-none tracking-tight sm:text-7xl">
-              +{EMPRESAS}
-            </dd>
-          </div>
-        </dl>
-      </div>
-
-      <div className="hm-ventana overflow-hidden pb-20 lg:pb-24">
+      <div className="hm-ventana overflow-hidden pb-16 lg:pb-24">
         <div className="hm-pista flex w-max">
           <Pista />
           <Pista oculta />

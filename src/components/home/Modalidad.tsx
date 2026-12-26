@@ -167,7 +167,7 @@ export function Modalidad() {
   const [i, setI] = useState(0);
   const { Escena, texto } = MODOS[i];
   return (
-    <section id="modalidad" className="scroll-mt-16 bg-white">
+    <section id="modalidad" className="scroll-mt-16">
       <div
         className={`${contenedor} grid grid-cols-1 items-center gap-12 py-16 lg:grid-cols-2 lg:gap-20 lg:py-28`}
       >

@@ -106,9 +106,9 @@ function Reglas() {
 const TRES = [
   {
     Dibujo: SaleSolo,
-    titulo: "Horas de vuelta cada semana",
+    titulo: "Menos trabajo repetitivo",
     texto:
-      "Menos tiempo en correos, reportes y documentos que se repiten todos los meses.",
+      "Los correos, reportes y documentos de siempre toman menos tiempo, y tu equipo se dedica a lo que pide criterio.",
   },
   {
     Dibujo: Asistente,
@@ -126,7 +126,7 @@ const TRES = [
 
 export function Resultados() {
   return (
-    <section id="servicios" className="scroll-mt-16 bg-white">
+    <section id="servicios" className="scroll-mt-16">
       <div className={`${contenedor} py-16 lg:py-28`}>
         <h2 className={h2}>Lo que gana tu empresa</h2>
         <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-10">

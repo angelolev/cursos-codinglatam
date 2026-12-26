@@ -77,7 +77,8 @@ export function Programas() {
   return (
     <section id="programas" className="scroll-mt-16">
       <div className={`${contenedor} py-16 lg:py-28`}>
-        <h2 className={h2}>¿A qué equipo quieres capacitar?</h2>
+        <p className="text-lg font-bold text-[#4a4a4a]">Para empresas</p>
+        <h2 className={`mt-2 ${h2}`}>¿A qué equipo quieres capacitar?</h2>
         <p className="mt-4 max-w-[56ch] text-lg text-[#4a4a4a]">
           Dos programas, según el trabajo de cada persona. Los dos se dictan
           solo para tu empresa, con tus propios casos.
