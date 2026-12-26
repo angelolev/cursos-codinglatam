@@ -1,0 +1,272 @@
+/* Movimiento de la página de inicio. Mismas reglas que /lanzalo:
+   - El estado final es el del HTML: cada animación solo define de dónde parte,
+     así que sin animación (o sin JS) todo se ve completo.
+   - AlVer.tsx las deja en espera hasta que el bloque entra en pantalla.
+   - Con "reducir movimiento" activado no se anima nada. */
+
+/* El menú es compartido. Solo en esta página pasa a tinta y toma el mismo
+   margen lateral que el contenido. */
+body:has(.hm-inicio) > nav {
+  background-color: #171717;
+}
+body:has(.hm-inicio) > nav > div:first-child {
+  max-width: 83rem;
+  padding-inline: 1rem;
+}
+@media (min-width: 40rem) {
+  body:has(.hm-inicio) > nav > div:first-child {
+    padding-inline: 1.5rem;
+  }
+}
+
+/* Un punto por persona: la cuadrícula define cuántos caben. */
+.hm-puntos {
+  --col: 25;
+  --fil: 20;
+  aspect-ratio: var(--col) / var(--fil);
+  background-image: radial-gradient(
+    circle closest-side,
+    #171717 58%,
+    transparent 64%
+  );
+  background-size: calc(100% / var(--col)) calc(100% / var(--fil));
+}
+@media (min-width: 40rem) {
+  .hm-puntos {
+    --col: 50;
+    --fil: 10;
+  }
+}
+
+/* Deslizadores de "Arma tu taller". */
+.hm-rango {
+  appearance: none;
+  width: 100%;
+  height: 2.75rem;
+  background: transparent;
+  cursor: pointer;
+}
+.hm-rango::-webkit-slider-runnable-track {
+  height: 0.5rem;
+  border-radius: 99px;
+  background: linear-gradient(
+    to right,
+    #171717 var(--lleno),
+    rgb(23 23 23 / 0.2) var(--lleno)
+  );
+}
+.hm-rango::-moz-range-track {
+  height: 0.5rem;
+  border-radius: 99px;
+  background: linear-gradient(
+    to right,
+    #171717 var(--lleno),
+    rgb(23 23 23 / 0.2) var(--lleno)
+  );
+}
+.hm-rango::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: -0.625rem;
+  border: 4px solid #171717;
+  border-radius: 50%;
+  background: #fff;
+}
+.hm-rango::-moz-range-thumb {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 4px solid #171717;
+  border-radius: 50%;
+  background: #fff;
+}
+.hm-rango:focus-visible {
+  outline: 3px solid #171717;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hm-cae,
+  .hm-trazo,
+  .hm-aparece,
+  .hm-palabra,
+  .hm-crece-x,
+  .hm-crece-y,
+  .hm-sube,
+  .hm-gira,
+  .hm-marca,
+  .hm-barrido {
+    animation-delay: var(--d, 0s);
+    animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .hm-cae {
+    animation-name: hm-cae;
+    animation-duration: 0.7s;
+  }
+  /* Requiere pathLength={1}. */
+  .hm-trazo {
+    animation-name: hm-trazo;
+    animation-duration: var(--t, 0.6s);
+    animation-timing-function: ease-in-out;
+  }
+  .hm-aparece {
+    animation-name: hm-aparece;
+    animation-duration: 0.45s;
+    transform-origin: center;
+  }
+  .hm-palabra {
+    animation-name: hm-palabra;
+    animation-duration: 0.2s;
+  }
+  .hm-crece-x {
+    animation-name: hm-crece-x;
+    animation-duration: 0.6s;
+    transform-origin: left;
+  }
+  .hm-crece-y {
+    animation-name: hm-crece-y;
+    animation-duration: 0.6s;
+    transform-origin: bottom;
+  }
+  .hm-sube {
+    animation-name: hm-sube;
+    animation-duration: 0.55s;
+  }
+  .hm-gira {
+    animation-name: hm-gira;
+    animation-duration: 1.6s;
+    transform-origin: center;
+  }
+  .hm-marca {
+    animation-name: hm-marca;
+    animation-duration: 0.5s;
+  }
+  .hm-barrido {
+    animation-name: hm-barrido;
+    animation-duration: 2.2s;
+    animation-timing-function: linear;
+  }
+
+  /* El riel del proceso se llena con el avance de la lectura. */
+  @supports (animation-timeline: view()) {
+    .hm-riel {
+      transform-origin: top;
+      animation: hm-crece-y linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 55%;
+    }
+    @media (min-width: 64rem) {
+      .hm-riel {
+        transform-origin: left;
+        animation-name: hm-crece-x;
+        animation-range: cover 15% cover 50%;
+      }
+    }
+  }
+
+  .hm-pista {
+    animation: hm-pista 60s linear infinite;
+  }
+  .hm-pista:hover {
+    animation-play-state: paused;
+  }
+
+  @supports (interpolate-size: allow-keywords) {
+    .hm-abre {
+      interpolate-size: allow-keywords;
+    }
+    .hm-abre::details-content {
+      block-size: 0;
+      overflow: hidden;
+      transition:
+        block-size 0.3s ease,
+        content-visibility 0.3s allow-discrete;
+    }
+    .hm-abre[open]::details-content {
+      block-size: auto;
+    }
+  }
+}
+
+/* Sin movimiento, los logos se pueden recorrer a mano. */
+@media (prefers-reduced-motion: reduce) {
+  .hm-ventana {
+    overflow-x: auto;
+  }
+}
+
+svg .hm-aparece,
+svg .hm-gira,
+svg .hm-crece-x,
+svg .hm-crece-y {
+  transform-box: fill-box;
+}
+
+@keyframes hm-cae {
+  from {
+    opacity: 0;
+    transform: translateY(-2.5rem) rotate(-14deg);
+  }
+}
+@keyframes hm-trazo {
+  from {
+    stroke-dasharray: 1 1.1;
+    stroke-dashoffset: 1.02;
+  }
+  to {
+    stroke-dasharray: 1 1.1;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes hm-aparece {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+@keyframes hm-palabra {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes hm-crece-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes hm-crece-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes hm-sube {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes hm-gira {
+  from {
+    transform: rotate(-300deg);
+  }
+}
+@keyframes hm-marca {
+  from {
+    background-color: transparent;
+  }
+}
+@keyframes hm-barrido {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes hm-pista {
+  to {
+    transform: translateX(-50%);
+  }
+}

@@ -27,13 +27,13 @@ import tramarsa from "@/assets/logos/tramarsa.svg";
 
 import type { StaticImageData } from "next/image";
 
-interface Logo {
+export interface Logo {
   src: StaticImageData | string;
   alt: string;
   white?: boolean;
 }
 
-const logos: Logo[] = [
+export const logos: Logo[] = [
   { src: alignet, alt: "Alignet" },
   { src: ayesa, alt: "Ayesa" },
   { src: aynitech, alt: "Aynitech" },
@@ -44,7 +44,7 @@ const logos: Logo[] = [
   { src: enotria, alt: "Enotria", white: true },
   { src: gys, alt: "GYS" },
   { src: idsLatam, alt: "IDS Latam" },
-  { src: igp, alt: "IGP" },
+  { src: igp, alt: "IPG Mediabrands" },
   { src: labofta, alt: "Labofta" },
   { src: laPositiva, alt: "La Positiva" },
   { src: upc, alt: "UPC", white: true },
