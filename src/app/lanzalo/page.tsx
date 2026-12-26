@@ -279,9 +279,9 @@ export default function LanzaloPage() {
             <p className="text-lg font-bold">
               {NOMBRE}, programa en vivo con Claude
             </p>
-            <h1 className="mt-4 text-[2.6rem] font-extrabold leading-[1.1] tracking-tight text-balance sm:text-6xl xl:text-7xl xl:leading-[1.1]">
+            <h1 className="isolate mt-4 text-[2.6rem] font-extrabold leading-[1.1] tracking-tight text-balance sm:text-6xl xl:text-7xl xl:leading-[1.1]">
               Lleva tu idea a un producto en{" "}
-              <span className="inline-block whitespace-nowrap rounded-md bg-primary-400 px-2 pb-[0.06em] leading-none">
+              <span className="relative -z-10 inline-block whitespace-nowrap rounded-md bg-primary-400 px-2 pb-[0.06em] leading-none">
                 5 días
               </span>
             </h1>
