@@ -950,6 +950,18 @@
   .ng-historia {
     flex: 1;
   }
+  .ng-retrato {
+    background: var(--marca);
+  }
+  .ng-retrato img {
+    left: auto;
+    width: 52%;
+    object-position: 50% 22%;
+    mask-image: linear-gradient(to right, transparent, #000 45%);
+  }
+  .ng-retrato p {
+    background: none;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
