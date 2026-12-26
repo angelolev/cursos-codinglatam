@@ -78,8 +78,10 @@ function Cruce() {
           style={m(R + i * 0.22)}
           className={`flex items-center justify-between rounded-md px-3 py-1.5 text-sm sm:text-base ${falla ? "hm-marca bg-primary-400 font-bold" : ""}`}
         >
-          {factura}
-          {falla ?? (
+          <span>{factura}</span>
+          {falla ? (
+            <span>{falla}</span>
+          ) : (
             <Check
               style={m(R + 0.1 + i * 0.22)}
               className="hm-aparece h-5 w-5"
@@ -280,7 +282,7 @@ export function Trabajo() {
               className={`hm-cae ${GIROS[i]} rounded-lg border-2 border-[#171717] bg-white p-2.5 sm:p-3`}
             >
               <Papel className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={2} />
-              <p className="mt-1.5 text-xs font-bold leading-tight sm:text-sm">
+              <p className="mt-1.5 min-h-[2lh] text-xs font-bold leading-tight sm:text-sm">
                 {texto}
               </p>
             </li>
@@ -311,7 +313,7 @@ export function Trabajo() {
           ))}
         </svg>
 
-        <p className="min-h-[7.25rem] rounded-2xl rounded-tl-none bg-[#171717] p-4 text-base font-semibold leading-snug text-white sm:min-h-[6.25rem] sm:p-5 sm:text-lg">
+        <p className="min-h-[7.75rem] rounded-2xl rounded-tl-none bg-[#171717] p-4 text-base font-semibold leading-snug text-white sm:min-h-[7.25rem] sm:p-5 sm:text-lg">
           <span className="mb-1 block text-sm font-bold text-primary-400">
             Tu equipo le escribe a Claude
           </span>

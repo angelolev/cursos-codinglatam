@@ -13,7 +13,7 @@ function Duracion({ horas, meses }: Programa) {
               <span
                 key={i}
                 style={m(0.1 + i * 0.05)}
-                className="hm-aparece h-5 w-2.5 rounded-sm bg-[#171717] sm:w-4"
+                className="hm-aparece h-5 w-2.5 rounded-sm bg-[#171717] sm:w-3.5"
               />
             ))
           : Array.from({ length: meses ?? 0 }, (_, i) => (
