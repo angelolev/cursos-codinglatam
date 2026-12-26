@@ -46,17 +46,23 @@ export function Testimonios() {
   return (
     <section id="testimonios" className="scroll-mt-16 bg-white">
       <div className={`${contenedor} py-16 lg:py-28`}>
-        <h2 className={`${h2} max-w-[22ch]`}>
-          Lo que dicen quienes ya aprendieron con nosotros
-        </h2>
-        <div className="mt-10 lg:mt-14">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
+          <div>
+            <h2 className={h2}>
+              Lo que dicen quienes ya aprendieron con nosotros
+            </h2>
+            <p className="mt-4 max-w-[40ch] text-lg text-[#4a4a4a]">
+              Mira el video con nuestros alumnos o lee lo que publicaron en
+              LinkedIn.
+            </p>
+          </div>
           <Video
             id="9HbxKQGKzhM"
             titulo="Lo que opinan nuestros alumnos del curso de Claude"
           />
         </div>
         <AlVer>
-          <ul className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
+          <ul className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:mt-14">
             {CITAS.map((c, i) => (
               <li key={c.nombre} style={m(i * 0.12)} className="hm-sube">
                 <figure className="flex h-full flex-col justify-between gap-7 rounded-2xl bg-[#f6f1e7] p-6 sm:p-8">

@@ -28,8 +28,8 @@ export const CAPACITADAS: { nombre: string; rubro: string; href: string }[] = [
   },
   {
     nombre: "BAIZA Construcciones",
-    rubro: "Construcción",
-    href: "https://pe.linkedin.com/company/baiza-construccioness",
+    rubro: "Arquitectura, ingeniería y construcción",
+    href: "https://www.linkedin.com/company/baiza-construccioness/",
   },
 ];
 

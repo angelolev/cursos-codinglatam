@@ -39,8 +39,6 @@ const PUBLICOS = [
 
 export function Portada() {
   const [i, setI] = useState(0);
-  const { antes, marcado, despues, texto, accion, otra } = PUBLICOS[i];
-  const externo = accion.href.startsWith("http");
   return (
     <div className="min-w-0">
       <div
@@ -62,32 +60,46 @@ export function Portada() {
         ))}
       </div>
 
-      <div key={i} className="hm-sube">
-        {/* Altos reservados: al cambiar de público el resto no se mueve. */}
-        <h1 className="mt-7 min-h-[3.3em] text-[2.6rem] font-extrabold leading-[1.1] tracking-tight text-balance sm:min-h-[2.2em] sm:text-6xl lg:min-h-[3.3em] xl:text-7xl xl:leading-[1.1]">
-          {antes}
-          <span className="inline-block whitespace-nowrap rounded-md bg-primary-400 px-2 pb-[0.06em] leading-none">
-            {marcado}
-          </span>
-          {despues}
-        </h1>
-        <p className="mt-6 min-h-[4lh] max-w-[42ch] text-pretty text-xl leading-relaxed text-[#4a4a4a] sm:min-h-[3lh]">
-          {texto}
-        </p>
-        <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <a
-            href={accion.href}
-            {...(externo && { target: "_blank", rel: "noopener noreferrer" })}
-            className={boton}
-          >
-            {externo && <CalendarDays className="h-5 w-5" />}
-            {accion.texto}
-            <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
-          </a>
-          <a href={otra.href} className={botonLinea}>
-            {otra.texto}
-          </a>
-        </div>
+      {/* Los dos textos ocupan la misma celda: al cambiar, el resto no se mueve. */}
+      <div className="mt-7 grid">
+        {PUBLICOS.map((p, n) => {
+          const externo = p.accion.href.startsWith("http");
+          const Titulo = n === 0 ? "h1" : "h2";
+          return (
+            <div
+              key={p.nombre}
+              className={`col-start-1 row-start-1 ${n === i ? "hm-sube" : "invisible"}`}
+            >
+              <Titulo className="text-[2.6rem] font-extrabold leading-[1.1] tracking-tight text-balance sm:text-6xl sm:leading-[1.1] xl:text-7xl xl:leading-[1.1]">
+                {p.antes}
+                <span className="inline-block whitespace-nowrap rounded-md bg-primary-400 px-2 pb-[0.06em] leading-none">
+                  {p.marcado}
+                </span>
+                {p.despues}
+              </Titulo>
+              <p className="mt-6 max-w-[42ch] text-pretty text-xl leading-relaxed text-[#4a4a4a]">
+                {p.texto}
+              </p>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <a
+                  href={p.accion.href}
+                  {...(externo && {
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                  })}
+                  className={boton}
+                >
+                  {externo && <CalendarDays className="h-5 w-5" />}
+                  {p.accion.texto}
+                  <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
+                </a>
+                <a href={p.otra.href} className={botonLinea}>
+                  {p.otra.texto}
+                </a>
+              </div>
+            </div>
+          );
+        })}
       </div>
 
       <a
