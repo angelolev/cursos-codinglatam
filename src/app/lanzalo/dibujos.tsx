@@ -239,7 +239,7 @@ export function Terminado({ indice }: { indice: number }) {
     <AlVer>
       <div
         aria-hidden
-        className="flex aspect-[4/5] flex-col overflow-hidden rounded-2xl border-2 border-[#171717] bg-white text-left sm:aspect-square"
+        className="flex aspect-square flex-col overflow-hidden rounded-2xl border-2 border-[#171717] bg-white text-left"
       >
         <div className="flex items-center gap-1.5 border-b-2 border-[#171717] bg-[#f6f1e7] px-3 py-2.5">
           <span className="h-2 w-2 rounded-full bg-[#171717]/25" />

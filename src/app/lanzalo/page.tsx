@@ -104,7 +104,7 @@ const OPINIONES = [
   },
   {
     texto:
-      "Claude Code es más que una tecnología nueva; representa una nueva forma de trabajar, aprender y adaptarse con mayor velocidad. […] Agradecido con Coding Latam por la enseñanza, la guía y el espacio para seguir aprendiendo.",
+      "Claude Code es más que una tecnología nueva; representa una nueva forma de trabajar, aprender y adaptarse con mayor velocidad. […] Agradecido con Coding Latam por la enseñanza, la guía y el espacio para seguir aprendiendo durante este proceso.",
     nombre: "José Leonardo Machado Tabraj",
     cargo: "AI & Automation Product Owner (traducido del inglés)",
     publicacion: "7446270449925124096",
