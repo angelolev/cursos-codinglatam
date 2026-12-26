@@ -9,6 +9,7 @@
         "Escribes el plan con Claude y dejas listas tus cuentas"
       ],
       "resultado": "Una página que dice qué hace tu producto, para quién es y qué queda para después",
+      "herramientas": ["claude"],
       "corto": {
         "claves": ["Para quién es", "Una sola función", "El plan con Claude"],
         "resultado": "Tu plan en una página"
@@ -23,6 +24,7 @@
         "Compruebas que se lea y se use bien en el celular"
       ],
       "resultado": "Tu producto se puede recorrer en tu computadora, con datos de ejemplo",
+      "herramientas": ["claudeCode", "github"],
       "corto": {
         "claves": ["Tus pantallas", "Textos y colores", "Vista en el celular"],
         "resultado": "Pantallas que ya puedes recorrer"
@@ -37,6 +39,7 @@
         "Aprendes a explicarle un error a Claude para que lo corrija"
       ],
       "resultado": "La función principal trabaja con datos reales",
+      "herramientas": ["claudeCode", "supabase"],
       "corto": {
         "claves": ["Base de datos", "Función completa", "Corregir errores"],
         "resultado": "Tu función principal, con datos reales"
@@ -51,6 +54,7 @@
         "Revisas quién puede ver y cambiar cada dato"
       ],
       "resultado": "Otra persona ya lo usó y tú corregiste lo que encontró",
+      "herramientas": ["claudeCode", "netlify"],
       "corto": {
         "claves": [
           "Versión de prueba",
@@ -69,6 +73,7 @@
         "Lo presentas al grupo y ordenas tus próximos cambios"
       ],
       "resultado": "Un enlace público que funciona y que puedes compartir ese mismo día",
+      "herramientas": ["netlify", "github", "whatsapp"],
       "corto": {
         "claves": [
           "Publicar en internet",
@@ -93,36 +98,24 @@
   ],
   "ideas": [
     {
-      "idea": "Una plataforma de clases particulares",
-      "version": "La página de un profesor, con sus horarios y un formulario para pedir clase",
-      "corto": {
-        "idea": "Plataforma de clases",
-        "version": "Horarios y pedir una clase"
-      }
+      "negocio": "Una profesora particular",
+      "herramienta": "Su agenda en línea, donde los alumnos ven los horarios libres y reservan su clase",
+      "corto": "Agenda para reservar clases"
     },
     {
-      "idea": "Un sistema para controlar todo mi negocio",
-      "version": "El registro de ventas del día, con el total al cierre",
-      "corto": {
-        "idea": "Sistema para todo mi negocio",
-        "version": "Registro de ventas del día"
-      }
+      "negocio": "Una bodega de barrio",
+      "herramienta": "El registro de ventas del día, con el total listo al cierre",
+      "corto": "Ventas del día, con su total"
     },
     {
-      "idea": "Un marketplace de alquiler de herramientas",
-      "version": "Una lista de herramientas que dice cuáles están libres y deja pedirlas",
-      "corto": {
-        "idea": "Marketplace de herramientas",
-        "version": "Ver cuáles están libres y pedirlas"
-      }
+      "negocio": "Un alquiler de herramientas",
+      "herramienta": "Un catálogo que dice qué está libre y recibe los pedidos",
+      "corto": "Catálogo con lo que está libre"
     },
     {
-      "idea": "Una comunidad para dueños de mascotas",
-      "version": "Un directorio de veterinarias por distrito donde la gente sugiere nuevas",
-      "corto": {
-        "idea": "Comunidad de mascotas",
-        "version": "Directorio de veterinarias"
-      }
+      "negocio": "Una veterinaria",
+      "herramienta": "Un formulario de citas que guarda los datos de cada mascota",
+      "corto": "Citas con los datos de la mascota"
     }
   ],
   "paraQuien": [

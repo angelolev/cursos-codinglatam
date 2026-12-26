@@ -2,14 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  Award,
-  BriefcaseBusiness,
   Check,
   Clock,
-  CloudUpload,
   Database,
   Download,
-  GitBranch,
   KeyRound,
   Laptop,
   Layers,
@@ -21,18 +17,19 @@ import {
   Rocket,
   Store,
   TrendingUp,
-  Users,
   Video,
   Workflow,
   type LucideIcon,
 } from "lucide-react";
 import angeloImage from "@/assets/angelo-devfest.jpg";
+import anthropicWordmark from "@/assets/anthropic-wordmark.png";
 import { WhatsAppIcon } from "@/components/claude-brochure/primitives";
 import { AlVer } from "./AlVer";
 import { ClaseAClase } from "./ClaseAClase";
 import { Semana } from "./Semana";
 import contenido from "./contenido.json";
-import { Calendario, Cupos, ParaQuien, Recorte, Reloj } from "./dibujos";
+import { Calendario, Cupos, ParaQuien, Reloj, Terminado } from "./dibujos";
+import { HERRAMIENTAS, Logo, type IdHerramienta } from "./herramientas";
 import "./lanzalo.css";
 import {
   BROCHURE_URL,
@@ -75,23 +72,45 @@ const CUPO_URL =
 const ICONOS_CABE: LucideIcon[] = [Workflow, Database, Link2, MessageCircle];
 const ICONOS_NO_CABE: LucideIcon[] = [Store, Layers, Receipt, TrendingUp];
 const ICONOS_NECESITAS: LucideIcon[] = [Lightbulb, Laptop, Clock];
-const ICONOS_CUENTAS: LucideIcon[] = [Rocket, CloudUpload, Database, GitBranch];
+// Mismo orden que `cuentas` en contenido.json.
+const CUENTAS: IdHerramienta[] = ["claude", "netlify", "supabase", "github"];
 const ICONOS_INCLUYE: LucideIcon[] = [Video, Lightbulb, Rocket, KeyRound];
-const ANGELO: { icono: LucideIcon; dato: string; detalle: string }[] = [
+// Logos de Claude y Anthropic y mención al Claude Partner Network en la
+// certificación. Anthropic pide aprobarlos antes: con `false` queda solo texto.
+const CON_MARCAS: boolean = true;
+// Cifras de Angelo y Coding Latam. Deben coincidir con las de las otras páginas.
+const CIFRAS = [
+  { valor: "+1,500", texto: "personas formadas en IA" },
+  { valor: "+25", texto: "capacitaciones de IA dictadas" },
   {
-    icono: Award,
-    dato: "Certificado por Anthropic",
-    detalle: "Claude Certified Associate",
+    valor: "+20",
+    texto: "empresas con graduados, como Crehana, Culqi y Softtek",
+  },
+];
+
+// Publicaciones de LinkedIn de alumnos de "Claude Code desde cero" (2026), las
+// mismas de /claude. Citas textuales; la de José se tradujo del inglés.
+const OPINIONES = [
+  {
+    texto:
+      "Este curso me dio las bases para usar Claude Code de forma profesional, desde la automatización de tareas hasta el desarrollo de proyectos completos.",
+    nombre: "Sebastián Berrios Gómez",
+    cargo: "Fullstack Developer",
+    publicacion: "7447303531075764224",
   },
   {
-    icono: BriefcaseBusiness,
-    dato: "Ingeniero desde 2016",
-    detalle: "Senior Software Engineer en Tranzact",
+    texto:
+      "Gracias a Coding Latam por todos los aportes, conocimientos y experiencias compartidas que impulsan mi crecimiento profesional y tecnológico.",
+    nombre: "Roberto Gutiérrez Camarena",
+    cargo: "Director de EdTechLatam",
+    publicacion: "7465867780463001600",
   },
   {
-    icono: Users,
-    dato: "Más de 500 personas",
-    detalle: "formadas en IA con Coding Latam",
+    texto:
+      "Claude Code es más que una tecnología nueva; representa una nueva forma de trabajar, aprender y adaptarse con mayor velocidad. […] Agradecido con Coding Latam por la enseñanza, la guía y el espacio para seguir aprendiendo durante este proceso.",
+    nombre: "José Leonardo Machado Tabraj",
+    cargo: "AI & Automation Product Owner (traducido del inglés)",
+    publicacion: "7446270449925124096",
   },
 ];
 
@@ -178,9 +197,9 @@ function Dato({
   return (
     <div>
       <dt className="sr-only">{nombre}</dt>
-      <dd>
+      <dd className="flex flex-col items-center text-center">
         {dibujo}
-        <p className="mt-3.5 text-base font-bold">{children}</p>
+        <p className="mt-3.5 text-balance text-base font-bold">{children}</p>
       </dd>
     </div>
   );
@@ -200,7 +219,7 @@ function Alcance({
   className: string;
 }) {
   return (
-    <div className={`rounded-3xl p-7 sm:p-10 ${className}`}>
+    <div className={`rounded-3xl p-7 text-center sm:p-10 ${className}`}>
       <h3 className="text-2xl font-extrabold">{titulo}</h3>
       <AlVer>
         <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-9">
@@ -208,7 +227,7 @@ function Alcance({
             const Icono = iconos[i];
             return (
               <li key={t}>
-                <span className="relative block h-11 w-11">
+                <span className="relative mx-auto block h-11 w-11">
                   <Icono
                     className={`h-11 w-11 ${tachado ? "opacity-45" : ""}`}
                     strokeWidth={1.75}
@@ -236,7 +255,9 @@ function Alcance({
                     </svg>
                   )}
                 </span>
-                <p className="mt-4 text-lg font-bold leading-snug">{t}</p>
+                <p className="mt-4 text-balance text-lg font-bold leading-snug">
+                  {t}
+                </p>
               </li>
             );
           })}
@@ -252,18 +273,17 @@ export default function LanzaloPage() {
       <main className="w-full flex-grow bg-[#f6f1e7] pb-24 pt-16 text-[#171717] selection:bg-primary-400 selection:text-[#171717] lg:pb-0">
         {/* Portada */}
         <section
-          className={`${contenedor} grid grid-cols-1 items-center gap-12 pb-16 pt-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:pb-24 lg:pt-20`}
+          className={`${contenedor} grid grid-cols-1 items-center gap-12 pb-16 pt-12 lg:grid-cols-[1fr_1.08fr] lg:gap-14 lg:pb-24 lg:pt-20`}
         >
           <div className="min-w-0">
             <p className="text-lg font-bold">
               {NOMBRE}, programa en vivo con Claude
             </p>
-            <h1 className="mt-4 text-[2.6rem] font-extrabold leading-[1.1] tracking-tight text-balance sm:text-6xl xl:text-7xl xl:leading-[1.1]">
-              Lleva tu idea a internet en{" "}
-              <span className="inline-block whitespace-nowrap rounded-md bg-primary-400 px-2 pb-[0.06em] leading-none">
+            <h1 className="isolate mt-4 text-[2.6rem] font-extrabold leading-[1.1] tracking-tight text-balance sm:text-6xl xl:text-7xl xl:leading-[1.1]">
+              Lleva tu idea a un producto en{" "}
+              <span className="relative -z-10 inline-block whitespace-nowrap rounded-md bg-primary-400 px-2 pb-[0.06em] leading-none">
                 5 días
-              </span>{" "}
-              de clases en vivo
+              </span>
             </h1>
             <p className="mt-6 max-w-[42ch] text-pretty text-xl leading-relaxed text-[#4a4a4a]">
               Tú traes la idea. La construyes con Claude, 2 horas al día, sin
@@ -278,6 +298,17 @@ export default function LanzaloPage() {
               <strong className="text-[#171717]">{soles(PRECIO)}</strong> por
               persona. Claude Pro se paga aparte (US$ 20 al mes).
             </p>
+            <ul
+              aria-label="Herramientas del programa"
+              className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-base font-bold"
+            >
+              {CUENTAS.map((id) => (
+                <li key={id} className="flex items-center gap-2">
+                  <Logo id={id} className="h-6 w-6" />
+                  {HERRAMIENTAS[id].nombre}
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="mx-auto w-full min-w-0 max-w-xl lg:max-w-none">
@@ -291,7 +322,7 @@ export default function LanzaloPage() {
           className="border-y border-[#171717]/15"
         >
           <dl
-            className={`${contenedor} grid grid-cols-2 gap-x-5 gap-y-9 py-10 sm:gap-x-10 lg:grid-cols-[auto_auto_auto_auto] lg:justify-between`}
+            className={`${contenedor} grid grid-cols-2 gap-x-5 gap-y-9 py-10 sm:gap-x-10 lg:grid-cols-4`}
           >
             <Dato nombre="Días" dibujo={<Calendario dias={DIAS_DEL_MES} />}>
               {FECHAS ? mayuscula(FECHAS) : `Fechas: ${POR_CONFIRMAR}`}
@@ -334,20 +365,22 @@ export default function LanzaloPage() {
         {/* Alcance */}
         <section className="bg-white">
           <div className={`${contenedor} py-20 lg:py-28`}>
-            <h2 className={h2}>Tu idea grande, en su primera versión</h2>
-            <p className="mt-4 max-w-[60ch] text-lg text-[#4a4a4a]">
-              El lunes eliges la parte que más importa. Lo demás queda para
-              después.
+            <h2 className={`${h2} text-center`}>
+              Tu negocio, con su herramienta lista
+            </h2>
+            <p className="mx-auto mt-4 max-w-[60ch] text-balance text-center text-lg text-[#4a4a4a]">
+              En una semana, un negocio pequeño puede salir con su herramienta
+              terminada, publicada y lista para usarla con sus clientes.
             </p>
             <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
               {contenido.ideas.map((i, n) => (
-                <li key={i.idea}>
-                  <Recorte indice={n} />
+                <li key={i.negocio} className="text-center">
+                  <Terminado indice={n} />
                   <p className="mt-4 text-sm text-[#4a4a4a] sm:text-base">
-                    {i.corto.idea}
+                    {i.negocio}
                   </p>
                   <p className="mt-0.5 text-lg font-extrabold leading-snug text-balance sm:text-xl">
-                    {i.corto.version}
+                    {i.corto}
                   </p>
                 </li>
               ))}
@@ -373,15 +406,18 @@ export default function LanzaloPage() {
 
         {/* Para quién */}
         <section className={`${contenedor} py-20 lg:py-28`}>
-          <h2 className={h2}>Es para ti si…</h2>
+          <h2 className={`${h2} text-center`}>Es para ti si…</h2>
           <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-10">
             {contenido.paraQuien.map((p, i) => (
-              <div key={p.titulo}>
+              <div
+                key={p.titulo}
+                className="flex flex-col items-center text-center"
+              >
                 <ParaQuien indice={i} />
                 <h3 className="mt-6 text-xl font-extrabold leading-snug text-balance lg:text-2xl">
                   {p.titulo}
                 </h3>
-                <p className="mt-2 max-w-[34ch] text-lg text-[#4a4a4a]">
+                <p className="mt-2 max-w-[34ch] text-balance text-lg text-[#4a4a4a]">
                   {p.corto}
                 </p>
               </div>
@@ -411,19 +447,19 @@ export default function LanzaloPage() {
             </ul>
 
             <h3 className="mt-16 text-2xl font-extrabold sm:text-3xl">
-              Tus cuentas: solo una es de pago
+              Tus herramientas: solo una es de pago
             </h3>
             <ul className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-[1.7fr_1fr_1fr_1fr]">
               {contenido.cuentas.map((c, i) => {
-                const Icono = ICONOS_CUENTAS[i];
                 const pago = i === 0;
                 return (
                   <li
                     key={c.nombre}
-                    className={`rounded-2xl p-6 ${pago ? "bg-[#171717] text-white sm:col-span-3 lg:col-span-1" : "bg-white max-sm:grid max-sm:grid-cols-[auto_1fr_auto] max-sm:items-center max-sm:gap-x-4 max-sm:p-5"}`}
+                    className={`rounded-2xl p-6 ${pago ? "bg-[#171717] text-center text-white sm:col-span-3 lg:col-span-1" : "bg-white sm:text-center max-sm:grid max-sm:grid-cols-[auto_1fr_auto] max-sm:items-center max-sm:gap-x-4 max-sm:p-5"}`}
                   >
-                    <Icono
-                      className={`h-8 w-8 ${pago ? "text-primary-400" : ""}`}
+                    <Logo
+                      id={CUENTAS[i]}
+                      className={`h-9 w-9 ${pago ? "mx-auto" : "sm:mx-auto"}`}
                     />
                     <div className={pago ? "mt-5" : "sm:mt-5"}>
                       <p className="text-lg font-bold">{c.nombre}</p>
@@ -434,7 +470,7 @@ export default function LanzaloPage() {
                       </p>
                     </div>
                     <p
-                      className={`flex flex-wrap items-baseline gap-x-2 font-extrabold tracking-tight ${pago ? "mt-6 text-4xl" : "text-2xl max-sm:flex-col max-sm:items-end sm:mt-6 sm:text-3xl"}`}
+                      className={`flex flex-wrap items-baseline gap-x-2 font-extrabold tracking-tight ${pago ? "mt-6 justify-center text-4xl" : "text-2xl max-sm:flex-col max-sm:items-end sm:mt-6 sm:justify-center sm:text-3xl"}`}
                     >
                       {pago ? "US$ 20" : c.costo}
                       <span
@@ -463,57 +499,182 @@ export default function LanzaloPage() {
           </div>
         </section>
 
-        {/* Instructor */}
-        <section className="bg-white">
-          <div
-            className={`${contenedor} grid grid-cols-1 items-center gap-10 py-20 md:grid-cols-[20rem_1fr] lg:gap-16 lg:py-28`}
-          >
-            <Image
-              src={angeloImage}
-              alt="Angelo Leva dando una charla"
-              placeholder="blur"
-              sizes="(min-width: 768px) 320px, 100vw"
-              className="aspect-[4/5] w-full max-w-xs rounded-2xl object-cover"
-            />
-            <div>
-              <h2 className={h2}>Te acompaña Angelo Leva</h2>
-              <ul className="mt-8 space-y-5">
-                {ANGELO.map(({ icono: Icono, dato, detalle }) => (
-                  <li key={dato} className="flex items-center gap-4">
-                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-primary-400">
-                      <Icono className="h-7 w-7" />
-                    </span>
-                    <span>
-                      <span className="block text-xl font-extrabold leading-snug">
-                        {dato}
-                      </span>
-                      <span className="block text-base text-[#4a4a4a]">
-                        {detalle}
-                      </span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-base font-bold">
-                <a
-                  href="https://www.credly.com/badges/e90d057c-84b6-4814-9f23-838bc8071f65"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`underline decoration-primary-400 decoration-4 underline-offset-4 ${foco}`}
-                >
-                  Ver su certificación en Credly
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/angeloleva/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`underline decoration-primary-400 decoration-4 underline-offset-4 ${foco}`}
-                >
-                  LinkedIn
-                </a>
+        {/* Instructor: mismo diseño que la certificación de la página principal. */}
+        <section
+          id="instructor"
+          className="scroll-mt-16 bg-[#171717] text-white"
+        >
+          <div className={`${contenedor} py-20 lg:py-28`}>
+            <h2 className="max-w-[17ch] text-4xl font-extrabold leading-[1.08] tracking-tight text-balance sm:text-6xl xl:text-7xl">
+              Aprende con un instructor{" "}
+              <span className="text-primary-400">
+                certificado por Anthropic
+              </span>
+            </h2>
+            <div className="mt-12 grid grid-cols-1 gap-10 lg:mt-16 lg:grid-cols-[22rem_1fr] lg:gap-16 xl:grid-cols-[26rem_1fr]">
+              <Image
+                src={angeloImage}
+                alt="Angelo Leva dando una charla"
+                placeholder="blur"
+                sizes="(min-width: 1280px) 416px, (min-width: 1024px) 352px, 100vw"
+                className="aspect-[4/5] w-full max-w-md rounded-2xl object-cover object-[50%_20%] lg:max-w-none"
+              />
+              <div className="flex flex-col justify-between gap-10">
+                <div className="max-w-[62ch] text-pretty">
+                  <h3 className="text-3xl font-extrabold">Angelo Leva</h3>
+                  <p className="mt-1 text-lg text-white/70">
+                    Claude Certified Associate · Fundador de Coding Latam
+                  </p>
+                  <p className="mt-6 text-xl font-semibold leading-relaxed">
+                    Ayudo a personas, equipos y empresas a usar la IA de verdad:
+                    con práctica, no con teoría, para que Claude se convierta en
+                    horas ahorradas y no en un experimento más.
+                  </p>
+                  <p className="mt-4 text-lg leading-relaxed text-white/80">
+                    Estoy certificado por Anthropic como Claude Certified
+                    Associate. Con Coding Latam formé a más de 1,500 personas en
+                    Latinoamérica y dicté programas in-company para
+                    organizaciones como Enotria y Coinrefri.
+                  </p>
+                  <p className="mt-4 text-lg leading-relaxed text-white/80">
+                    Soy ingeniero de software desde 2016. Te enseño exactamente
+                    lo que uso todos los días.
+                  </p>
+                </div>
+
+                <div className="flex flex-col gap-7 rounded-2xl bg-white/[0.07] p-6 sm:flex-row sm:items-center sm:p-8">
+                  {CON_MARCAS && (
+                    <Logo
+                      id="claude"
+                      className="h-20 w-20 shrink-0 sm:h-24 sm:w-24"
+                    />
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xl font-extrabold leading-snug sm:text-2xl">
+                      Claude Certified Associate – Foundations
+                    </p>
+                    <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-lg text-white/80">
+                      Certificación oficial emitida por{" "}
+                      {CON_MARCAS ? (
+                        <Image
+                          src={anthropicWordmark}
+                          alt="Anthropic"
+                          sizes="160px"
+                          className="h-4 w-auto"
+                        />
+                      ) : (
+                        "Anthropic"
+                      )}
+                    </p>
+                    {CON_MARCAS && (
+                      <p className="mt-2 text-lg text-white/80">
+                        Coding Latam es miembro del Claude Partner Network.
+                      </p>
+                    )}
+                    <a
+                      href="https://www.credly.com/badges/e90d057c-84b6-4814-9f23-838bc8071f65"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-5 inline-block text-lg font-bold underline decoration-primary-400 decoration-4 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                    >
+                      Verificar en Credly
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
+
+            <dl className="mt-12 grid grid-cols-1 gap-x-6 gap-y-10 border-t border-white/20 pt-12 text-center sm:grid-cols-3 lg:mt-20 lg:pt-16">
+              {CIFRAS.map((c) => (
+                <div
+                  key={c.valor}
+                  className="flex flex-col-reverse justify-end"
+                >
+                  <dt className="mx-auto mt-2 max-w-[24ch] text-balance text-base text-white/80 sm:text-lg">
+                    {c.texto}
+                  </dt>
+                  <dd className="text-4xl font-extrabold tracking-tight sm:text-6xl">
+                    {c.valor}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
+        </section>
+
+        {/* Testimonios. Son de otros cursos y la página lo dice: al terminar la
+            primera edición, cambiarlos por los de Lánzalo. */}
+        <section className={`${contenedor} py-20 lg:py-28`}>
+          <h2 className={h2}>Ya aprendieron con Angelo</h2>
+          <p className="mt-4 max-w-[60ch] text-lg text-[#4a4a4a]">
+            Lo que cuentan los alumnos de otros cursos de Coding Latam. Esta es
+            la primera edición de {NOMBRE}.
+          </p>
+          <div className="mt-10 grid grid-cols-1 items-center gap-10 lg:mt-12 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
+            <div className="relative aspect-video overflow-hidden rounded-2xl bg-[#171717]">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/9HbxKQGKzhM"
+                title="Lo que opinan los alumnos del curso de Claude"
+                className="absolute inset-0 h-full w-full"
+                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                loading="lazy"
+              />
+            </div>
+            <figure>
+              <blockquote className="border-l-4 border-primary-400 pl-6 text-2xl font-extrabold leading-snug text-pretty sm:text-[1.7rem] sm:leading-snug">
+                “Definitivamente ha sido muy divertido e interesante usar esta
+                herramienta que desde ya la estoy usando en mi trabajo y
+                proyectos personales.”
+              </blockquote>
+              <figcaption className="mt-6 pl-7">
+                <span className="block text-lg font-bold">
+                  Luis Fernando Ormachea
+                </span>
+                <span className="block text-base text-[#4a4a4a]">
+                  NoSQL Team Lead en Aynitech
+                </span>
+                <a
+                  href="https://www.linkedin.com/feed/update/urn:li:share:7445646280707604480/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`mt-3 inline-block font-bold underline decoration-primary-400 decoration-4 underline-offset-4 ${foco}`}
+                >
+                  Ver su publicación
+                </a>
+              </figcaption>
+            </figure>
+          </div>
+          <ul className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-3 lg:mt-16">
+            {OPINIONES.map((o) => (
+              <li key={o.nombre}>
+                <figure className="flex h-full flex-col justify-between gap-6 rounded-3xl bg-white p-7">
+                  <blockquote className="text-pretty text-lg font-bold leading-relaxed">
+                    “{o.texto}”
+                  </blockquote>
+                  <figcaption>
+                    <span className="block text-lg font-bold">{o.nombre}</span>
+                    <span className="block text-base text-[#4a4a4a]">
+                      {o.cargo}
+                    </span>
+                    <a
+                      href={`https://www.linkedin.com/feed/update/urn:li:share:${o.publicacion}/`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Ver la publicación de ${o.nombre} en LinkedIn`}
+                      className={`mt-3 inline-block font-bold underline decoration-primary-400 decoration-4 underline-offset-4 ${foco}`}
+                    >
+                      Ver su publicación
+                    </a>
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-base text-[#4a4a4a]">
+            Las publicaciones son del curso “Claude Code desde cero”, 2026.
+          </p>
         </section>
 
         {/* Inversión */}

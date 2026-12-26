@@ -1,32 +1,54 @@
 import type { CSSProperties, ReactNode } from "react";
+import { Fraunces } from "next/font/google";
+import Image, { type StaticImageData } from "next/image";
 import {
+  ArrowUp,
   Bell,
+  CalendarDays,
   Check,
-  Globe,
+  Lock,
   MousePointer2,
-  MessageCircle,
-  X,
+  Plus,
+  RotateCw,
+  Users,
 } from "lucide-react";
+import tortaChocolate from "@/assets/lanzalo/torta-chocolate.webp";
+import tortaFresa from "@/assets/lanzalo/torta-fresa.webp";
+import tortaVainilla from "@/assets/lanzalo/torta-vainilla.webp";
+import { Logo } from "./herramientas";
+import "./ejemplo.css";
 
 // El ejemplo de la página: Carmen vende tortas por WhatsApp y se le pierden
-// los pedidos. Es siempre la misma ventana, y en cada clase gana algo nuevo.
-// La usan la portada (ClaseAClase) y el temario (Semana). Es ilustrativo.
+// los pedidos. Es siempre el mismo navegador, y en cada clase gana algo nuevo.
+// Lo usan la portada (ClaseAClase) y el temario (Semana). Es ilustrativo: la
+// tienda, los pedidos y las personas son inventados.
+//
+// Todo mide en múltiplos de --u (ver ejemplo.css), que depende del ancho de la
+// ventana: se ve igual de fino en un celular que en una pantalla grande.
+
+const marca = Fraunces({
+  subsets: ["latin"],
+  weight: ["600"],
+  display: "swap",
+  preload: false,
+  variable: "--tc-marca",
+});
 
 export const CLASES = [
   {
-    titulo: "La idea, en una hoja",
+    titulo: "La idea, hecha un plan",
     mensaje:
       "Vendo tortas por WhatsApp y se me pierden los pedidos. ¿Qué construyo primero?",
   },
   {
     titulo: "Ya se ve en pantalla",
     mensaje:
-      "Haz una página con mis tortas, un día para elegir y un botón para pedir.",
+      "Haz una página cálida con mis tortas, sus precios y un botón para pedir.",
   },
   {
     titulo: "Ya recibe pedidos",
     mensaje:
-      "Cuando alguien pida, guarda el pedido y muéstramelo en una lista.",
+      "Cuando alguien pida, guarda el pedido con su nombre y el día de entrega.",
   },
   {
     titulo: "Una clienta la prueba",
@@ -35,263 +57,421 @@ export const CLASES = [
   },
   {
     titulo: "Producto terminado",
-    mensaje: "Publícala en internet y dame el enlace para compartirla.",
+    mensaje:
+      "Publícala en internet y hazme un panel con los pedidos de cada día.",
   },
 ];
 
+/** Retraso de una animación de lanzalo.css, en segundos. */
 const d = (retraso: number, fondo?: string) =>
   ({
     "--d": `${retraso}s`,
     ...(fondo && { "--fondo": fondo }),
   }) as CSSProperties;
 
+// Fotos generadas con IA y recortadas; son parte del ejemplo.
 const TORTAS = [
-  { nombre: "Chocolate", masa: "#6b4230", crema: "#3f251a" },
-  { nombre: "Vainilla", masa: "#f0d08c", crema: "#fff6df" },
-  { nombre: "Fresa", masa: "#f3b6ae", crema: "#d9675f" },
+  { nombre: "Chocolate", foto: tortaChocolate, precio: 95, fondo: "#f1dfd3" },
+  { nombre: "Vainilla", foto: tortaVainilla, precio: 75, fondo: "#f8edcf" },
+  { nombre: "Fresa", foto: tortaFresa, precio: 85, fondo: "#fadcd9" },
 ];
 
-function Torta({ masa, crema }: { masa: string; crema: string }) {
-  return (
-    <svg viewBox="0 0 64 44" className="h-11 w-auto sm:h-12">
-      <ellipse cx="32" cy="39" rx="29" ry="4" fill="#171717" opacity="0.12" />
-      <path d="M9 18h46v17a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4z" fill={masa} />
-      <path
-        d="M9 20a5 5 0 0 1 5-5h36a5 5 0 0 1 5 5v4c0 5-6 5-6 1 0 6-8 6-8 0 0 4-7 4-7 0 0 7-8 7-8 0 0 4-7 4-7 0 0 5-10 5-10-1z"
-        fill={crema}
-      />
-      <circle cx="32" cy="10" r="4.5" fill="#d23b3b" />
-      <path
-        d="M32 6c1-3 3-4 5-4"
-        fill="none"
-        stroke="#171717"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-function Opcion({
-  children,
-  elegida,
-  retraso,
+function Foto({
+  src,
+  className,
+  sizes = "128px",
 }: {
-  children: ReactNode;
-  elegida?: boolean;
-  /** Si llega, la opción se marca en ese momento. */
-  retraso?: number;
+  src: StaticImageData;
+  className?: string;
+  sizes?: string;
 }) {
   return (
-    <span
-      style={retraso === undefined ? undefined : d(retraso)}
-      className={`flex h-8 flex-1 items-center justify-center rounded-md border-2 text-sm font-bold ${
-        elegida
-          ? `border-[#171717] bg-primary-400 ${retraso === undefined ? "" : "lz-elige"}`
-          : "border-[#171717]/15"
-      }`}
-    >
-      {children}
-    </span>
+    <Image
+      src={src}
+      alt=""
+      sizes={sizes}
+      loading="eager"
+      className={className}
+    />
   );
 }
 
-/** Clase 1: el problema y lo que se decide construir. */
-function Hoja() {
+/** Clase 1: la conversación con Claude y el plan que sale de ella. */
+function Plan() {
   return (
-    <div className="flex h-full flex-col justify-center">
-      <p className="lz-sube text-lg font-extrabold leading-snug sm:text-xl">
-        “Me piden tortas por WhatsApp y se me pierden los pedidos.”
-      </p>
-      <ul className="mt-5 space-y-2.5 font-bold">
-        {["Ver las tortas", "Elegir el día", "Dejar el pedido"].map((t, i) => (
-          <li
-            key={t}
-            className="lz-sube flex items-center gap-2.5"
-            style={d(0.8 + i * 0.35)}
-          >
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary-400">
-              <Check className="h-4 w-4" strokeWidth={3} />
-            </span>
-            {t}
-          </li>
-        ))}
-      </ul>
-      <p
-        className="lz-sube mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold text-[#6b6b6b]"
-        style={d(2.1)}
-      >
-        Para después:
-        {["Delivery", "Pagos", "Puntos"].map((t) => (
-          <span key={t} className="flex items-center gap-1">
-            <X className="h-3.5 w-3.5" strokeWidth={3} />
-            {t}
-          </span>
-        ))}
-      </p>
-    </div>
-  );
-}
-
-/** Clases 2 a 5: la misma página, cada vez más completa. */
-function Tienda({ clase }: { clase: number }) {
-  const boceto = clase === 1;
-  const pide = clase === 2;
-  const prueba = clase === 3;
-  const lista = clase === 4;
-  // Lo que ya se eligió en una clase anterior aparece marcado desde el inicio.
-  const elegido = clase >= 2;
-  return (
-    <div className="relative flex h-full flex-col justify-between">
-      <p
-        className={`text-lg font-extrabold leading-none sm:text-xl ${boceto ? "lz-aparece origin-left" : ""}`}
-      >
-        Tortas Carmen
-      </p>
-
-      <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
-        {TORTAS.map((t, i) => {
-          const suya = elegido && i === 0;
-          return (
-            <div
-              key={t.nombre}
-              style={
-                boceto
-                  ? d(0.3 + i * 0.2)
-                  : pide && suya
-                    ? d(0.7, "#f6f1e7")
-                    : {}
-              }
-              className={`flex flex-col items-center rounded-lg border-2 pb-1.5 pt-2.5 ${
-                suya
-                  ? `border-[#171717] bg-primary-100 ${pide ? "lz-elige" : ""}`
-                  : `border-transparent bg-[#f6f1e7] ${boceto ? "lz-boceto" : ""}`
-              }`}
-            >
-              <span
-                className={boceto ? "lz-aparece" : ""}
-                style={boceto ? d(0.9 + i * 0.2) : undefined}
-              >
-                <Torta masa={t.masa} crema={t.crema} />
-              </span>
-              <span className="mt-1 text-xs font-bold sm:text-sm">
-                {t.nombre}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-
-      <div className="grid grid-cols-2 gap-3">
-        <div
-          className={boceto ? "lz-sube" : ""}
-          style={boceto ? d(1.5) : undefined}
-        >
-          <p className="mb-1 text-xs font-bold text-[#4a4a4a]">¿Qué día?</p>
-          <div className="flex gap-1">
-            <Opcion>Vie</Opcion>
-            <Opcion elegida={elegido} retraso={pide ? 1.5 : undefined}>
-              Sáb
-            </Opcion>
-            <Opcion>Dom</Opcion>
-          </div>
-        </div>
-        {clase >= 3 && (
-          <div
-            className={`relative ${prueba ? "lz-aparece" : ""}`}
-            style={prueba ? d(1.9) : undefined}
-          >
-            <p className="mb-1 flex items-center gap-1.5 text-xs font-bold text-[#4a4a4a]">
-              Personas
-              {prueba && (
-                <span className="rounded bg-[#171717] px-1.5 py-px text-[0.65rem] text-white">
-                  Nuevo
-                </span>
-              )}
-            </p>
-            <div className="flex gap-1">
-              <Opcion>10</Opcion>
-              <Opcion elegida retraso={prueba ? 2.7 : undefined}>
-                20
-              </Opcion>
-              <Opcion>30</Opcion>
-            </div>
-          </div>
-        )}
-      </div>
-
-      <p
-        className={`relative flex h-10 items-center justify-center rounded-lg bg-[#171717] font-bold text-white ${boceto ? "lz-sube" : pide ? "lz-clic" : ""}`}
-        style={boceto ? d(1.8) : pide ? d(2.4) : undefined}
-      >
-        Pedir torta
-      </p>
-
-      {/* Lo que ve Carmen */}
-      <p
-        className={`flex h-10 items-center gap-2 rounded-lg px-3 text-[0.8rem] font-bold leading-tight sm:text-sm ${
-          boceto
-            ? "lz-sube border-2 border-dashed border-[#171717]/20 text-[#6b6b6b]"
-            : `bg-primary-400 ${pide ? "lz-sube" : lista ? "lz-aparece" : ""}`
-        }`}
-        style={boceto ? d(2.2) : pide ? d(2.8) : lista ? d(1.2) : undefined}
-      >
-        {boceto ? (
-          "Todavía no guarda pedidos"
-        ) : lista ? (
-          <>
-            <Bell className="h-4 w-4 shrink-0" strokeWidth={2.5} />3 pedidos
-            nuevos para el sábado
-          </>
-        ) : (
-          <>
-            <Check className="h-4 w-4 shrink-0" strokeWidth={3} />
-            Guardado: Chocolate, sábado
-          </>
-        )}
-      </p>
-
-      {pide && (
-        <MousePointer2
-          className="lz-recorre absolute left-1/2 top-[74%] h-6 w-6 fill-white opacity-0"
-          strokeWidth={2.25}
-        />
-      )}
-      {prueba && (
-        <p
-          className="lz-aparece absolute -right-1 -top-1 flex max-w-[13.5rem] origin-top-right items-start gap-2 rounded-2xl rounded-tr-sm bg-[#171717] px-3.5 py-2.5 text-sm font-semibold leading-snug text-white"
-          style={d(0.4)}
-        >
-          <MessageCircle className="mt-0.5 h-4 w-4 shrink-0" />
-          ¿Dónde digo para cuántas personas es?
+    <div className="tc-plan">
+      <div className="tc-chat">
+        <p className="tc-yo lz-sube">
+          Me piden tortas por WhatsApp y se me pierden los pedidos.
         </p>
-      )}
+        <div className="tc-claude lz-sube" style={d(0.6)}>
+          <Logo id="claude" className="tc-ico" />
+          <p>
+            Empecemos por una sola cosa: que cada pedido quede anotado, con su
+            día.
+          </p>
+        </div>
+        <p className="tc-yo lz-sube" style={d(1.2)}>
+          ¡Eso! Lo demás, después.
+        </p>
+        <p className="tc-escribe">
+          Escríbele a Claude
+          <span>
+            <ArrowUp />
+          </span>
+        </p>
+      </div>
+      <div className="tc-doc lz-sube" style={d(1.5)}>
+        <p className="tc-marca">Tortas Carmen</p>
+        <p className="tc-gris">Plan de la primera versión</p>
+        <dl>
+          <div>
+            <dt>Para</dt>
+            <dd>Clientas que hoy piden por WhatsApp</dd>
+          </div>
+          <div>
+            <dt>Hace</dt>
+            <dd>Recibir pedidos con torta y día</dd>
+          </div>
+        </dl>
+        <div className="tc-bocetos">
+          {["Tienda", "Pedido", "Panel"].map((t, i) => (
+            <div key={t} className="lz-sube" style={d(2 + i * 0.25)}>
+              <span className={`tc-boceto tc-boceto-${i}`}>
+                <i />
+                <i />
+                <i />
+                <i />
+              </span>
+              {t}
+            </div>
+          ))}
+        </div>
+        <p className="tc-luego lz-sube" style={d(2.9)}>
+          Para después: <s>Delivery</s> <s>Pagos</s> <s>Puntos</s>
+        </p>
+      </div>
     </div>
   );
 }
 
-/** La ventana del ejemplo al final de una clase (0 a 4). */
-export function Producto({ clase }: { clase: number }) {
+/** Clases 2 y 5: la tienda, armándose o ya terminada. */
+function Tienda({ arma = false }: { arma?: boolean }) {
+  const paso = (clase: string, retraso: number) =>
+    arma ? { className: `${clase} lz-sube`, style: d(retraso) } : { className: clase };
   return (
-    <>
-      <div className="flex h-11 items-center gap-1.5 border-b border-[#171717]/10 px-4">
-        {[0, 1, 2].map((i) => (
-          <span key={i} className="h-2.5 w-2.5 rounded-full bg-[#171717]/15" />
-        ))}
+    <div className="tc-tienda">
+      <div {...paso("tc-nav", 0)}>
+        <p className="tc-marca">Tortas Carmen</p>
+        <p className="tc-enlaces">
+          <span>Tortas</span>
+          <span>Cómo pedir</span>
+          <span>Contacto</span>
+        </p>
+        <span className="tc-boton">Pedir</span>
+      </div>
+      <div {...paso("tc-portada", 0.35)}>
+        <div>
+          <p className="tc-marca">Una torta hecha para tu día</p>
+          <p>Horneada en casa, a tu medida.</p>
+          <span className="tc-boton tc-boton-claro">Ver tortas</span>
+        </div>
         <span
-          className={`ml-2 flex h-6 items-center gap-1.5 rounded-full px-3 text-xs font-bold transition-colors duration-500 ${clase === 4 ? "bg-primary-400" : "w-36 bg-[#171717]/[0.07]"}`}
+          className={`tc-estrella ${arma ? "lz-aparece" : ""}`}
+          style={arma ? d(0.8) : undefined}
         >
-          {clase === 4 && (
-            <>
-              <Globe className="h-3.5 w-3.5" strokeWidth={2.5} />
-              tortas-carmen, en internet
-            </>
-          )}
+          <Foto src={tortaChocolate} sizes="260px" />
         </span>
       </div>
-      <div key={clase} className="h-[19.5rem] p-4 sm:h-[20.5rem] sm:p-5">
-        {clase === 0 ? <Hoja /> : <Tienda clase={clase} />}
+      <div className="tc-lista">
+        {TORTAS.map((t, i) => (
+          <div key={t.nombre} {...paso("tc-torta", 1.2 + i * 0.22)}>
+            <span style={{ background: t.fondo }}>
+              <Foto src={t.foto} />
+            </span>
+            <p>{t.nombre}</p>
+            <p className="tc-gris">
+              desde <b>S/ {t.precio}</b>
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const DIAS = [
+  ["Jue", 14],
+  ["Vie", 15],
+  ["Sáb", 16],
+  ["Dom", 17],
+] as const;
+
+function Dias({ retraso }: { retraso?: number }) {
+  return (
+    <div className="tc-dias">
+      {DIAS.map(([dia, n]) => (
+        <span
+          key={dia}
+          className={
+            n === 16 ? `tc-si ${retraso === undefined ? "" : "lz-elige"}` : ""
+          }
+          style={
+            n === 16 && retraso !== undefined ? d(retraso, "#fff") : undefined
+          }
+        >
+          {dia}
+          <b>{n}</b>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+const FILAS = [
+  ["Rosa Medina", "Vainilla", "vie 15"],
+  ["Jorge Salas", "Fresa", "sáb 16"],
+  ["Elena Ríos", "Chocolate", "dom 17"],
+  ["Marco Vela", "Vainilla", "dom 17"],
+];
+
+/** Clase 3: alguien pide y el pedido aparece guardado en la base de datos. */
+function Pedido() {
+  return (
+    <div className="tc-pedido">
+      <div className="tc-form">
+        <div className="tc-elegida">
+          <span>
+            <Foto src={tortaChocolate} />
+          </span>
+          <div>
+            <p className="tc-marca">Torta de chocolate</p>
+            <p className="tc-gris">Bizcocho húmedo y fresas</p>
+          </div>
+        </div>
+        <p className="tc-campo">Día de entrega</p>
+        <Dias retraso={0.9} />
+        <p className="tc-campo">A nombre de</p>
+        <p className="tc-entrada">
+          <span className="tc-escrito">Lucía Paredes</span>
+        </p>
+        <div className="tc-total">
+          <p>
+            <span className="tc-gris">Total</span>
+            <b>S/ 95</b>
+          </p>
+          <span className="tc-boton lz-clic" style={d(2.4)}>
+            Confirmar pedido
+          </span>
+        </div>
+      </div>
+      <div className="tc-datos">
+        <p>
+          <Logo id="supabase" className="tc-ico" />
+          pedidos
+          <span className="lz-sube" style={d(2.9)}>
+            <Check /> Guardado
+          </span>
+        </p>
+        <div className="tc-fila tc-cabeza">
+          <span>cliente</span>
+          <span>torta</span>
+          <span>entrega</span>
+        </div>
+        <div className="tc-fila tc-nueva lz-sube" style={d(2.7)}>
+          <span>Lucía Paredes</span>
+          <span>Chocolate</span>
+          <span>sáb 16</span>
+        </div>
+        {FILAS.map((f) => (
+          <div key={f[0]} className="tc-fila">
+            {f.map((v) => (
+              <span key={v}>{v}</span>
+            ))}
+          </div>
+        ))}
+      </div>
+      <MousePointer2 className="tc-cursor" strokeWidth={1.75} />
+    </div>
+  );
+}
+
+function Mensaje({
+  inicial,
+  nombre,
+  children,
+  retraso,
+  className = "",
+}: {
+  inicial: string;
+  nombre: string;
+  children: ReactNode;
+  retraso: number;
+  className?: string;
+}) {
+  return (
+    <div className={`tc-nota lz-sube ${className}`} style={d(retraso)}>
+      <p>
+        <span>{inicial}</span>
+        {nombre}
+      </p>
+      {children}
+    </div>
+  );
+}
+
+/** Clase 4: una clienta la usa en su celular y se corrige lo que faltaba. */
+function Prueba() {
+  return (
+    <div className="tc-prueba">
+      <Mensaje
+        inicial="R"
+        nombre="Rosa, clienta"
+        retraso={0.4}
+        className="tc-nota-a"
+      >
+        “Está linda. Pero ¿dónde digo para cuántas personas es?”
+      </Mensaje>
+      <div className="tc-celular">
+        <div>
+          <span className="tc-celular-foto">
+            <Foto src={tortaChocolate} sizes="160px" />
+          </span>
+          <p className="tc-marca">Torta de chocolate</p>
+          <div className="lz-aparece" style={d(1.7)}>
+            <p className="tc-campo">
+              <Users /> ¿Para cuántos?
+            </p>
+            <div className="tc-dias tc-personas">
+              <span>10</span>
+              <span className="tc-si lz-elige" style={d(2.5, "#fff")}>
+                20
+              </span>
+              <span>30</span>
+            </div>
+          </div>
+          <p className="tc-campo">
+            <CalendarDays /> Entrega
+          </p>
+          <Dias />
+          <span className="tc-boton">Confirmar pedido</span>
+        </div>
+      </div>
+      <div className="tc-nota tc-nota-b lz-sube" style={d(1.3)}>
+        <p>
+          <Logo id="claudeCode" className="tc-ico" />
+          Corregido
+        </p>
+        <ul>
+          <li>
+            <Check /> Elegir 10, 20 o 30 personas
+          </li>
+          <li>
+            <Check /> El precio cambia con el tamaño
+          </li>
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+const PEDIDOS = [
+  {
+    foto: tortaChocolate,
+    fondo: "#f1dfd3",
+    nombre: "Lucía Paredes",
+    que: "Chocolate, 20 personas",
+    estado: "Nuevo",
+  },
+  {
+    foto: tortaFresa,
+    fondo: "#fadcd9",
+    nombre: "Jorge Salas",
+    que: "Fresa, 10 personas",
+    estado: "En horno",
+  },
+  {
+    foto: tortaVainilla,
+    fondo: "#f8edcf",
+    nombre: "Ana Quispe",
+    que: "Vainilla, 30 personas",
+    estado: "Lista",
+  },
+];
+
+/** Clase 5: la tienda publicada y, encima, lo que ve Carmen. */
+function Terminado() {
+  return (
+    <>
+      <Tienda />
+      <div className="tc-panel lz-sube" style={d(0.5)}>
+        <p>
+          <span className="tc-marca">Pedidos</span>
+          <span className="tc-aviso lz-aparece" style={d(1.7)}>
+            <Bell /> 1 nuevo
+          </span>
+        </p>
+        <div className="tc-cifras">
+          <p>
+            <b>12</b> para el sábado 16
+          </p>
+          <p>
+            <b>S/ 1,140</b> en ventas
+          </p>
+        </div>
+        {PEDIDOS.map((p, i) => (
+          <div
+            key={p.nombre}
+            className="tc-orden lz-sube"
+            style={d(0.9 + i * 0.2)}
+          >
+            <span style={{ background: p.fondo }}>
+              <Foto src={p.foto} />
+            </span>
+            <p>
+              <b>{p.nombre}</b>
+              {p.que}
+            </p>
+            <i data-estado={i}>{p.estado}</i>
+          </div>
+        ))}
       </div>
     </>
+  );
+}
+
+const DIRECCIONES = [
+  "claude.ai",
+  "localhost:3000",
+  "localhost:3000/pedir",
+  "prueba--tortas-carmen.netlify.app",
+  "tortas-carmen.netlify.app",
+];
+const PANTALLAS = [Plan, () => <Tienda arma />, Pedido, Prueba, Terminado];
+
+/** El navegador del ejemplo al final de una clase (0 a 4). */
+export function Producto({ clase }: { clase: number }) {
+  const Pantalla = PANTALLAS[clase];
+  return (
+    <div className={`tc ${marca.variable}`}>
+      <div className="tc-ventana">
+        <div className="tc-barra">
+          <span className="tc-puntos">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className="tc-direccion">
+            <Lock />
+            <span>{DIRECCIONES[clase]}</span>
+            <RotateCw />
+          </span>
+          <Plus />
+        </div>
+        <div key={clase} className="tc-pantalla">
+          <Pantalla />
+        </div>
+      </div>
+    </div>
   );
 }

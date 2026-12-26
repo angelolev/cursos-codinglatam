@@ -147,7 +147,7 @@ export function ClaseAClase() {
         <div
           aria-hidden
           key={vuelta}
-          className="overflow-hidden rounded-2xl rounded-tr-none border-[3px] border-[#171717] bg-white sm:border-4"
+          className="overflow-hidden rounded-2xl rounded-tr-none border-2 border-[#171717] bg-white shadow-[0_40px_70px_-35px_rgba(53,32,27,0.6)]"
         >
           <Producto clase={clase} />
         </div>
@@ -155,7 +155,7 @@ export function ClaseAClase() {
           <p
             aria-hidden
             style={{ "--d": "0.5s" } as CSSProperties}
-            className="lz-aparece absolute -bottom-7 -right-3 flex items-center gap-2 rounded-full border-[3px] border-[#171717] bg-primary-400 px-5 py-2.5 text-lg font-extrabold sm:-right-6"
+            className="lz-aparece absolute -bottom-5 -right-2 flex items-center gap-1.5 rounded-full border-2 border-[#171717] bg-primary-400 px-4 py-2 text-base font-extrabold sm:-right-5"
           >
             <Check className="h-5 w-5" strokeWidth={3.5} />
             Publicado
