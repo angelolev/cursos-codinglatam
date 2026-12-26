@@ -185,7 +185,7 @@ const SEMANA: { dia: string; n: number; clases: Clase[]; libres: number[] }[] =
       n: 15,
       clases: [
         [0, 1, "Diego", "Áreas", 3],
-        [2, 1, "Renata", "Porcentajes", 4],
+        [2, 1, "Renata", "Raíces", 4],
       ],
       libres: [1, 3, 4],
     },
@@ -338,7 +338,7 @@ function Bodega() {
           <div className="ng-cuenta">
             {[
               ["2", "Arroz, 1 kg", "9.00"],
-              ["3", "Leche, 1 lata", "12.60"],
+              ["3", "Leche", "12.60"],
               ["1", "Huevos, 1 kg", "8.90"],
             ].map(([cant, que, monto], i) => (
               <p key={que} className="lz-sube" style={d(0.9 + i * 0.25)}>
