@@ -1,16 +1,21 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { CAPACITACIONES, PERSONAS_FORMADAS } from "@/components/home/datos";
 
 export const alt =
-  "Coding Latam — Capacitación e implementación de IA para empresas";
+  "Coding Latam: capacitación en IA para empresas y profesionales";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+const CIFRAS = [
+  [PERSONAS_FORMADAS, "personas formadas en IA"],
+  [CAPACITACIONES, "capacitaciones dictadas"],
+] as const;
+
 // Imagen por defecto para compartir el sitio (home y páginas sin imagen
-// propia, vía DEFAULT_IMAGE en utils/metadata.ts). Repite el mensaje del hero
-// del home con sus colores y la tipografía del sitio (Plus Jakarta Sans; en
-// .ttf porque next/og no acepta woff2).
+// propia, vía DEFAULT_IMAGE en utils/metadata.ts). Repite el título del inicio
+// con sus colores. next/og necesita archivos .ttf.
 export default async function OpengraphImage() {
   const fonts = join(process.cwd(), "src/assets/fonts");
   const [medium, extraBold] = await Promise.all([
@@ -19,70 +24,86 @@ export default async function OpengraphImage() {
   ]);
 
   return new ImageResponse(
-    (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        backgroundColor: "#f6f1e7",
+        color: "#171717",
+        fontFamily: "Plus Jakarta Sans",
+        fontWeight: 500,
+      }}
+    >
       <div
         style={{
-          width: "100%",
-          height: "100%",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          height: 100,
+          padding: "0 72px",
+          backgroundColor: "#171717",
+          color: "white",
+          fontSize: 28,
+        }}
+      >
+        <span style={{ display: "flex", fontSize: 38, fontWeight: 800 }}>
+          Coding&nbsp;<span style={{ color: "#ecb033" }}>Latam</span>
+        </span>
+        <span>Para empresas y profesionales</span>
+      </div>
+
+      <div
+        style={{
           display: "flex",
           flexDirection: "column",
+          flex: 1,
           justifyContent: "space-between",
-          padding: "72px 80px",
-          backgroundColor: "#171717",
-          backgroundImage:
-            "radial-gradient(circle at 15% 0%, rgba(236,176,51,0.22), rgba(23,23,23,0) 55%)",
-          color: "white",
-          fontFamily: "Plus Jakarta Sans",
+          padding: "60px 72px 52px",
         }}
       >
         <div
           style={{
             display: "flex",
-            fontSize: 24,
-            fontWeight: 800,
-            letterSpacing: 5,
-            textTransform: "uppercase",
-            color: "#e4911c",
-          }}
-        >
-          <span style={{ color: "rgba(236,176,51,0.45)" }}>//&nbsp;</span>
-          IA aplicada para empresas y equipos
-        </div>
-
-        <div
-          style={{
-            display: "flex",
             flexDirection: "column",
-            fontSize: 76,
+            fontSize: 108,
             fontWeight: 800,
-            lineHeight: 1.1,
-            letterSpacing: -2,
+            lineHeight: 1.12,
+            letterSpacing: -4,
           }}
         >
-          <span>La IA ya está en tu empresa.</span>
-          <span style={{ color: "#ecb033" }}>Falta que trabaje para ella.</span>
+          <div style={{ display: "flex" }}>Que tu equipo use</div>
+          <div style={{ display: "flex", alignItems: "center" }}>
+            la IA
+            <span
+              style={{
+                backgroundColor: "#ecb033",
+                borderRadius: 14,
+                padding: "0 22px",
+                marginLeft: 24,
+              }}
+            >
+              de verdad
+            </span>
+          </div>
         </div>
 
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            borderTop: "2px solid #3d3d3d",
-            paddingTop: 32,
-            fontSize: 26,
-            fontWeight: 500,
-          }}
-        >
-          <span style={{ color: "rgba(255,255,255,0.75)" }}>
-            Capacitación · Agentes a medida · Automatización
-          </span>
-          <span style={{ display: "flex", fontWeight: 800 }}>
-            Coding&nbsp;<span style={{ color: "#ecb033" }}>Latam</span>
-          </span>
+        <div style={{ display: "flex", gap: 72 }}>
+          {CIFRAS.map(([valor, texto]) => (
+            <div
+              key={texto}
+              style={{ display: "flex", alignItems: "center", fontSize: 28 }}
+            >
+              <span style={{ fontSize: 56, fontWeight: 800, marginRight: 16 }}>
+                {`+${valor.toLocaleString("en-US")}`}
+              </span>
+              {texto}
+            </div>
+          ))}
         </div>
       </div>
-    ),
+    </div>,
     {
       ...size,
       fonts: [
@@ -99,6 +120,6 @@ export default async function OpengraphImage() {
           style: "normal",
         },
       ],
-    }
+    },
   );
 }
