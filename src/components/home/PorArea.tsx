@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Check } from "lucide-react";
+import { recordarArea } from "./area";
 import { TAREAS } from "./datos";
 import { foco, m } from "./estilos";
 
@@ -19,7 +20,10 @@ export function PorArea() {
             key={t.area}
             type="button"
             aria-pressed={n === i}
-            onClick={() => setI(n)}
+            onClick={() => {
+              setI(n);
+              recordarArea(t.area);
+            }}
             className={`min-h-11 cursor-pointer rounded-full border-2 border-[#171717] px-4 text-base font-bold transition-colors ${foco} ${n === i ? "bg-[#171717] text-white" : "hover:bg-[#f6f1e7]"}`}
           >
             {t.area}

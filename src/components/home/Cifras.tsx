@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Building2, GraduationCap, Presentation } from "lucide-react";
 import { logos } from "@/components/CompanyLogos";
 import { CAPACITACIONES, EMPRESAS, PERSONAS_FORMADAS } from "./datos";
 import { Contador } from "./Contador";
@@ -31,17 +30,14 @@ function Pista({ oculta = false }: { oculta?: boolean }) {
 
 const CIFRAS = [
   {
-    Icono: GraduationCap,
     valor: PERSONAS_FORMADAS,
     texto: "personas formadas en inteligencia artificial",
   },
   {
-    Icono: Presentation,
     valor: CAPACITACIONES,
     texto: "capacitaciones de IA dictadas",
   },
   {
-    Icono: Building2,
     valor: EMPRESAS,
     texto: "empresas donde trabajan nuestros alumnos",
   },
@@ -53,10 +49,9 @@ export function Cifras() {
       <ul
         className={`${contenedor} grid grid-cols-1 gap-10 py-16 md:grid-cols-[1.35fr_1fr_1fr] md:gap-8 lg:gap-16 lg:py-24`}
       >
-        {CIFRAS.map(({ Icono, valor, texto }) => (
+        {CIFRAS.map(({ valor, texto }) => (
           <li key={texto}>
-            <Icono className="h-10 w-10" strokeWidth={1.75} />
-            <p className="mt-4 text-7xl font-extrabold leading-none tracking-tight lg:text-8xl">
+            <p className="text-7xl font-extrabold leading-none tracking-tight lg:text-8xl">
               <Contador hasta={valor} />
             </p>
             <p className="mt-4 max-w-[24ch] border-t-4 border-primary-400 pt-3 text-xl font-bold leading-snug">

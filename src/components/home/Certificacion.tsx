@@ -109,7 +109,7 @@ export function Certificacion() {
 
         <div className="mt-16 lg:mt-24">
           <h3 className="text-2xl font-extrabold sm:text-3xl">
-            Empresas que ya capacitamos
+            Algunas de las empresas que capacitamos
           </h3>
           <ul className="mt-6 grid grid-cols-1 border-t-2 border-white/30 sm:grid-cols-2 sm:gap-x-12 lg:gap-x-20">
             {CAPACITADAS.map(({ nombre, rubro, href }) => (

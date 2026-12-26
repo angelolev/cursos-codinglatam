@@ -83,9 +83,8 @@ export default async function Home() {
         <Preguntas />
 
         <p className={`${contenedor} pb-10 text-sm text-[#4a4a4a]`}>
-          Claude y Claude Partner Network son marcas de Anthropic. Coding Latam
-          (Innodesign E.I.R.L.) es una empresa independiente. Los logos
-          pertenecen a sus dueños.
+          Claude es una marca de Anthropic. Coding Latam (Innodesign E.I.R.L.)
+          es una empresa independiente. Los logos pertenecen a sus dueños.
         </p>
       </main>
     );

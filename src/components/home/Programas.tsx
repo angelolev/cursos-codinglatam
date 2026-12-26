@@ -1,7 +1,8 @@
-import { ArrowRight, Check, HeartHandshake, Presentation } from "lucide-react";
+import { Check, HeartHandshake, Presentation } from "lucide-react";
 import { AlVer } from "@/app/lanzalo/AlVer";
+import { IrACotizar } from "./IrACotizar";
 import { PorArea } from "./PorArea";
-import { contenedor, foco, h2, m } from "./estilos";
+import { contenedor, h2, m } from "./estilos";
 
 /** La duración, dibujada: un bloque por hora en vivo. */
 function Horas({ total, clase }: { total: number; clase: string }) {
@@ -100,13 +101,9 @@ export function Programas() {
                 Hasta 20 personas por grupo. Cada una termina con{" "}
                 <strong>su propio asistente y sus plantillas listas</strong>.
               </p>
-              <a
-                href="#contacto"
-                className={`group mt-7 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#171717] px-7 py-4 text-lg font-bold text-white transition hover:bg-[#3d3d3d] active:scale-[0.98] sm:w-auto ${foco}`}
-              >
+              <IrACotizar clase="bg-[#171717] text-white hover:bg-[#3d3d3d]">
                 Capacitar a mi área
-                <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
-              </a>
+              </IrACotizar>
             </div>
           </article>
 
@@ -139,13 +136,12 @@ export function Programas() {
                 </strong>
                 .
               </p>
-              <a
-                href="#contacto"
-                className={`group mt-7 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary-400 px-7 py-4 text-lg font-bold text-[#171717] transition hover:bg-white active:scale-[0.98] sm:w-auto ${foco}`}
+              <IrACotizar
+                area="Desarrollo"
+                clase="bg-primary-400 text-[#171717] hover:bg-white"
               >
                 Capacitar a mi equipo
-                <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
-              </a>
+              </IrACotizar>
             </div>
           </article>
         </div>

@@ -1,41 +1,57 @@
 "use client";
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { ArrowRight, CalendarDays } from "lucide-react";
 import { WhatsAppIcon } from "@/components/claude-brochure/primitives";
+import { EVENTO_AREA } from "./area";
 import { CALENDAR_URL, CONTACT_EMAIL } from "./constants";
 import { boton, contenedor, enlace, foco, h2 } from "./estilos";
 
-// Contacto: en vez de un formulario, el visitante describe a su equipo y
-// recibe tres cosas: cuántas horas se le van hoy, qué formato le conviene y
-// un mensaje de WhatsApp ya escrito. Las cuentas usan solo sus datos.
+// Cotizador: cuatro preguntas que cualquiera puede responder sin averiguar
+// nada. A la derecha se arma el pedido, y ese mismo texto sale por WhatsApp.
 
 const AREAS = [
-  { nombre: "Ventas", en: "del área de Ventas" },
-  { nombre: "RR. HH.", en: "del área de RR. HH." },
-  { nombre: "Administración", en: "del área de Administración" },
-  { nombre: "Contabilidad", en: "del área de Contabilidad" },
-  { nombre: "Operaciones", en: "del área de Operaciones" },
-  { nombre: "Desarrollo", en: "del equipo de Desarrollo" },
-  { nombre: "Varias áreas", en: "de varias áreas" },
+  "Ventas",
+  "RR. HH.",
+  "Administración",
+  "Contabilidad",
+  "Operaciones",
+  "Desarrollo",
+  "Varias áreas",
+];
+const TEMAS = [
+  "Claude desde cero",
+  "Automatizar tareas",
+  "Documentos y reportes",
+  "Analizar datos",
+  "Crear asistentes",
+  "Crear páginas web",
+  "Crear aplicaciones",
 ];
 const MODALIDADES = ["Remoto", "Presencial", "Por definir"];
-const SEMANAS = 4;
-const JORNADA = 8;
+const MAXIMO = 40;
+const POR_GRUPO = 20;
 
 function Opciones({
   titulo,
+  ayuda,
   opciones,
-  valor,
+  elegidas,
+  varias = false,
   cambiar,
 }: {
   titulo: string;
+  ayuda?: string;
   opciones: string[];
-  valor: string;
+  elegidas: string[];
+  varias?: boolean;
   cambiar: (v: string) => void;
 }) {
   return (
     <fieldset>
-      <legend className="text-lg font-bold">{titulo}</legend>
+      <legend className="text-xl font-bold">
+        {titulo}
+        {ayuda && <span className="ml-2 text-base font-normal">{ayuda}</span>}
+      </legend>
       <div className="mt-3 flex flex-wrap gap-2">
         {opciones.map((o) => (
           <label
@@ -43,10 +59,10 @@ function Opciones({
             className="flex min-h-11 cursor-pointer items-center rounded-full border-2 border-[#171717] px-4 text-base font-bold transition-colors hover:bg-white/50 has-checked:bg-[#171717] has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-[#171717]"
           >
             <input
-              type="radio"
+              type={varias ? "checkbox" : "radio"}
               name={titulo}
               value={o}
-              checked={valor === o}
+              checked={elegidas.includes(o)}
               onChange={() => cambiar(o)}
               className="sr-only"
             />
@@ -58,169 +74,166 @@ function Opciones({
   );
 }
 
-function Rango({
-  titulo,
-  valor,
-  min,
-  max,
-  cambiar,
-}: {
-  titulo: string;
-  valor: number;
-  min: number;
-  max: number;
-  cambiar: (v: number) => void;
-}) {
-  return (
-    <label className="block">
-      <span className="flex items-end justify-between gap-4 text-lg font-bold leading-snug">
-        {titulo}
-        <span className="text-4xl font-extrabold leading-none tabular-nums">
-          {valor}
-        </span>
-      </span>
-      <input
-        type="range"
-        min={min}
-        max={max}
-        value={valor}
-        onChange={(e) => cambiar(Number(e.target.value))}
-        style={
-          {
-            "--lleno": `${((valor - min) / (max - min)) * 100}%`,
-          } as CSSProperties
-        }
-        className="hm-rango mt-1"
-      />
-    </label>
-  );
-}
-
 export function ArmaTaller() {
   const [area, setArea] = useState("Ventas");
+  const [temas, setTemas] = useState<string[]>([]);
+  const [otro, setOtro] = useState("");
   const [personas, setPersonas] = useState(12);
-  const [horas, setHoras] = useState(5);
-  const [modalidad, setModalidad] = useState("Remoto");
+  const [modalidad, setModalidad] = useState("Por definir");
 
-  const horasAlMes = personas * horas * SEMANAS;
-  const jornadas = Math.round(horasAlMes / JORNADA);
-  const grupos = Math.ceil(personas / 20);
+  useEffect(() => {
+    const alElegir = (e: Event) => setArea((e as CustomEvent<string>).detail);
+    window.addEventListener(EVENTO_AREA, alElegir);
+    return () => window.removeEventListener(EVENTO_AREA, alElegir);
+  }, []);
+
+  const cantidad = personas === MAXIMO ? `${MAXIMO} o más` : `${personas}`;
+  const grupos = Math.ceil(personas / POR_GRUPO);
   const programa =
     area === "Desarrollo"
-      ? "Claude Code para desarrollo, 18 horas"
-      : "IA para áreas de negocio, 8 horas";
-  const en = AREAS.find((a) => a.nombre === area)?.en;
-  const mensaje = `Hola, vengo de la web de Coding Latam. Quiero una capacitación en IA para ${personas} personas ${en}${modalidad === "Por definir" ? "" : `, en modalidad ${modalidad === "Remoto" ? "remota" : "presencial"}`}. Hoy cada una dedica unas ${horas} ${horas === 1 ? "hora" : "horas"} a la semana a tareas repetitivas. ¿Conversamos?`;
+      ? "Claude Code para desarrollo"
+      : "IA para áreas de negocio";
+  const horas = area === "Desarrollo" ? 18 : 8;
+  const temasElegidos = [
+    ...TEMAS.filter((t) => temas.includes(t)),
+    ...(otro.trim() ? [otro.trim()] : []),
+  ].join(", ");
+
+  const pedido = [
+    ["Equipo", `${cantidad} personas, ${area}`],
+    ["Temas", temasElegidos || "Por definir"],
+    ["Modalidad", modalidad],
+    [
+      "Programa base",
+      `${programa}, ${horas} horas${grupos > 1 ? " por grupo" : ""}`,
+    ],
+  ];
+  const mensaje = `Hola, vengo de la web de Coding Latam. Quiero cotizar una capacitación en IA para mi empresa.\n\n${pedido.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n¿Me envían una propuesta?`;
 
   return (
     <section id="contacto" className="scroll-mt-16 bg-primary-400">
       <div className={`${contenedor} py-16 lg:py-28`}>
         <h2 className={h2}>Arma la capacitación de tu equipo</h2>
         <p className="mt-4 max-w-[52ch] text-lg">
-          Mueve los controles. Te mostramos cuánto tiempo se va hoy en tareas
-          repetitivas y te dejamos el mensaje escrito.
+          Elige lo que ya tengas claro. Con eso te preparamos una propuesta con
+          precio.
         </p>
 
-        <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-20">
-          <div className="space-y-9">
+        <div className="mt-12 grid grid-cols-1 items-start gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
+          <div className="space-y-10">
             <Opciones
               titulo="¿De qué área es?"
-              opciones={AREAS.map((a) => a.nombre)}
-              valor={area}
+              opciones={AREAS}
+              elegidas={[area]}
               cambiar={setArea}
             />
-            <Rango
-              titulo="¿Cuántas personas son?"
-              valor={personas}
-              min={4}
-              max={40}
-              cambiar={setPersonas}
-            />
-            <Rango
-              titulo="¿Cuántas horas a la semana dedica cada una a tareas repetitivas?"
-              valor={horas}
-              min={1}
-              max={10}
-              cambiar={setHoras}
-            />
+            <div>
+              <Opciones
+                titulo="¿Qué quieren aprender?"
+                ayuda="Puedes elegir varios"
+                opciones={TEMAS}
+                elegidas={temas}
+                varias
+                cambiar={(t) =>
+                  setTemas((antes) =>
+                    antes.includes(t)
+                      ? antes.filter((x) => x !== t)
+                      : [...antes, t],
+                  )
+                }
+              />
+              <label className="mt-4 block text-base font-bold">
+                Otro tema
+                <input
+                  type="text"
+                  value={otro}
+                  maxLength={120}
+                  onChange={(e) => setOtro(e.target.value)}
+                  placeholder="Por ejemplo, responder a clientes"
+                  className={`mt-2 block min-h-12 w-full rounded-lg border-2 border-[#171717] bg-white px-4 text-lg font-normal placeholder:text-[#6b6b6b] ${foco}`}
+                />
+              </label>
+            </div>
+            <label className="block">
+              <span className="flex items-end justify-between gap-4 text-xl font-bold leading-snug">
+                ¿Cuántas personas son?
+                <span className="text-4xl font-extrabold leading-none tabular-nums">
+                  {personas}
+                  {personas === MAXIMO && "+"}
+                </span>
+              </span>
+              <input
+                type="range"
+                min={4}
+                max={MAXIMO}
+                value={personas}
+                aria-valuetext={`${cantidad} personas`}
+                onChange={(e) => setPersonas(Number(e.target.value))}
+                style={
+                  {
+                    "--lleno": `${((personas - 4) / (MAXIMO - 4)) * 100}%`,
+                  } as CSSProperties
+                }
+                className="hm-rango mt-1"
+              />
+            </label>
             <Opciones
               titulo="¿Cómo lo prefieres?"
               opciones={MODALIDADES}
-              valor={modalidad}
+              elegidas={[modalidad]}
               cambiar={setModalidad}
             />
           </div>
 
-          <div>
-            <p className="text-xl font-bold leading-snug">
-              <strong className="mb-2 block text-7xl font-extrabold leading-none tracking-tight tabular-nums sm:text-8xl">
-                {horasAlMes}
-              </strong>
-              horas al mes en tareas repetitivas. Son {jornadas} jornadas de{" "}
-              {JORNADA} horas:
-            </p>
-            <div
-              aria-hidden
-              className="mt-5 flex min-h-[7.5rem] flex-wrap content-start gap-1"
-            >
-              {Array.from({ length: jornadas }, (_, i) => (
-                <span
-                  key={i}
-                  className="h-3.5 w-3.5 rounded-[3px] bg-[#171717] transition-opacity duration-300 starting:opacity-0"
-                />
+          <div className="rounded-3xl bg-white p-6 sm:p-9 lg:sticky lg:top-24">
+            <h3 className="text-3xl font-extrabold tracking-tight">
+              Tu pedido
+            </h3>
+            <dl className="mt-5 divide-y divide-[#171717]/15 border-y-2 border-[#171717]">
+              {pedido.map(([nombre, valor]) => (
+                <div
+                  key={nombre}
+                  className="grid grid-cols-[6.5rem_1fr] gap-4 py-3.5 text-lg leading-snug"
+                >
+                  <dt className="text-[#4a4a4a]">{nombre}</dt>
+                  <dd className="min-w-0 break-words font-bold">{valor}</dd>
+                </div>
               ))}
-            </div>
-            <p className="mt-5 text-lg">
-              Si el taller le devuelve una hora a la semana a cada persona, son{" "}
-              <strong>{personas * SEMANAS} horas al mes</strong> de vuelta.
-            </p>
-            <p className="mt-5 border-t-2 border-[#171717] pt-5 text-lg">
-              Te sugerimos{" "}
-              <strong className="block text-2xl font-extrabold leading-tight">
-                {programa}
-                {grupos > 1 ? `, en ${grupos} grupos` : ""}
-              </strong>
-            </p>
-            <p className="sr-only" role="status">
-              {horasAlMes} horas al mes. Sugerencia: {programa}.
-            </p>
-          </div>
-        </div>
-
-        <div className="mt-14 grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
-          <blockquote className="relative rounded-2xl rounded-bl-none bg-white p-6 text-lg leading-relaxed sm:p-7 sm:text-xl">
-            {mensaje}
-          </blockquote>
-          <div className="flex flex-col items-start gap-5">
+            </dl>
             <a
               href={`https://wa.me/51964225808?text=${encodeURIComponent(mensaje)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${boton} w-full sm:w-auto`}
+              className={`${boton} mt-7 w-full`}
             >
-              <WhatsAppIcon className="h-5 w-5" />
-              Enviar por WhatsApp
-              <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
+              <WhatsAppIcon className="h-5 w-5 shrink-0" />
+              Pedir mi propuesta
+              <ArrowRight className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
             </a>
-            <p className="text-lg">
-              O{" "}
+            <p className="mt-3 text-base text-[#4a4a4a]">
+              Se abre WhatsApp con tu pedido escrito. Adaptamos los temas y las
+              horas a tu equipo.
+            </p>
+            <p className="mt-6 text-lg">
+              También puedes{" "}
               <a
                 href={CALENDAR_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center gap-1.5 ${enlace} decoration-[#171717] decoration-2`}
+                className={`inline-flex items-center gap-1.5 ${enlace}`}
               >
                 <CalendarDays className="h-5 w-5" />
-                agenda una llamada
+                agendar una llamada
               </a>{" "}
-              de 30 minutos, sin compromiso.
+              o escribir a{" "}
+              <a
+                href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Capacitación en IA para mi equipo")}&body=${encodeURIComponent(mensaje)}`}
+                className={enlace}
+              >
+                {CONTACT_EMAIL}
+              </a>
+              .
             </p>
-            <a
-              href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Capacitación en IA para mi equipo")}&body=${encodeURIComponent(mensaje)}`}
-              className={`text-lg font-bold ${foco}`}
-            >
-              {CONTACT_EMAIL}
-            </a>
           </div>
         </div>
       </div>

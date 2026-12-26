@@ -13,7 +13,6 @@ import {
   NotebookPen,
   Pause,
   Play,
-  RotateCcw,
   UserRound,
   type LucideIcon,
 } from "lucide-react";
@@ -21,7 +20,7 @@ import { foco, m } from "./estilos";
 
 // Portada: el trabajo de un área antes y después. Los papeles que llegan, lo
 // que el equipo le escribe a Claude y lo que queda listo para revisar. Avanza
-// sola por las cinco áreas una vez; los botones llevan a cualquiera.
+// sola por las cinco áreas; solo se puede pausar.
 
 interface Area {
   nombre: string;
@@ -247,81 +246,58 @@ const AREAS: Area[] = [
     Resultado: Cambio,
   },
 ];
-const ULTIMA = AREAS.length - 1;
 const PAUSA = 7500;
 const GIROS = ["-rotate-3", "rotate-2", "-rotate-1"];
 
 export function Trabajo() {
   const [indice, setIndice] = useState(0);
   const [avanza, setAvanza] = useState(false);
+  const [visible, setVisible] = useState(false);
   const caja = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const el = caja.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return;
-        io.disconnect();
-        setAvanza(true);
-      },
-      { threshold: 0.4 },
-    );
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      setAvanza(true);
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), {
+      threshold: 0.3,
+    });
     io.observe(el);
     return () => io.disconnect();
   }, []);
 
   useEffect(() => {
-    if (!avanza) return;
-    if (indice === ULTIMA) {
-      setAvanza(false);
-      return;
-    }
-    const id = setTimeout(() => setIndice(indice + 1), PAUSA);
+    if (!avanza || !visible) return;
+    const id = setTimeout(() => setIndice((indice + 1) % AREAS.length), PAUSA);
     return () => clearTimeout(id);
-  }, [avanza, indice]);
+  }, [avanza, visible, indice]);
 
-  function elegir(i: number) {
-    setAvanza(false);
-    setIndice(i);
-  }
-
-  function alternar() {
-    if (indice === ULTIMA) {
-      setIndice(0);
-      setAvanza(true);
-    } else setAvanza(!avanza);
-  }
-
-  const { llega, pide, titulo, Resultado } = AREAS[indice];
-  const [Icono, accion] = avanza
-    ? [Pause, "Pausar"]
-    : indice === ULTIMA
-      ? [RotateCcw, "Ver de nuevo"]
-      : [Play, "Continuar"];
+  const { nombre, llega, pide, titulo, Resultado } = AREAS[indice];
+  const Icono = avanza ? Pause : Play;
 
   return (
     <figure ref={caja} className="w-full">
-      <div
-        role="group"
-        aria-label="Elige un área"
-        className="flex flex-wrap gap-2"
-      >
-        {AREAS.map((a, i) => (
-          <button
-            key={a.nombre}
-            type="button"
-            aria-pressed={i === indice}
-            onClick={() => elegir(i)}
-            className={`min-h-11 cursor-pointer rounded-full border-2 border-[#171717] px-4 text-base font-bold transition-colors ${foco} ${i === indice ? "bg-[#171717] text-white" : "hover:bg-white"}`}
-          >
-            {a.nombre}
-          </button>
-        ))}
-      </div>
+      <figcaption className="flex items-center justify-between gap-4">
+        <span className="text-lg">
+          Un ejemplo en{" "}
+          <strong key={indice} className="hm-palabra font-extrabold">
+            {nombre}
+          </strong>
+        </span>
+        <button
+          type="button"
+          onClick={() => setAvanza(!avanza)}
+          aria-label={
+            avanza ? "Pausar los ejemplos" : "Reproducir los ejemplos"
+          }
+          className={`-mr-3 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center text-[#4a4a4a] hover:text-[#171717] ${foco}`}
+        >
+          <Icono className="h-4 w-4" strokeWidth={2.5} />
+        </button>
+      </figcaption>
 
-      <div key={indice} className="mt-7">
+      <div key={indice} className="mt-4">
         <ul
           aria-label="Lo que llega"
           className="grid grid-cols-3 gap-2 sm:gap-4"
@@ -390,18 +366,6 @@ export function Trabajo() {
           </p>
         </div>
       </div>
-
-      <figcaption className="mt-3 flex items-center gap-4 text-sm text-[#4a4a4a]">
-        <button
-          type="button"
-          onClick={alternar}
-          className={`flex min-h-11 cursor-pointer items-center gap-1.5 font-bold text-[#171717] ${foco}`}
-        >
-          <Icono className="h-4 w-4" strokeWidth={2.5} />
-          {accion}
-        </button>
-        Ejemplos ilustrativos
-      </figcaption>
     </figure>
   );
 }

@@ -148,7 +148,9 @@ export function Navbar() {
     <nav className="bg-slate-800 shadow-sm fixed w-full z-50 ">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-0">
         <div className="flex justify-between items-center h-16">
-          <Link href="/" className={`rounded-sm ${focusRing}`}>
+          {/* El vapor de la taza deja el nombre por debajo del centro: se sube
+              para alinearlo con los enlaces. */}
+          <Link href="/" className={`-translate-y-1 rounded-sm ${focusRing}`}>
             <Logo />
           </Link>
 
@@ -183,7 +185,9 @@ export function Navbar() {
 
             {session?.user ? (
               <div className="hidden md:flex items-center gap-4 ">
-                {!session.user.isPremium && showCurrency && <CurrencySelector />}
+                {!session.user.isPremium && showCurrency && (
+                  <CurrencySelector />
+                )}
                 <div className="relative" ref={userMenuRef}>
                   <button
                     type="button"
