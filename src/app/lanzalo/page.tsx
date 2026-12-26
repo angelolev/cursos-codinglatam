@@ -171,7 +171,7 @@ function Dato({
       <dt className="sr-only">{nombre}</dt>
       <dd className="flex flex-col items-center text-center">
         {dibujo}
-        <p className="mt-3.5 text-base font-bold">{children}</p>
+        <p className="mt-3.5 text-balance text-base font-bold">{children}</p>
       </dd>
     </div>
   );
@@ -227,7 +227,9 @@ function Alcance({
                     </svg>
                   )}
                 </span>
-                <p className="mt-4 text-lg font-bold leading-snug">{t}</p>
+                <p className="mt-4 text-balance text-lg font-bold leading-snug">
+                  {t}
+                </p>
               </li>
             );
           })}
