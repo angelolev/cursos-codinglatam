@@ -109,17 +109,15 @@ export function Semana() {
             <h3 className="mt-1 text-2xl font-extrabold leading-tight tracking-tight text-balance sm:text-3xl lg:text-4xl">
               {x.titulo}
             </h3>
-            <ul className="mt-5 grid max-w-md grid-cols-3 gap-3">
+            <ul className="mt-5 grid max-w-md grid-cols-3 gap-2.5">
               {x.corto.claves.map((clave, j) => {
                 const Icono = ICONOS[i][j];
                 return (
                   <li
                     key={clave}
-                    className="text-sm font-semibold sm:text-base"
+                    className="flex flex-col items-center rounded-xl bg-white px-2 py-4 text-center text-sm font-semibold sm:text-base"
                   >
-                    <span className="mb-2.5 flex h-12 w-12 items-center justify-center rounded-xl bg-white">
-                      <Icono className="h-6 w-6" strokeWidth={2} />
-                    </span>
+                    <Icono className="mb-2.5 h-7 w-7" strokeWidth={2} />
                     <span className="block leading-snug">{clave}</span>
                   </li>
                 );

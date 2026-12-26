@@ -2,8 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  Award,
-  BriefcaseBusiness,
   Check,
   Clock,
   Database,
@@ -19,12 +17,12 @@ import {
   Rocket,
   Store,
   TrendingUp,
-  Users,
   Video,
   Workflow,
   type LucideIcon,
 } from "lucide-react";
 import angeloImage from "@/assets/angelo-devfest.jpg";
+import anthropicWordmark from "@/assets/anthropic-wordmark.png";
 import { WhatsAppIcon } from "@/components/claude-brochure/primitives";
 import { AlVer } from "./AlVer";
 import { ClaseAClase } from "./ClaseAClase";
@@ -77,22 +75,15 @@ const ICONOS_NECESITAS: LucideIcon[] = [Lightbulb, Laptop, Clock];
 // Mismo orden que `cuentas` en contenido.json.
 const CUENTAS: IdHerramienta[] = ["claude", "netlify", "supabase", "github"];
 const ICONOS_INCLUYE: LucideIcon[] = [Video, Lightbulb, Rocket, KeyRound];
-const ANGELO: { icono: LucideIcon; dato: string; detalle: string }[] = [
+// Cifras de Angelo y Coding Latam. Deben coincidir con las de las otras páginas.
+const CIFRAS = [
+  { valor: "+1,500", texto: "personas formadas en IA" },
+  { valor: "+25", texto: "capacitaciones de IA dictadas" },
   {
-    icono: Award,
-    dato: "Certificado por Anthropic",
-    detalle: "Claude Certified Associate",
+    valor: "+20",
+    texto: "empresas con graduados, como Crehana, Culqi y Softtek",
   },
-  {
-    icono: BriefcaseBusiness,
-    dato: "Ingeniero desde 2016",
-    detalle: "Senior Software Engineer en Tranzact",
-  },
-  {
-    icono: Users,
-    dato: "Más de 500 personas",
-    detalle: "formadas en IA con Coding Latam",
-  },
+  { valor: "10 años", texto: "como ingeniero de software" },
 ];
 
 // 83rem = los 80rem del navbar más el margen lateral (1.5rem por lado): el
@@ -178,7 +169,7 @@ function Dato({
   return (
     <div>
       <dt className="sr-only">{nombre}</dt>
-      <dd>
+      <dd className="flex flex-col items-center text-center">
         {dibujo}
         <p className="mt-3.5 text-base font-bold">{children}</p>
       </dd>
@@ -200,7 +191,7 @@ function Alcance({
   className: string;
 }) {
   return (
-    <div className={`rounded-3xl p-7 sm:p-10 ${className}`}>
+    <div className={`rounded-3xl p-7 text-center sm:p-10 ${className}`}>
       <h3 className="text-2xl font-extrabold">{titulo}</h3>
       <AlVer>
         <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-9">
@@ -208,7 +199,7 @@ function Alcance({
             const Icono = iconos[i];
             return (
               <li key={t}>
-                <span className="relative block h-11 w-11">
+                <span className="relative mx-auto block h-11 w-11">
                   <Icono
                     className={`h-11 w-11 ${tachado ? "opacity-45" : ""}`}
                     strokeWidth={1.75}
@@ -302,7 +293,7 @@ export default function LanzaloPage() {
           className="border-y border-[#171717]/15"
         >
           <dl
-            className={`${contenedor} grid grid-cols-2 gap-x-5 gap-y-9 py-10 sm:gap-x-10 lg:grid-cols-[auto_auto_auto_auto] lg:justify-between`}
+            className={`${contenedor} grid grid-cols-2 gap-x-5 gap-y-9 py-10 sm:gap-x-10 lg:grid-cols-4`}
           >
             <Dato nombre="Días" dibujo={<Calendario dias={DIAS_DEL_MES} />}>
               {FECHAS ? mayuscula(FECHAS) : `Fechas: ${POR_CONFIRMAR}`}
@@ -352,7 +343,7 @@ export default function LanzaloPage() {
             </p>
             <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
               {contenido.ideas.map((i, n) => (
-                <li key={i.idea}>
+                <li key={i.idea} className="text-center">
                   <Recorte indice={n} />
                   <p className="mt-4 text-sm text-[#4a4a4a] sm:text-base">
                     {i.corto.idea}
@@ -387,7 +378,10 @@ export default function LanzaloPage() {
           <h2 className={h2}>Es para ti si…</h2>
           <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-10">
             {contenido.paraQuien.map((p, i) => (
-              <div key={p.titulo}>
+              <div
+                key={p.titulo}
+                className="flex flex-col items-center text-center"
+              >
                 <ParaQuien indice={i} />
                 <h3 className="mt-6 text-xl font-extrabold leading-snug text-balance lg:text-2xl">
                   {p.titulo}
@@ -430,9 +424,12 @@ export default function LanzaloPage() {
                 return (
                   <li
                     key={c.nombre}
-                    className={`rounded-2xl p-6 ${pago ? "bg-[#171717] text-white sm:col-span-3 lg:col-span-1" : "bg-white max-sm:grid max-sm:grid-cols-[auto_1fr_auto] max-sm:items-center max-sm:gap-x-4 max-sm:p-5"}`}
+                    className={`rounded-2xl p-6 ${pago ? "bg-[#171717] text-center text-white sm:col-span-3 lg:col-span-1" : "bg-white sm:text-center max-sm:grid max-sm:grid-cols-[auto_1fr_auto] max-sm:items-center max-sm:gap-x-4 max-sm:p-5"}`}
                   >
-                    <Logo id={CUENTAS[i]} className="h-9 w-9" />
+                    <Logo
+                      id={CUENTAS[i]}
+                      className={`h-9 w-9 ${pago ? "mx-auto" : "sm:mx-auto"}`}
+                    />
                     <div className={pago ? "mt-5" : "sm:mt-5"}>
                       <p className="text-lg font-bold">{c.nombre}</p>
                       <p
@@ -442,7 +439,7 @@ export default function LanzaloPage() {
                       </p>
                     </div>
                     <p
-                      className={`flex flex-wrap items-baseline gap-x-2 font-extrabold tracking-tight ${pago ? "mt-6 text-4xl" : "text-2xl max-sm:flex-col max-sm:items-end sm:mt-6 sm:text-3xl"}`}
+                      className={`flex flex-wrap items-baseline gap-x-2 font-extrabold tracking-tight ${pago ? "mt-6 justify-center text-4xl" : "text-2xl max-sm:flex-col max-sm:items-end sm:mt-6 sm:justify-center sm:text-3xl"}`}
                     >
                       {pago ? "US$ 20" : c.costo}
                       <span
@@ -471,56 +468,124 @@ export default function LanzaloPage() {
           </div>
         </section>
 
-        {/* Instructor */}
-        <section className="bg-white">
-          <div
-            className={`${contenedor} grid grid-cols-1 items-center gap-10 py-20 md:grid-cols-[20rem_1fr] lg:gap-16 lg:py-28`}
-          >
-            <Image
-              src={angeloImage}
-              alt="Angelo Leva dando una charla"
-              placeholder="blur"
-              sizes="(min-width: 768px) 320px, 100vw"
-              className="aspect-[4/5] w-full max-w-xs rounded-2xl object-cover"
-            />
-            <div>
-              <h2 className={h2}>Te acompaña Angelo Leva</h2>
-              <ul className="mt-8 space-y-5">
-                {ANGELO.map(({ icono: Icono, dato, detalle }) => (
-                  <li key={dato} className="flex items-center gap-4">
-                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-primary-400">
-                      <Icono className="h-7 w-7" />
-                    </span>
-                    <span>
-                      <span className="block text-xl font-extrabold leading-snug">
-                        {dato}
-                      </span>
-                      <span className="block text-base text-[#4a4a4a]">
-                        {detalle}
-                      </span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-base font-bold">
-                <a
-                  href="https://www.credly.com/badges/e90d057c-84b6-4814-9f23-838bc8071f65"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`underline decoration-primary-400 decoration-4 underline-offset-4 ${foco}`}
-                >
-                  Ver su certificación en Credly
-                </a>
+        {/* Instructor. La biografía es la de /claude, adaptada a este programa. */}
+        <section id="instructor" className="scroll-mt-20 bg-white">
+          <div className={`${contenedor} py-20 lg:py-28`}>
+            <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-[20rem_1fr] lg:grid-cols-[25rem_1fr] lg:gap-16">
+              <Image
+                src={angeloImage}
+                alt="Angelo Leva dando una charla"
+                placeholder="blur"
+                sizes="(min-width: 1024px) 400px, (min-width: 768px) 320px, 100vw"
+                className="aspect-[4/5] w-full max-w-sm rounded-2xl object-cover max-md:mx-auto"
+              />
+              <div>
+                <h2 className={h2}>Te acompaña Angelo Leva</h2>
+                <p className="mt-3 text-lg font-bold text-[#4a4a4a]">
+                  Senior Software Engineer en Tranzact y líder de GDG Tacna
+                </p>
+                <p className="mt-7 max-w-[50ch] text-pretty text-xl font-bold leading-relaxed sm:text-2xl sm:leading-relaxed">
+                  “Ayudo a personas, equipos y empresas a usar la IA de verdad:
+                  con práctica, no con teoría.”
+                </p>
+                <div className="mt-6 max-w-[62ch] space-y-4 text-pretty text-lg leading-relaxed text-[#4a4a4a]">
+                  <p>
+                    Soy ingeniero de software desde 2016. En Tranzact fui
+                    pionero en integrar IA al desarrollo: conecté la IA con las
+                    herramientas del equipo y armé flujos que convierten un
+                    diseño en código.
+                  </p>
+                  <p>
+                    Con Coding Latam formé a más de 1,500 personas en
+                    Latinoamérica y dicté programas dentro de empresas como
+                    Enotria y Coinrefri. También lidero GDG Tacna, la comunidad
+                    de desarrolladores del sur del Perú.
+                  </p>
+                  <p>
+                    En {NOMBRE} te enseño lo mismo que uso todos los días,{" "}
+                    <strong className="text-[#171717]">
+                      sin que tengas que programar.
+                    </strong>
+                  </p>
+                </div>
                 <a
                   href="https://www.linkedin.com/in/angeloleva/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`underline decoration-primary-400 decoration-4 underline-offset-4 ${foco}`}
+                  className={`mt-7 inline-block text-base font-bold underline decoration-primary-400 decoration-4 underline-offset-4 ${foco}`}
                 >
-                  LinkedIn
+                  Ver su perfil en LinkedIn
                 </a>
               </div>
             </div>
+
+            {/* Certificación. Los logos señalan quién la emite; la certificación
+                es de Angelo, no del programa, y la tarjeta lo dice. */}
+            <div className="relative mt-14 overflow-hidden rounded-3xl bg-[#171717] text-white lg:mt-20">
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -left-40 top-1/2 h-[36rem] w-[36rem] -translate-y-1/2 rounded-full bg-[#d97757]/30 blur-[110px] max-lg:left-1/2 max-lg:top-0 max-lg:-translate-x-1/2"
+              />
+              <div className="relative grid grid-cols-1 items-center gap-10 px-6 py-12 sm:px-12 lg:grid-cols-[0.8fr_1fr] lg:gap-16 lg:px-16 lg:py-16">
+                <AlVer>
+                  <div className="flex flex-col items-center gap-9">
+                    <div className="lz-aparece">
+                      <Logo
+                        id="claude"
+                        className="h-36 w-36 drop-shadow-[0_0_40px_rgba(217,119,87,0.55)] sm:h-48 sm:w-48"
+                      />
+                    </div>
+                    <Image
+                      src={anthropicWordmark}
+                      alt="Anthropic"
+                      sizes="300px"
+                      className="h-auto w-56 sm:w-72"
+                    />
+                  </div>
+                </AlVer>
+                <div className="max-lg:text-center">
+                  <h3 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-balance sm:text-5xl xl:text-6xl xl:leading-[1.05]">
+                    Certificado por Anthropic, los creadores de Claude
+                  </h3>
+                  <p className="mt-5 max-w-[52ch] text-pretty text-lg leading-relaxed text-white/80 max-lg:mx-auto">
+                    Angelo tiene la certificación oficial{" "}
+                    <strong className="text-white">
+                      Claude Certified Associate – Foundations
+                    </strong>
+                    , y Coding Latam es miembro del Claude Partner Network.
+                  </p>
+                  <a
+                    href="https://www.credly.com/badges/e90d057c-84b6-4814-9f23-838bc8071f65"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group mt-8 inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3.5 text-lg font-bold text-[#171717] transition hover:bg-[#f6f1e7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white active:scale-[0.98]"
+                  >
+                    Verificar en Credly
+                    <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
+                  </a>
+                  <p className="mt-6 text-sm text-white/65">
+                    La certificación es de Angelo. {NOMBRE} es un programa
+                    independiente de Coding Latam.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 text-center lg:mt-16 lg:grid-cols-4">
+              {CIFRAS.map((c) => (
+                <div
+                  key={c.valor}
+                  className="flex flex-col-reverse justify-end"
+                >
+                  <dt className="mx-auto mt-2 max-w-[24ch] text-balance text-base text-[#4a4a4a] sm:text-lg">
+                    {c.texto}
+                  </dt>
+                  <dd className="text-4xl font-extrabold tracking-tight sm:text-6xl">
+                    {c.valor}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
 
