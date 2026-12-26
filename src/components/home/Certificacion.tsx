@@ -5,12 +5,7 @@ import anthropicWordmark from "@/assets/anthropic-wordmark.png";
 import claudeSpark from "@/assets/claude-spark.png";
 import { CAPACITADAS, CREDLY_URL } from "./datos";
 import { contenedor, foco } from "./estilos";
-
-// Los logos de Claude y Anthropic, y la mención del Claude Partner Network,
-// necesitan el visto bueno de Anthropic antes de publicarse
-// (anthropic.com/legal/trademark-guidelines). Mientras no llegue, se ven solo
-// en la vista previa. Con el permiso, cambiar esta línea a `true`.
-const CON_MARCAS = process.env.VERCEL_ENV !== "production";
+import { CON_MARCAS } from "./marcas";
 
 const enlaceClaro = `font-bold underline decoration-primary-400 decoration-4 underline-offset-4 ${foco}`;
 

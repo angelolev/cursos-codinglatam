@@ -14,7 +14,8 @@ import { contenedor, foco, h2 } from "./estilos";
 const OTROS = [
   {
     nombre: "Lánzalo",
-    texto: "Tu idea, publicada en internet en 5 clases",
+    texto:
+      "De la idea a un producto creado con inteligencia artificial en 5 días",
     cuando: "4 al 8 de enero",
     href: "/lanzalo",
     hasta: "2027-01-04T23:59:00-05:00",

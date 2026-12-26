@@ -2,13 +2,34 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { ArrowRight, CalendarDays } from "lucide-react";
 import { WhatsAppIcon } from "@/components/claude-brochure/primitives";
-import { EVENTO_AREA } from "./area";
+import { EVENTO_COTIZAR, type Inicio } from "./area";
 import { CALENDAR_URL, CONTACT_EMAIL } from "./constants";
 import { boton, contenedor, enlace, foco, h2 } from "./estilos";
 
-// Cotizador: cuatro preguntas que cualquiera puede responder sin averiguar
+// Cotizador: cinco preguntas que cualquiera puede responder sin averiguar
 // nada. A la derecha se arma el pedido, y ese mismo texto sale por WhatsApp.
 
+// Los formatos y sus horas son los del brochure corporativo 2027.
+const OTRA = "Otra duración";
+const FORMATOS = [
+  { nombre: "Charla", dura: "2 horas", para: "Para gerencia y jefaturas" },
+  {
+    nombre: "IA para áreas de negocio",
+    dura: "8 horas",
+    para: "Para quienes no programan",
+    porGrupo: true,
+  },
+  {
+    nombre: "Claude Code para desarrollo",
+    dura: "18 horas",
+    para: "Para software, sistemas y calidad",
+    porGrupo: true,
+  },
+  { nombre: "Seguimiento", dura: "3 meses", para: "Una sesión al mes" },
+  { nombre: OTRA, dura: "", para: "Más corto o más largo" },
+  { nombre: "Recomiéndenme", dura: "", para: "Lo vemos según tu equipo" },
+];
+const DURACIONES = ["Menos de 8 horas", "Más de 8 horas", "Por definir"];
 const AREAS = [
   "Ventas",
   "RR. HH.",
@@ -75,6 +96,8 @@ function Opciones({
 }
 
 export function ArmaTaller() {
+  const [formato, setFormato] = useState("IA para áreas de negocio");
+  const [duracion, setDuracion] = useState("Por definir");
   const [area, setArea] = useState("Ventas");
   const [temas, setTemas] = useState<string[]>([]);
   const [otro, setOtro] = useState("");
@@ -82,31 +105,33 @@ export function ArmaTaller() {
   const [modalidad, setModalidad] = useState("Por definir");
 
   useEffect(() => {
-    const alElegir = (e: Event) => setArea((e as CustomEvent<string>).detail);
-    window.addEventListener(EVENTO_AREA, alElegir);
-    return () => window.removeEventListener(EVENTO_AREA, alElegir);
+    const alElegir = (e: Event) => {
+      const inicio = (e as CustomEvent<Required<Inicio>>).detail;
+      setArea(inicio.area);
+      setFormato(inicio.formato);
+    };
+    window.addEventListener(EVENTO_COTIZAR, alElegir);
+    return () => window.removeEventListener(EVENTO_COTIZAR, alElegir);
   }, []);
 
   const cantidad = personas === MAXIMO ? `${MAXIMO} o más` : `${personas}`;
-  const grupos = Math.ceil(personas / POR_GRUPO);
-  const programa =
-    area === "Desarrollo"
-      ? "Claude Code para desarrollo"
-      : "IA para áreas de negocio";
-  const horas = area === "Desarrollo" ? 18 : 8;
+  const { dura, porGrupo } = FORMATOS.find((f) => f.nombre === formato)!;
+  const empieza =
+    formato === OTRA
+      ? duracion === "Por definir"
+        ? "Duración por definir"
+        : duracion
+      : `${formato}${dura && `, ${dura.replace(" ", "\u00a0")}`}${porGrupo && personas > POR_GRUPO ? " por grupo" : ""}`;
   const temasElegidos = [
     ...TEMAS.filter((t) => temas.includes(t)),
     ...(otro.trim() ? [otro.trim()] : []),
   ].join(", ");
 
   const pedido = [
+    ["Formato", empieza],
     ["Equipo", `${cantidad} personas, ${area}`],
     ["Temas", temasElegidos || "Por definir"],
     ["Modalidad", modalidad],
-    [
-      "Programa base",
-      `${programa}, ${horas}\u00a0horas${grupos > 1 ? " por grupo" : ""}`,
-    ],
   ];
   const mensaje = `Hola, vengo de la web de Coding Latam. Quiero cotizar una capacitación en IA para mi empresa.\n\n${pedido.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n¿Me envían una propuesta?`;
 
@@ -121,6 +146,43 @@ export function ArmaTaller() {
 
         <div className="mt-12 grid grid-cols-1 items-start gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
           <div className="space-y-10">
+            <fieldset>
+              <legend className="text-xl font-bold">
+                ¿Con qué quieren empezar?
+              </legend>
+              <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {FORMATOS.map((f) => (
+                  <label
+                    key={f.nombre}
+                    className="flex cursor-pointer flex-col justify-center rounded-xl border-2 border-[#171717] px-4 py-3 leading-snug transition-colors hover:bg-white/50 has-checked:bg-[#171717] has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-[#171717]"
+                  >
+                    <input
+                      type="radio"
+                      name="formato"
+                      value={f.nombre}
+                      checked={formato === f.nombre}
+                      onChange={() => setFormato(f.nombre)}
+                      className="sr-only"
+                    />
+                    <span className="text-lg font-bold">{f.nombre}</span>
+                    <span className="text-base">
+                      {f.dura && <strong>{f.dura}. </strong>}
+                      {f.para}
+                    </span>
+                  </label>
+                ))}
+              </div>
+              {formato === OTRA && (
+                <div className="mt-5">
+                  <Opciones
+                    titulo="¿Cuánto tiempo tienen?"
+                    opciones={DURACIONES}
+                    elegidas={[duracion]}
+                    cambiar={setDuracion}
+                  />
+                </div>
+              )}
+            </fieldset>
             <Opciones
               titulo="¿De qué área es?"
               opciones={AREAS}

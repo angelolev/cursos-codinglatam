@@ -2,7 +2,8 @@ import { Check, HeartHandshake, Presentation } from "lucide-react";
 import { AlVer } from "@/app/lanzalo/AlVer";
 import { IrACotizar } from "./IrACotizar";
 import { PorArea } from "./PorArea";
-import { contenedor, h2, m } from "./estilos";
+import { CALENDAR_URL } from "./constants";
+import { contenedor, enlace, h2, m } from "./estilos";
 
 /** La duración, dibujada: un bloque por hora en vivo. */
 function Horas({ total, clase }: { total: number; clase: string }) {
@@ -101,7 +102,10 @@ export function Programas() {
                 Hasta 20 personas por grupo. Cada una termina con{" "}
                 <strong>su propio asistente y sus plantillas listas</strong>.
               </p>
-              <IrACotizar clase="bg-[#171717] text-white hover:bg-[#3d3d3d]">
+              <IrACotizar
+                formato="IA para áreas de negocio"
+                clase="mt-7 w-full justify-center rounded-lg px-7 py-4 transition active:scale-[0.98] sm:w-auto bg-[#171717] text-white hover:bg-[#3d3d3d]"
+              >
                 Capacitar a mi área
               </IrACotizar>
             </div>
@@ -138,7 +142,8 @@ export function Programas() {
               </p>
               <IrACotizar
                 area="Desarrollo"
-                clase="bg-primary-400 text-[#171717] hover:bg-white"
+                formato="Claude Code para desarrollo"
+                clase="mt-7 w-full justify-center rounded-lg px-7 py-4 transition active:scale-[0.98] sm:w-auto bg-primary-400 text-[#171717] hover:bg-white"
               >
                 Capacitar a mi equipo
               </IrACotizar>
@@ -146,24 +151,46 @@ export function Programas() {
           </article>
         </div>
 
-        <ul className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-5">
+        <ul className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-5">
           <li className="flex gap-5 md:px-10">
             <Presentation className="mt-1 h-8 w-8 shrink-0" />
-            <p className="text-lg text-[#4a4a4a]">
-              <strong className="block text-xl font-extrabold text-[#171717]">
+            <div className="text-lg text-[#4a4a4a]">
+              <h3 className="text-xl font-extrabold text-[#171717]">
                 ¿Gerencia todavía lo está evaluando?
-              </strong>
-              Empezamos con una charla de 2 horas para directivos.
-            </p>
+              </h3>
+              <p className="mt-1">
+                Llega el 2027 y tu empresa no puede quedarse fuera de la IA. Nos
+                reunimos con gerencia y le mostramos los beneficios con casos de
+                tu sector.
+              </p>
+              <a
+                href={CALENDAR_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`mt-3 inline-block text-[#171717] ${enlace}`}
+              >
+                Agendar la reunión
+              </a>
+            </div>
           </li>
           <li className="flex gap-5 md:px-10">
             <HeartHandshake className="mt-1 h-8 w-8 shrink-0" />
-            <p className="text-lg text-[#4a4a4a]">
-              <strong className="block text-xl font-extrabold text-[#171717]">
+            <div className="text-lg text-[#4a4a4a]">
+              <h3 className="text-xl font-extrabold text-[#171717]">
                 ¿Tu equipo ya se capacitó?
-              </strong>
-              Lo acompañamos 3 meses, con una sesión al mes.
-            </p>
+              </h3>
+              <p className="mt-1">
+                Seguimos contigo como tu socio estratégico en inteligencia
+                artificial, con un programa de seguimiento de 3 meses y una
+                sesión al mes.
+              </p>
+              <IrACotizar
+                formato="Seguimiento"
+                clase={`mt-3 text-[#171717] ${enlace}`}
+              >
+                Quiero el seguimiento
+              </IrACotizar>
+            </div>
           </li>
         </ul>
       </div>
