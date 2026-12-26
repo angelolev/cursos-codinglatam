@@ -1,21 +1,10 @@
 import type { CSSProperties } from "react";
 import {
-  Bell,
-  Bike,
   CalendarDays,
-  ChartColumn,
-  CreditCard,
-  Heart,
-  MapPin,
-  MessageCircle,
-  Package,
+  CircleCheck,
+  Drill,
+  Hammer,
   PawPrint,
-  Receipt,
-  Search,
-  Star,
-  Truck,
-  Users,
-  Video,
   Wrench,
   type LucideIcon,
 } from "lucide-react";
@@ -122,92 +111,150 @@ export function Cupos({ total }: { total: number }) {
   );
 }
 
-// Cada idea grande es una cuadrícula de módulos; los marcados en `queda` son
-// los que entran en la semana. Mismo orden que `ideas` en contenido.json.
-const RECORTES: { modulos: LucideIcon[]; queda: number[] }[] = [
-  {
-    modulos: [
-      Video,
-      CreditCard,
-      Star,
-      Search,
-      CalendarDays,
-      MessageCircle,
-      Users,
-      Bell,
-      ChartColumn,
-    ],
-    queda: [4],
-  },
-  {
-    modulos: [
-      Users,
-      Package,
-      Truck,
-      CalendarDays,
-      Bell,
-      ChartColumn,
-      CreditCard,
-      Receipt,
-      MapPin,
-    ],
-    queda: [7],
-  },
-  {
-    modulos: [
-      CreditCard,
-      Wrench,
-      Star,
-      MapPin,
-      Truck,
-      MessageCircle,
-      Bell,
-      Users,
-      ChartColumn,
-    ],
-    queda: [1],
-  },
-  {
-    modulos: [
-      MessageCircle,
-      Heart,
-      Bike,
-      PawPrint,
-      Video,
-      MapPin,
-      CreditCard,
-      CalendarDays,
-      Star,
-    ],
-    queda: [5],
-  },
-];
+// Una herramienta terminada por negocio, en el mismo orden que `ideas` en
+// contenido.json. Son maquetas pequeñas: los datos son de ejemplo.
 
-export function Recorte({ indice }: { indice: number }) {
-  const { modulos, queda } = RECORTES[indice % RECORTES.length];
-  let salida = 0;
+const fila = "flex items-center justify-between gap-2 rounded-md bg-[#f6f1e7]";
+
+function Agenda() {
+  const libres = [1, 3, 4, 8, 10];
+  return (
+    <div className="grid h-full grid-cols-3 content-center gap-1.5 text-center text-[0.7rem] font-bold sm:text-sm">
+      {["Lun", "Mar", "Mié"].map((d) => (
+        <span key={d}>{d}</span>
+      ))}
+      {["4 pm", "5 pm", "6 pm", "7 pm"].flatMap((hora, f) =>
+        [0, 1, 2].map((c) => {
+          const n = f * 3 + c;
+          const libre = libres.includes(n);
+          return (
+            <span
+              key={n}
+              style={m(0.3 + n * 0.05)}
+              className={`lz-aparece whitespace-nowrap rounded-md py-1.5 ${
+                n === 4
+                  ? "bg-primary-400"
+                  : libre
+                    ? "border border-[#171717]/25"
+                    : "bg-[#f6f1e7] text-[#171717]/35 line-through"
+              }`}
+            >
+              {hora}
+            </span>
+          );
+        }),
+      )}
+    </div>
+  );
+}
+
+function Ventas() {
+  return (
+    <div className="flex h-full flex-col justify-center gap-1.5 text-xs font-bold sm:text-sm">
+      {[
+        ["Arroz", "S/ 24"],
+        ["Bebidas", "S/ 58"],
+        ["Abarrotes", "S/ 96"],
+      ].map(([que, monto], i) => (
+        <p
+          key={que}
+          style={m(0.3 + i * 0.15)}
+          className={`lz-sube ${fila} px-2.5 py-2`}
+        >
+          <span>{que}</span>
+          <span className="whitespace-nowrap">{monto}</span>
+        </p>
+      ))}
+      <p
+        style={m(0.9)}
+        className="lz-aparece flex items-center justify-between rounded-md bg-primary-400 px-2.5 py-2.5"
+      >
+        <span>Total</span>
+        <span className="whitespace-nowrap">S/ 178</span>
+      </p>
+    </div>
+  );
+}
+
+function Catalogo() {
+  const items: [LucideIcon, string, boolean][] = [
+    [Drill, "Taladro", true],
+    [Hammer, "Martillo", false],
+    [Wrench, "Llaves", true],
+  ];
+  return (
+    <div className="flex h-full flex-col justify-center gap-2 text-xs font-bold sm:text-sm">
+      {items.map(([Icono, nombre, libre], i) => (
+        <p
+          key={nombre}
+          style={m(0.3 + i * 0.18)}
+          className={`lz-sube ${fila} px-2 py-2.5`}
+        >
+          <Icono className="hidden h-5 w-5 shrink-0 sm:block" />
+          <span className="mr-auto">{nombre}</span>
+          <span
+            className={`rounded px-1.5 py-0.5 text-[0.7rem] sm:text-xs ${libre ? "bg-primary-400" : "text-[#4a4a4a]"}`}
+          >
+            {libre ? "Libre" : "En uso"}
+          </span>
+        </p>
+      ))}
+    </div>
+  );
+}
+
+function Citas() {
+  return (
+    <div className="flex h-full flex-col justify-center gap-2 text-xs font-bold sm:text-sm">
+      <p
+        style={m(0.3)}
+        className={`lz-sube ${fila} !justify-start px-2.5 py-2.5`}
+      >
+        <PawPrint className="h-5 w-5 shrink-0" />
+        Luna, 3 años
+      </p>
+      <p
+        style={m(0.5)}
+        className={`lz-sube ${fila} !justify-start px-2.5 py-2.5`}
+      >
+        <CalendarDays className="h-5 w-5 shrink-0" />
+        Vie, 10 am
+      </p>
+      <p
+        style={m(0.8)}
+        className="lz-aparece rounded-md bg-primary-400 px-2.5 py-2.5 text-center"
+      >
+        Reservar cita
+      </p>
+    </div>
+  );
+}
+
+const TERMINADOS = [Agenda, Ventas, Catalogo, Citas];
+
+/** La herramienta de un negocio pequeño, ya publicada. */
+export function Terminado({ indice }: { indice: number }) {
+  const Pantalla = TERMINADOS[indice % TERMINADOS.length];
   return (
     <AlVer>
       <div
         aria-hidden
-        className="grid aspect-square grid-cols-3 gap-2 rounded-2xl bg-[#f6f1e7] p-3 sm:gap-2.5 sm:p-4"
+        className="flex aspect-[4/5] flex-col overflow-hidden rounded-2xl border-2 border-[#171717] bg-white text-left sm:aspect-square"
       >
-        {modulos.map((Icono, i) => {
-          const esta = queda.includes(i);
-          return (
-            <span
-              key={i}
-              style={m(esta ? 1.3 : 0.4 + salida++ * 0.1)}
-              className={`flex items-center justify-center rounded-lg border-2 ${
-                esta
-                  ? "lz-queda z-10 border-primary-400 bg-primary-400"
-                  : "lz-se-va border-dashed border-[#171717]/20 text-[#171717]/25"
-              }`}
-            >
-              <Icono className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={2.25} />
-            </span>
-          );
-        })}
+        <div className="flex items-center gap-1.5 border-b-2 border-[#171717] bg-[#f6f1e7] px-3 py-2.5">
+          <span className="h-2 w-2 rounded-full bg-[#171717]/25" />
+          <span className="h-2 w-2 rounded-full bg-[#171717]/25" />
+          <span
+            style={m(1.3)}
+            className="lz-aparece ml-auto flex items-center gap-1 text-xs font-bold"
+          >
+            <CircleCheck className="h-4 w-4" />
+            Publicado
+          </span>
+        </div>
+        <div className="min-h-0 flex-1 p-3 sm:p-4">
+          <Pantalla />
+        </div>
       </div>
     </AlVer>
   );

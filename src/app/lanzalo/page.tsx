@@ -28,7 +28,7 @@ import { AlVer } from "./AlVer";
 import { ClaseAClase } from "./ClaseAClase";
 import { Semana } from "./Semana";
 import contenido from "./contenido.json";
-import { Calendario, Cupos, ParaQuien, Recorte, Reloj } from "./dibujos";
+import { Calendario, Cupos, ParaQuien, Reloj, Terminado } from "./dibujos";
 import { HERRAMIENTAS, Logo, type IdHerramienta } from "./herramientas";
 import "./lanzalo.css";
 import {
@@ -83,7 +83,32 @@ const CIFRAS = [
     valor: "+20",
     texto: "empresas con graduados, como Crehana, Culqi y Softtek",
   },
-  { valor: "10 años", texto: "como ingeniero de software" },
+];
+
+// Publicaciones de LinkedIn de alumnos de "Claude Code desde cero" (2026), las
+// mismas de /claude. Citas textuales; la de José se tradujo del inglés.
+const OPINIONES = [
+  {
+    texto:
+      "Este curso me dio las bases para usar Claude Code de forma profesional, desde la automatización de tareas hasta el desarrollo de proyectos completos.",
+    nombre: "Sebastián Berrios Gómez",
+    cargo: "Fullstack Developer",
+    publicacion: "7447303531075764224",
+  },
+  {
+    texto:
+      "Gracias a Coding Latam por todos los aportes, conocimientos y experiencias compartidas que impulsan mi crecimiento profesional y tecnológico.",
+    nombre: "Roberto Gutiérrez Camarena",
+    cargo: "Director de EdTechLatam",
+    publicacion: "7465867780463001600",
+  },
+  {
+    texto:
+      "Claude Code es más que una tecnología nueva; representa una nueva forma de trabajar, aprender y adaptarse con mayor velocidad. […] Agradecido con Coding Latam por la enseñanza, la guía y el espacio para seguir aprendiendo.",
+    nombre: "José Leonardo Machado Tabraj",
+    cargo: "AI & Automation Product Owner (traducido del inglés)",
+    publicacion: "7446270449925124096",
+  },
 ];
 
 // 83rem = los 80rem del navbar más el margen lateral (1.5rem por lado): el
@@ -339,21 +364,21 @@ export default function LanzaloPage() {
         <section className="bg-white">
           <div className={`${contenedor} py-20 lg:py-28`}>
             <h2 className={`${h2} text-center`}>
-              Tu idea grande, en su primera versión
+              Tu negocio, con su herramienta lista
             </h2>
             <p className="mx-auto mt-4 max-w-[60ch] text-balance text-center text-lg text-[#4a4a4a]">
-              El lunes eliges la parte que más importa. Lo demás queda para
-              después.
+              En una semana, un negocio pequeño puede salir con su herramienta
+              terminada, publicada y lista para usarla con sus clientes.
             </p>
             <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
               {contenido.ideas.map((i, n) => (
-                <li key={i.idea} className="text-center">
-                  <Recorte indice={n} />
+                <li key={i.negocio} className="text-center">
+                  <Terminado indice={n} />
                   <p className="mt-4 text-sm text-[#4a4a4a] sm:text-base">
-                    {i.corto.idea}
+                    {i.negocio}
                   </p>
                   <p className="mt-0.5 text-lg font-extrabold leading-snug text-balance sm:text-xl">
-                    {i.corto.version}
+                    {i.corto}
                   </p>
                 </li>
               ))}
@@ -486,7 +511,7 @@ export default function LanzaloPage() {
               <div>
                 <h2 className={h2}>Te acompaña Angelo Leva</h2>
                 <p className="mt-3 text-lg font-bold text-[#4a4a4a]">
-                  Senior Software Engineer en Tranzact y líder de GDG Tacna
+                  Claude Certified Associate y fundador de Coding Latam
                 </p>
                 <p className="mt-7 max-w-[50ch] text-pretty text-xl font-bold leading-relaxed sm:text-2xl sm:leading-relaxed">
                   “Ayudo a personas, equipos y empresas a usar la IA de verdad:
@@ -494,16 +519,16 @@ export default function LanzaloPage() {
                 </p>
                 <div className="mt-6 max-w-[62ch] space-y-4 text-pretty text-lg leading-relaxed text-[#4a4a4a]">
                   <p>
-                    Soy ingeniero de software desde 2016. En Tranzact fui
-                    pionero en integrar IA al desarrollo: conecté la IA con las
-                    herramientas del equipo y armé flujos que convierten un
-                    diseño en código.
+                    En Coding Latam formo a personas y empresas para que usen
+                    Claude en su trabajo real. Ya son más de 1,500 personas en
+                    Latinoamérica y programas dentro de empresas como Enotria y
+                    Coinrefri.
                   </p>
                   <p>
-                    Con Coding Latam formé a más de 1,500 personas en
-                    Latinoamérica y dicté programas dentro de empresas como
-                    Enotria y Coinrefri. También lidero GDG Tacna, la comunidad
-                    de desarrolladores del sur del Perú.
+                    Enseño a quienes no programan a resolver su día a día con
+                    Claude, y a equipos de desarrollo a construir con Claude
+                    Code. Cada programa es práctico: trabajas en algo tuyo y
+                    sales usándolo.
                   </p>
                   <p>
                     En {NOMBRE} te enseño lo mismo que uso todos los días,{" "}
@@ -575,7 +600,7 @@ export default function LanzaloPage() {
               </div>
             </div>
 
-            <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 text-center lg:mt-16 lg:grid-cols-4">
+            <dl className="mt-12 grid grid-cols-1 gap-x-6 gap-y-10 text-center sm:grid-cols-3 lg:mt-16">
               {CIFRAS.map((c) => (
                 <div
                   key={c.valor}
@@ -598,8 +623,8 @@ export default function LanzaloPage() {
         <section className={`${contenedor} py-20 lg:py-28`}>
           <h2 className={h2}>Ya aprendieron con Angelo</h2>
           <p className="mt-4 max-w-[60ch] text-lg text-[#4a4a4a]">
-            Son alumnos de otros cursos de Coding Latam. Esta es la primera
-            edición de {NOMBRE}.
+            Lo que cuentan los alumnos de otros cursos de Coding Latam. Esta es
+            la primera edición de {NOMBRE}.
           </p>
           <div className="mt-10 grid grid-cols-1 items-center gap-10 lg:mt-12 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
             <div className="relative aspect-video overflow-hidden rounded-2xl bg-[#171717]">
@@ -614,16 +639,17 @@ export default function LanzaloPage() {
               />
             </div>
             <figure>
-              <blockquote className="border-l-4 border-primary-400 pl-6 text-2xl font-extrabold leading-snug text-balance sm:text-3xl sm:leading-snug">
-                “Excelente curso de 6 semanas para aprender a usar Claude Code
-                desde cero.”
+              <blockquote className="border-l-4 border-primary-400 pl-6 text-2xl font-extrabold leading-snug text-pretty sm:text-[1.7rem] sm:leading-snug">
+                “Definitivamente ha sido muy divertido e interesante usar esta
+                herramienta que desde ya la estoy usando en mi trabajo y
+                proyectos personales.”
               </blockquote>
               <figcaption className="mt-6 pl-7">
                 <span className="block text-lg font-bold">
                   Luis Fernando Ormachea
                 </span>
                 <span className="block text-base text-[#4a4a4a]">
-                  NoSQL Team Lead, curso Claude Code desde Cero
+                  NoSQL Team Lead en Aynitech
                 </span>
                 <a
                   href="https://www.linkedin.com/feed/update/urn:li:share:7445646280707604480/"
@@ -636,6 +662,35 @@ export default function LanzaloPage() {
               </figcaption>
             </figure>
           </div>
+          <ul className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-3 lg:mt-16">
+            {OPINIONES.map((o) => (
+              <li key={o.nombre}>
+                <figure className="flex h-full flex-col justify-between gap-6 rounded-3xl bg-white p-7">
+                  <blockquote className="text-pretty text-lg font-bold leading-relaxed">
+                    “{o.texto}”
+                  </blockquote>
+                  <figcaption>
+                    <span className="block text-lg font-bold">{o.nombre}</span>
+                    <span className="block text-base text-[#4a4a4a]">
+                      {o.cargo}
+                    </span>
+                    <a
+                      href={`https://www.linkedin.com/feed/update/urn:li:share:${o.publicacion}/`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Ver la publicación de ${o.nombre} en LinkedIn`}
+                      className={`mt-3 inline-block font-bold underline decoration-primary-400 decoration-4 underline-offset-4 ${foco}`}
+                    >
+                      Ver su publicación
+                    </a>
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-base text-[#4a4a4a]">
+            Las publicaciones son del curso “Claude Code desde cero”, 2026.
+          </p>
         </section>
 
         {/* Inversión */}
