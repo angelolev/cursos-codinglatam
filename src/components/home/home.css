@@ -4,17 +4,19 @@
    - AlVer.tsx las deja en espera hasta que el bloque entra en pantalla.
    - Con "reducir movimiento" activado no se anima nada. */
 
-/* El menú es compartido. Solo en esta página pasa a tinta y toma el mismo
-   margen lateral que el contenido. */
+/* El menú y el pie son compartidos. Solo en esta página toman el mismo margen
+   lateral que el contenido, y el menú pasa a tinta. */
 body:has(.hm-inicio) > nav {
   background-color: #171717;
 }
-body:has(.hm-inicio) > nav > div:first-child {
+body:has(.hm-inicio) > nav > div:first-child,
+body:has(.hm-inicio) footer > div:last-child {
   max-width: 83rem;
   padding-inline: 1rem;
 }
 @media (min-width: 40rem) {
-  body:has(.hm-inicio) > nav > div:first-child {
+  body:has(.hm-inicio) > nav > div:first-child,
+  body:has(.hm-inicio) footer > div:last-child {
     padding-inline: 1.5rem;
   }
 }

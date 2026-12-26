@@ -60,7 +60,7 @@ function Codigo() {
           className="hm-aparece mt-5 inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-base font-extrabold text-[#171717]"
         >
           <Check className="h-4 w-4" strokeWidth={4} />
-          Plan aprobado y pruebas en verde
+          Plan y pruebas revisados
         </p>
       </div>
     </AlVer>
@@ -142,7 +142,7 @@ export function Programas() {
                 href="#contacto"
                 className={`group mt-7 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary-400 px-7 py-4 text-lg font-bold text-[#171717] transition hover:bg-white active:scale-[0.98] sm:w-auto ${foco}`}
               >
-                Capacitar a mi equipo de desarrollo
+                Capacitar a mi equipo
                 <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
               </a>
             </div>

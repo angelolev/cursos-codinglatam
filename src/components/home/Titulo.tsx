@@ -24,7 +24,7 @@ export function Titulo({ comparar }: { comparar: boolean }) {
       </h1>
       {comparar && (
         <div className="mt-5 inline-flex flex-wrap items-center gap-2 rounded-lg border-2 border-dashed border-[#171717]/40 p-2 text-sm">
-          <span className="px-1 font-bold">Probar título (solo aquí):</span>
+          <span className="px-1 font-bold">Probar título:</span>
           {TITULOS.map((t, n) => (
             <button
               key={t[0]}
