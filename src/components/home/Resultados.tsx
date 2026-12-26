@@ -125,7 +125,7 @@ const LOMOS = [72, 88, 64, 96, 80, 60, 92, 76, 84];
 export function Resultados() {
   return (
     <section id="servicios" className="scroll-mt-16">
-      <div className={`${contenedor} py-20 lg:py-28`}>
+      <div className={`${contenedor} py-16 lg:py-28`}>
         <h2 className={`${h2} max-w-[18ch]`}>
           Lo que tu equipo ya hace al terminar
         </h2>

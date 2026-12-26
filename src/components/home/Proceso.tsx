@@ -143,7 +143,7 @@ export function Proceso() {
       id="proceso"
       className="scroll-mt-16 bg-[#171717] text-white [&_:focus-visible]:outline-white"
     >
-      <div className={`${contenedor} py-20 lg:py-28`}>
+      <div className={`${contenedor} py-16 lg:py-28`}>
         <h2 className={`${h2} max-w-[20ch]`}>
           Primero tu caso, después la teoría
         </h2>

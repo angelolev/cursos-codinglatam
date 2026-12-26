@@ -29,7 +29,7 @@ const DATOS: { icono: LucideIcon; dato: string; detalle: string }[] = [
 export function Instructor() {
   return (
     <section className="bg-white">
-      <div className={`${contenedor} py-20 lg:py-28`}>
+      <div className={`${contenedor} py-16 lg:py-28`}>
         <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-[20rem_1fr] lg:gap-16">
           <Image
             src={angeloImage}

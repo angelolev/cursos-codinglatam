@@ -113,7 +113,7 @@ export function ArmaTaller() {
 
   return (
     <section id="contacto" className="scroll-mt-16 bg-primary-400">
-      <div className={`${contenedor} py-20 lg:py-28`}>
+      <div className={`${contenedor} py-16 lg:py-28`}>
         <h2 className={h2}>Cuéntanos de tu equipo</h2>
         <p className="mt-4 max-w-[52ch] text-lg">
           Mueve los controles. Te mostramos cuánto tiempo se va hoy en tareas

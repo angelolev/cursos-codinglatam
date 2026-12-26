@@ -7,13 +7,13 @@ import { contenedor, enlace, foco, h2, m } from "./estilos";
 function Duracion({ horas, meses }: Programa) {
   return (
     <AlVer>
-      <span aria-hidden className="flex max-w-[22rem] flex-wrap gap-1">
+      <span aria-hidden className="flex max-w-[23rem] flex-wrap gap-1">
         {horas
           ? Array.from({ length: horas }, (_, i) => (
               <span
                 key={i}
                 style={m(0.1 + i * 0.05)}
-                className="hm-aparece h-5 w-3.5 rounded-sm bg-[#171717] sm:w-4"
+                className="hm-aparece h-5 w-2.5 rounded-sm bg-[#171717] sm:w-4"
               />
             ))
           : Array.from({ length: meses ?? 0 }, (_, i) => (
@@ -33,7 +33,7 @@ function Duracion({ horas, meses }: Programa) {
 export function Programas() {
   return (
     <section id="programas" className="scroll-mt-16 bg-white">
-      <div className={`${contenedor} py-20 lg:py-28`}>
+      <div className={`${contenedor} py-16 lg:py-28`}>
         <h2 className={h2}>De una charla a tres meses contigo</h2>
         <p className="mt-4 max-w-[60ch] text-lg text-[#4a4a4a]">
           Cada bloque es una hora en vivo. Todos se dictan solo para tu equipo,
