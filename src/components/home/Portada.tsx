@@ -1,9 +1,5 @@
-import Image from "next/image";
 import { ArrowRight, BadgeCheck } from "lucide-react";
-import anthropicWordmark from "@/assets/anthropic-wordmark.png";
-import claudeSpark from "@/assets/claude-spark.png";
 import { boton, botonLinea } from "./estilos";
-import { CON_MARCAS } from "./marcas";
 
 // Solo dos botones, uno por público: empresas y profesionales. La llamada ya
 // está en el menú y la animación de al lado avanza sola.
@@ -29,25 +25,12 @@ export function Portada() {
           Aprender por mi cuenta
         </a>
       </div>
-      {/* "Con certificación" y no "estamos certificados": Anthropic certifica
-          a la persona, no a la empresa. El logo blanco va sobre tinta para no
-          cambiarle el color. */}
-      <div className="mt-9 flex flex-wrap items-center gap-x-4 gap-y-3">
-        {CON_MARCAS && (
-          <span className="flex h-12 items-center gap-3 rounded-lg bg-[#171717] px-4">
-            <Image src={claudeSpark} alt="Claude" className="h-7 w-7" />
-            <Image
-              src={anthropicWordmark}
-              alt="Anthropic"
-              className="h-3.5 w-auto"
-            />
-          </span>
-        )}
-        <p className="flex items-center gap-2 text-lg font-bold">
-          <BadgeCheck className="h-7 w-7 shrink-0 fill-primary-400" />
-          Con certificación oficial de Anthropic
-        </p>
-      </div>
+      {/* Frase elegida por Angelo; el detalle de la credencial está en
+          #certificacion. */}
+      <p className="mt-9 flex items-center gap-2 text-lg font-bold">
+        <BadgeCheck className="h-7 w-7 shrink-0 fill-primary-400" />
+        Estamos certificados por Anthropic
+      </p>
     </div>
   );
 }
