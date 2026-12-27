@@ -4,32 +4,24 @@ import {
   ArrowRight,
   Check,
   Clock,
-  Database,
   Download,
   KeyRound,
   Laptop,
-  Layers,
   Lightbulb,
-  Link2,
-  MessageCircle,
   Plus,
-  Receipt,
   Rocket,
-  Store,
-  TrendingUp,
   Video,
-  Workflow,
   type LucideIcon,
 } from "lucide-react";
 import angeloImage from "@/assets/angelo-devfest.jpg";
 import anthropicWordmark from "@/assets/anthropic-wordmark.png";
 import { WhatsAppIcon } from "@/components/claude-brochure/primitives";
-import { AlVer } from "./AlVer";
 import { ClaseAClase } from "./ClaseAClase";
 import { Semana } from "./Semana";
 import contenido from "./contenido.json";
-import { Calendario, Cupos, ParaQuien, Reloj, Terminado } from "./dibujos";
+import { Calendario, Cupos, ParaQuien, Reloj } from "./dibujos";
 import { HERRAMIENTAS, Logo, type IdHerramienta } from "./herramientas";
+import { Negocio } from "./Negocios";
 import "./lanzalo.css";
 import {
   BROCHURE_URL,
@@ -69,8 +61,6 @@ const CUPO_URL =
     `Hola, quiero un cupo en ${NOMBRE} (de idea a producto en 5 días). Mi idea es: `,
   );
 
-const ICONOS_CABE: LucideIcon[] = [Workflow, Database, Link2, MessageCircle];
-const ICONOS_NO_CABE: LucideIcon[] = [Store, Layers, Receipt, TrendingUp];
 const ICONOS_NECESITAS: LucideIcon[] = [Lightbulb, Laptop, Clock];
 // Mismo orden que `cuentas` en contenido.json.
 const CUENTAS: IdHerramienta[] = ["claude", "netlify", "supabase", "github"];
@@ -205,68 +195,6 @@ function Dato({
   );
 }
 
-function Alcance({
-  titulo,
-  textos,
-  iconos,
-  tachado = false,
-  className,
-}: {
-  titulo: string;
-  textos: string[];
-  iconos: LucideIcon[];
-  tachado?: boolean;
-  className: string;
-}) {
-  return (
-    <div className={`rounded-3xl p-7 text-center sm:p-10 ${className}`}>
-      <h3 className="text-2xl font-extrabold">{titulo}</h3>
-      <AlVer>
-        <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-9">
-          {textos.map((t, i) => {
-            const Icono = iconos[i];
-            return (
-              <li key={t}>
-                <span className="relative mx-auto block h-11 w-11">
-                  <Icono
-                    className={`h-11 w-11 ${tachado ? "opacity-45" : ""}`}
-                    strokeWidth={1.75}
-                  />
-                  {tachado && (
-                    <svg
-                      aria-hidden
-                      viewBox="0 0 44 44"
-                      className="absolute inset-0"
-                    >
-                      <path
-                        className="lz-trazo"
-                        style={
-                          {
-                            "--d": `${0.2 + i * 0.15}s`,
-                            "--t": "0.4s",
-                          } as React.CSSProperties
-                        }
-                        pathLength={1}
-                        d="M2 42L42 2"
-                        stroke="#171717"
-                        strokeWidth="4"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  )}
-                </span>
-                <p className="mt-4 text-balance text-lg font-bold leading-snug">
-                  {t}
-                </p>
-              </li>
-            );
-          })}
-        </ul>
-      </AlVer>
-    </div>
-  );
-}
-
 export default function LanzaloPage() {
   return (
     <>
@@ -362,7 +290,7 @@ export default function LanzaloPage() {
           <Semana />
         </section>
 
-        {/* Alcance */}
+        {/* Negocios con su herramienta */}
         <section className="bg-white">
           <div className={`${contenedor} py-20 lg:py-28`}>
             <h2 className={`${h2} text-center`}>
@@ -372,35 +300,20 @@ export default function LanzaloPage() {
               En una semana, un negocio pequeño puede salir con su herramienta
               terminada, publicada y lista para usarla con sus clientes.
             </p>
-            <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
+            <ul className="mt-12 grid grid-cols-1 gap-x-6 gap-y-12 lg:mt-16 lg:grid-cols-2 lg:gap-y-16">
               {contenido.ideas.map((i, n) => (
                 <li key={i.negocio} className="text-center">
-                  <Terminado indice={n} />
-                  <p className="mt-4 text-sm text-[#4a4a4a] sm:text-base">
-                    {i.negocio}
-                  </p>
-                  <p className="mt-0.5 text-lg font-extrabold leading-snug text-balance sm:text-xl">
+                  <Negocio indice={n} />
+                  <p className="mt-5 text-base text-[#4a4a4a]">{i.negocio}</p>
+                  <p className="mt-0.5 text-xl font-extrabold leading-snug text-balance sm:text-2xl">
                     {i.corto}
                   </p>
                 </li>
               ))}
             </ul>
-
-            <div className="mt-20 grid grid-cols-1 gap-5 lg:mt-28 lg:grid-cols-2">
-              <Alcance
-                titulo="Entra en la semana"
-                textos={contenido.cabeCorto}
-                iconos={ICONOS_CABE}
-                className="bg-primary-400"
-              />
-              <Alcance
-                titulo="No entra"
-                textos={contenido.noCabeCorto}
-                iconos={ICONOS_NO_CABE}
-                tachado
-                className="bg-[#f6f1e7]"
-              />
-            </div>
+            <p className="mt-10 text-center text-sm text-[#4a4a4a]">
+              Ejemplos ilustrativos, con datos inventados.
+            </p>
           </div>
         </section>
 
@@ -532,9 +445,9 @@ export default function LanzaloPage() {
                   </p>
                   <p className="mt-4 text-lg leading-relaxed text-white/80">
                     Estoy certificado por Anthropic como Claude Certified
-                    Associate. Con Coding Latam formé a más de 1,500 personas en
-                    Latinoamérica y dicté programas in-company para
-                    organizaciones como Enotria y Coinrefri.
+                    Associate. Con Coding Latam hemos formado a más de 1,500
+                    personas en Latinoamérica y dictado programas in-company
+                    para organizaciones como Enotria y Coinrefri.
                   </p>
                   <p className="mt-4 text-lg leading-relaxed text-white/80">
                     Soy ingeniero de software desde 2016. Te enseño exactamente
