@@ -226,6 +226,10 @@ export function Avance() {
     setDirecto(true);
     setIndice(i);
     setVuelta((v) => v + 1);
+    // En celular la pantalla queda debajo de lo visible: se sube para verla.
+    const el = caja.current;
+    if (el && el.getBoundingClientRect().bottom > window.innerHeight)
+      el.scrollIntoView({ block: "start" });
   };
 
   const conTeclas = (e: React.KeyboardEvent) => {
@@ -246,7 +250,7 @@ export function Avance() {
   const Icono = avanza ? Pause : Play;
 
   return (
-    <figure ref={caja} className="w-full">
+    <figure ref={caja} className="w-full scroll-mt-20">
       <figcaption className="flex items-center justify-between gap-4">
         <span className="text-lg font-bold">
           Toca una clase y mira lo que vas a hacer
