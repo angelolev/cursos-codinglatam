@@ -219,7 +219,7 @@ function Dashboard({ r }: { r: number }) {
             >
               {k}
             </span>
-            <span className="text-[0.9375rem] font-extrabold tabular-nums sm:text-base">
+            <span className="whitespace-nowrap text-sm font-extrabold tabular-nums sm:text-base">
               {v}
             </span>
           </li>
@@ -496,7 +496,7 @@ function Catalogo({ r }: { r: number }) {
             <span>
               Nuevo pedido
               <span className="block font-semibold text-white/75">
-                1 torta de fresa, S/ 65
+                Torta de fresa
               </span>
             </span>
           </span>

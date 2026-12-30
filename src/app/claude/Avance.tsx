@@ -140,7 +140,7 @@ function Pantalla({ escena, directo }: { escena: Escena; directo: boolean }) {
   const { archivo, Panel } = escena;
   return (
     <div aria-hidden className="@container text-left">
-      <div className="flex h-[34rem] flex-col overflow-hidden rounded-2xl bg-white shadow-[0_1.25rem_3rem_-0.75rem_rgb(23_23_23/0.35)] ring-1 ring-[#171717]/15 @min-[35rem]:h-[27.5rem]">
+      <div className="flex h-[36.5rem] flex-col overflow-hidden rounded-2xl bg-white shadow-[0_1.25rem_3rem_-0.75rem_rgb(23_23_23/0.35)] ring-1 ring-[#171717]/15 @min-[26rem]:h-[34rem] @min-[35rem]:h-[27.5rem]">
         <div className="flex h-10 shrink-0 items-center gap-3 border-b border-[#171717]/10 bg-[#eceae4] px-3.5 text-xs font-bold">
           <span className="flex gap-1.5">
             {["#ed6a5e", "#f5bf4f", "#61c554"].map((c) => (
