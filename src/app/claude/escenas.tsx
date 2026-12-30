@@ -135,7 +135,7 @@ function Repaso({ r }: { r: number }) {
             <text x="232" y="18" textAnchor="end" fill="#c15f3c">
               Lo que vendes
             </text>
-            <text x="306" y="50" textAnchor="end" fill="#6b7280">
+            <text x="306" y="57" textAnchor="end" fill="#6b7280">
               Lo que gastas
             </text>
           </g>
@@ -305,6 +305,12 @@ function Chat({ r }: { r: number }) {
               11:42 <CheckCheck className="h-3.5 w-3.5 text-[#2f8fd6]" />
             </span>
           </p>
+          <p
+            style={m(r + 2.4)}
+            className="hm-sube hidden w-fit rounded-lg rounded-tl-none bg-white px-2.5 py-1.5 @min-[35rem]:block"
+          >
+            ¡Sí, por favor! Te paso mi dirección.
+          </p>
         </div>
       </div>
     </div>
@@ -358,9 +364,9 @@ function Laminas({ r }: { r: number }) {
           <p className="mt-1 text-lg font-extrabold leading-[1.15] sm:text-xl">
             La gente vuelve por la atención, no por el precio
           </p>
-          <ul className="mt-auto space-y-1.5 pt-2 text-[0.6875rem] font-semibold">
+          <ul className="mt-auto space-y-2 pt-3 text-xs font-semibold @min-[35rem]:space-y-3.5">
             {["Precio", "Ubicación", "Atención"].map((t, i) => (
-              <li key={t} className="grid grid-cols-[3.75rem_1fr] items-center gap-2">
+              <li key={t} className="grid grid-cols-[4rem_1fr] items-center gap-2">
                 {t}
                 <span
                   style={{
@@ -368,7 +374,7 @@ function Laminas({ r }: { r: number }) {
                     width: `${barras[i]}%`,
                     backgroundColor: i === 2 ? "#e2724b" : DURAZNO,
                   }}
-                  className="hm-crece-x block h-3 rounded-sm"
+                  className="hm-crece-x block h-3.5 rounded-sm @min-[35rem]:h-6"
                 />
               </li>
             ))}
@@ -471,7 +477,7 @@ function Catalogo({ r }: { r: number }) {
     { foto: tortaVainilla, nombre: "Vainilla", precio: "S/ 60" },
   ];
   return (
-    <div className="relative flex h-full flex-col overflow-hidden rounded-lg border border-[#dcdee3]">
+    <div className="flex h-full flex-col overflow-hidden rounded-lg border border-[#dcdee3]">
       <p className="flex items-center gap-1.5 border-b border-[#e7e8ec] bg-[#f4f5f7] px-3 py-1.5 text-[0.6875rem] font-semibold text-[#4b5563]">
         <Lock className="h-3 w-3" />
         dulce-antojo.netlify.app
@@ -479,16 +485,19 @@ function Catalogo({ r }: { r: number }) {
       <div className="flex min-h-0 flex-1 flex-col bg-[#fff8f4] p-3">
         <p
           style={m(r)}
-          className="hm-sube flex items-center justify-between text-[#7c2541]"
+          className="hm-sube flex min-h-10 items-center justify-between gap-2 text-[#7c2541]"
         >
           <b className="text-lg font-extrabold leading-tight">Dulce Antojo</b>
-          <span className="relative">
-            <ShoppingBag className="h-5 w-5" />
-            <span
-              style={m(r + 1.6)}
-              className="hm-aparece absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#7c2541] text-[0.625rem] font-bold text-white"
-            >
-              1
+          <span
+            style={m(r + 2.2)}
+            className="av-entra flex items-center gap-2 rounded-lg bg-[#171717] px-2.5 py-1.5 text-xs font-bold leading-tight text-white shadow-lg"
+          >
+            <Bell className="h-4 w-4 shrink-0 text-primary-400" />
+            <span>
+              Nuevo pedido
+              <span className="block font-semibold text-white/75">
+                1 torta de fresa, S/ 65
+              </span>
             </span>
           </span>
         </p>
@@ -523,18 +532,6 @@ function Catalogo({ r }: { r: number }) {
           Pedir por WhatsApp
         </p>
       </div>
-      <p
-        style={m(r + 2.3)}
-        className="av-entra absolute right-2.5 top-10 flex items-center gap-2 rounded-lg bg-[#171717] px-3 py-2 text-xs font-bold leading-tight text-white shadow-lg"
-      >
-        <Bell className="h-4 w-4 text-primary-400" />
-        <span>
-          Nuevo pedido
-          <span className="block font-semibold text-white/75">
-            1 torta de fresa, S/ 65
-          </span>
-        </span>
-      </p>
     </div>
   );
 }
@@ -586,6 +583,22 @@ function Duet({ r }: { r: number }) {
           <span className="rounded-lg border border-[#171717]/25 bg-white px-3 py-1.5 text-xs font-bold">
             Cambiarla
           </span>
+        </p>
+      </div>
+      {/* Solo donde hay alto de sobra. */}
+      <div className="mt-2 hidden flex-col gap-2 @min-[35rem]:flex">
+        <p
+          style={m(r + 2.6)}
+          className="hm-sube ml-auto w-fit rounded-2xl rounded-br-md bg-primary-400 px-3 py-2 font-semibold"
+        >
+          Sí, envíala
+        </p>
+        <p
+          style={m(r + 3.1)}
+          className="hm-sube flex items-center gap-1.5 font-semibold text-[#15794d]"
+        >
+          <Check className="h-4 w-4" strokeWidth={3} />
+          Enviada. ¡Que te vaya bien hoy!
         </p>
       </div>
     </div>

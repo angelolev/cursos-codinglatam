@@ -69,8 +69,10 @@ function Conversacion({
       </div>
 
       <div className="flex gap-2">
-        <span style={m(t.paso)} className="hm-gira h-5 w-5 shrink-0">
-          <Chispa className="h-5 w-5" />
+        <span style={m(t.paso)} className="hm-palabra h-5 w-5 shrink-0">
+          <span style={m(t.paso)} className="hm-gira block">
+            <Chispa className="h-5 w-5" />
+          </span>
         </span>
         <div className="min-w-0">
           <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-semibold text-[#6b6758] @min-[35rem]:flex-col">
