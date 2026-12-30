@@ -94,18 +94,18 @@ function Mensajes() {
       {CHATS.map(([nombre, texto, n], i) => (
         <div
           key={nombre}
-          className="flex items-center gap-2 border-b border-[#e9ebee] px-3 py-2 last:border-0 sm:px-4"
+          className="flex items-center gap-3 border-b border-[#e9ebee] px-3 py-2 last:border-0 sm:px-4"
         >
-          <div className="min-w-0 flex-1 leading-snug">
-            <p className="font-bold">{nombre}</p>
-            <p className="truncate text-[#6b7280]">{texto}</p>
-          </div>
           <span
             className="hm-aparece grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#1faa53] text-[0.6875rem] font-bold text-white"
             style={m(1.5 + i * 0.25)}
           >
             {n}
           </span>
+          <div className="min-w-0 flex-1 leading-snug">
+            <p className="font-bold">{nombre}</p>
+            <p className="truncate text-[#6b7280]">{texto}</p>
+          </div>
         </div>
       ))}
     </>
@@ -145,7 +145,7 @@ export function Pendientes() {
   return (
     <div
       aria-hidden="true"
-      className="av-monton relative mx-auto h-[21.5rem] w-full max-w-[34rem] select-none sm:h-[26rem] lg:mx-0"
+      className="av-monton relative mx-auto h-[21.5rem] w-full max-w-[34rem] select-none sm:h-[26rem] lg:mx-0 lg:h-[28rem]"
     >
       <Ventana lugar="left-0 top-2 w-[56%] -rotate-3" retraso={0.1}>
         <Aula />
