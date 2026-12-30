@@ -1,212 +1,201 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import {
-  CalendarDays,
+  ArrowUp,
   Check,
-  Leaf,
-  ListTodo,
-  Mail,
+  MousePointer2,
   Pause,
   Play,
+  UserRound,
 } from "lucide-react";
-import { WhatsAppIcon } from "@/components/claude-brochure/primitives";
 import { foco, m } from "@/components/home/estilos";
+import { SESIONES } from "./datos";
+import { Chispa, ESCENAS, type Escena } from "./escenas";
+import "./avance.css";
 
-// Portada: el camino de 0 a 100. La barra avanza con las clases y debajo se ve
-// lo que el alumno le escribe a Claude ese día y lo que obtiene. Avanza sola;
-// solo se puede pausar. Misma familia que Trabajo.tsx (inicio).
+// Portada: el camino de 0 a 100. Cada tramo es una clase y se puede tocar para
+// ver, como en una pantalla real, qué le pide el alumno a Claude ese día y qué
+// obtiene. Avanza sola hasta que alguien elige una clase.
 
-// La respuesta empieza cuando el pedido ya se terminó de escribir.
-const R = 1.5;
+const DURACION = 11;
 
-function Dashboard() {
-  const dias: [string, number][] = [
-    ["L", 38],
-    ["M", 46],
-    ["M", 42],
-    ["J", 58],
-    ["V", 74],
-    ["S", 100],
-  ];
+// Segundos en que ocurre cada paso. Al elegir una clase se va directo al
+// resultado: quien la toca ya quiere verla.
+const RITMO = {
+  completo: { envia: 2.1, burbuja: 2.25, paso: 2.6, resultado: 3.9 },
+  directo: { envia: 0, burbuja: 0.05, paso: 0.3, resultado: 1 },
+};
+
+function Conversacion({
+  escena,
+  directo,
+}: {
+  escena: Escena;
+  directo: boolean;
+}) {
+  const t = directo ? RITMO.directo : RITMO.completo;
+  const palabras = escena.pide.split(" ");
+  const { adjunto } = escena;
   return (
-    <div className="grid h-full grid-cols-[1.35fr_1fr] items-end gap-5">
-      <ul className="flex h-full items-end gap-2 border-b-[3px] border-[#171717] sm:gap-3">
-        {dias.map(([dia, alto], i) => (
-          <li
-            key={i}
-            style={{ ...m(R + i * 0.1), height: `${alto}%` }}
-            className={`hm-crece-y flex flex-1 items-end justify-center rounded-t-md pb-1 text-sm font-extrabold ${alto === 100 ? "bg-primary-400" : "bg-[#171717] text-white"}`}
+    <div className="flex min-h-0 flex-col gap-3 border-b border-[#e6e2d6] bg-[#faf9f5] p-3.5 text-[0.8125rem] leading-snug @min-[35rem]:border-b-0 @min-[35rem]:border-r">
+      <div className="ml-auto max-w-[92%]">
+        {adjunto && (
+          <p
+            style={m(directo ? t.burbuja : 0.2)}
+            className="hm-sube mb-1.5 ml-auto flex w-fit items-center gap-1.5 rounded-lg border border-[#dcd8ca] bg-white px-2 py-1.5 text-xs font-bold"
           >
-            {dia}
-          </li>
-        ))}
-      </ul>
-      <p
-        style={m(R + 0.8)}
-        className="hm-sube self-center text-base font-extrabold leading-snug sm:text-xl"
-      >
-        El sábado vendes más del doble que el lunes.
-      </p>
-    </div>
-  );
-}
-
-function Respuesta() {
-  return (
-    <div className="space-y-3 text-sm font-semibold leading-snug sm:text-base">
-      <p className="w-fit max-w-[80%] rounded-2xl rounded-tl-none bg-[#f6f1e7] px-4 py-2.5">
-        Hola, ¿cuánto cuesta y cuándo me llega?
-      </p>
-      <p
-        style={m(R + 0.2)}
-        className="hm-sube ml-auto w-fit max-w-[88%] rounded-2xl rounded-tr-none bg-primary-400 px-4 py-2.5"
-      >
-        ¡Hola, Rosa! Cuesta S/ 85 con envío incluido. Si lo pides hoy, te llega
-        mañana antes de las 6.
-      </p>
-    </div>
-  );
-}
-
-// Colores de la marca inventada del ejemplo, no de Coding Latam.
-const VERDE = "#1f5c4a";
-const MARCA = [VERDE, "#8fbf9f", "#f3d9c4", "#e2724b"];
-
-function Marca() {
-  return (
-    <div className="grid h-full grid-cols-[1fr_1fr_1.1fr] gap-3 sm:gap-4">
-      <span
-        style={{ ...m(R), backgroundColor: MARCA[2] }}
-        className="hm-aparece flex items-center justify-center rounded-xl"
-      >
-        <Leaf
-          className="h-12 w-12 sm:h-16 sm:w-16"
-          style={{ color: VERDE }}
-          strokeWidth={2}
-        />
-      </span>
-      <span className="grid grid-cols-2 gap-2">
-        {MARCA.map((color, i) => (
-          <span
-            key={color}
-            style={{ ...m(R + 0.3 + i * 0.12), backgroundColor: color }}
-            className="hm-aparece rounded-lg"
-          />
-        ))}
-      </span>
-      <span
-        style={{ ...m(R + 0.9), backgroundColor: VERDE }}
-        className="hm-sube flex flex-col justify-between rounded-xl p-3 text-white sm:p-4"
-      >
-        <Leaf className="h-6 w-6" style={{ color: MARCA[2] }} />
-        <span className="text-base font-extrabold leading-tight sm:text-xl">
-          Plantas que sí sobreviven
-        </span>
-      </span>
-    </div>
-  );
-}
-
-function Catalogo() {
-  const productos: [string, string, string][] = [
-    ["Potus", "S/ 25", MARCA[1]],
-    ["Monstera", "S/ 60", MARCA[2]],
-    ["Cactus", "S/ 15", "#f0c9b8"],
-  ];
-  return (
-    <div className="flex h-full flex-col justify-between gap-3">
-      <ul className="grid flex-1 grid-cols-3 gap-2 sm:gap-3">
-        {productos.map(([nombre, precio, color], i) => (
-          <li key={nombre} style={m(R + i * 0.15)} className="hm-sube flex flex-col">
+            <adjunto.Icono className="h-3.5 w-3.5 text-[#15794d]" />
+            {adjunto.texto}
+          </p>
+        )}
+        {/* En angosto no hay caja de texto: el pedido se escribe aquí mismo. */}
+        <p className="rounded-2xl rounded-br-md bg-[#eae6da] px-3 py-2 font-semibold @min-[35rem]:hidden">
+          {palabras.map((p, i) => (
             <span
-              style={{ backgroundColor: color }}
-              className="flex flex-1 items-center justify-center rounded-lg"
+              key={i}
+              style={m(directo ? 0 : 0.3 + i * 0.09)}
+              className="hm-palabra"
             >
-              <Leaf className="h-7 w-7" style={{ color: VERDE }} />
+              {p}{" "}
             </span>
-            <span className="mt-1.5 flex flex-wrap justify-between gap-x-2 text-sm font-bold leading-tight">
-              {nombre} <span>{precio}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
-      <p
-        style={m(R + 0.7)}
-        className="hm-aparece flex items-center justify-center gap-2 rounded-lg bg-[#171717] py-2 text-sm font-bold text-white sm:text-base"
-      >
-        <WhatsAppIcon className="h-4 w-4" />
-        Enviar pedido por WhatsApp
-      </p>
+          ))}
+        </p>
+        <p
+          style={m(t.burbuja)}
+          className="hm-sube hidden rounded-2xl rounded-br-md bg-[#eae6da] px-3 py-2 font-semibold @min-[35rem]:block"
+        >
+          {escena.pide}
+        </p>
+      </div>
+
+      <div className="flex gap-2">
+        <span style={m(t.paso)} className="hm-gira h-5 w-5 shrink-0">
+          <Chispa className="h-5 w-5" />
+        </span>
+        <div className="min-w-0">
+          <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-semibold text-[#6b6758] @min-[35rem]:flex-col">
+            {escena.pasos.map((p, i) => (
+              <li
+                key={p}
+                style={m(t.paso + i * (directo ? 0.25 : 0.6))}
+                className="hm-sube flex items-center gap-1.5"
+              >
+                <Check className="h-3 w-3 shrink-0" strokeWidth={3.5} />
+                {p}
+              </li>
+            ))}
+          </ul>
+          <p
+            style={m(t.resultado + 0.4)}
+            className="hm-sube mt-2.5 hidden @min-[35rem]:block"
+          >
+            {escena.responde}
+          </p>
+        </div>
+      </div>
+
+      {/* La caja donde se escribe: al enviar, el texto pasa a la conversación. */}
+      <div className="relative mt-auto hidden h-[6.75rem] rounded-2xl border border-[#d8d3c4] bg-white p-3 shadow-sm @min-[35rem]:block">
+        <p style={m(t.burbuja)} className="hm-palabra text-[#8b8778]">
+          Escribe tu mensaje…
+        </p>
+        {!directo && (
+          <p
+            style={m(t.envia)}
+            className="av-borra absolute inset-x-3 top-3 bg-white font-semibold"
+          >
+            {palabras.map((p, i) => (
+              <span
+                key={i}
+                style={m(0.3 + i * (1.2 / palabras.length))}
+                className="hm-palabra"
+              >
+                {p}{" "}
+              </span>
+            ))}
+          </p>
+        )}
+        <span
+          style={m(t.envia - 0.15)}
+          className="av-pulsa absolute bottom-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-lg bg-[#c15f3c] text-white"
+        >
+          <ArrowUp className="h-4 w-4" strokeWidth={2.75} />
+        </span>
+        {!directo && (
+          <MousePointer2
+            style={m(t.envia - 1)}
+            className="av-cursor absolute -bottom-1.5 right-0 h-6 w-6 fill-[#171717] text-white"
+            strokeWidth={1.5}
+          />
+        )}
+      </div>
     </div>
   );
 }
 
-function Manana() {
-  const filas = [
-    { Icono: Mail, texto: "2 correos por responder", estado: "Borrador listo" },
-    { Icono: CalendarDays, texto: "Reunión a las 10:00", estado: "Resumen listo" },
-    { Icono: ListTodo, texto: "Cotización por enviar", estado: "¿La apruebas?" },
-  ];
+function Pantalla({ escena, directo }: { escena: Escena; directo: boolean }) {
+  const r = (directo ? RITMO.directo : RITMO.completo).resultado;
+  const { archivo, Panel } = escena;
   return (
-    <ul className="space-y-2">
-      {filas.map(({ Icono, texto, estado }, i) => (
-        <li
-          key={texto}
-          style={m(R + i * 0.22)}
-          className={`hm-sube flex items-center gap-3 rounded-lg px-3 py-2 text-sm sm:text-base ${i === 2 ? "bg-primary-400" : "bg-[#f6f1e7]"}`}
-        >
-          <Icono className="h-5 w-5 shrink-0" strokeWidth={2.25} />
-          <span className="min-w-0 flex-1 font-bold leading-tight">{texto}</span>
-          <span className="flex shrink-0 items-center gap-1 text-xs font-bold sm:text-sm">
-            {i < 2 && <Check className="h-4 w-4" strokeWidth={3.5} />}
-            {estado}
+    <div aria-hidden className="@container text-left">
+      <div className="flex h-[34rem] flex-col overflow-hidden rounded-2xl bg-white shadow-[0_1.25rem_3rem_-0.75rem_rgb(23_23_23/0.35)] ring-1 ring-[#171717]/15 @min-[35rem]:h-[27.5rem]">
+        <div className="flex h-10 shrink-0 items-center gap-3 border-b border-[#171717]/10 bg-[#eceae4] px-3.5 text-xs font-bold">
+          <span className="flex gap-1.5">
+            {["#ed6a5e", "#f5bf4f", "#61c554"].map((c) => (
+              <span
+                key={c}
+                className="h-2.5 w-2.5 rounded-full"
+                style={{ backgroundColor: c }}
+              />
+            ))}
           </span>
-        </li>
-      ))}
-    </ul>
+          <span className="hidden text-[#6b6758] @min-[35rem]:inline">
+            {escena.herramienta}
+          </span>
+          <span className="ml-auto flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1">
+            <UserRound className="h-3.5 w-3.5" strokeWidth={2.5} />
+            {escena.quien}
+          </span>
+        </div>
+
+        <div className="grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] @min-[35rem]:grid-cols-[14.5rem_minmax(0,1fr)] @min-[35rem]:grid-rows-1">
+          <Conversacion escena={escena} directo={directo} />
+          <div className="flex min-h-0 min-w-0 flex-col">
+            <p className="flex h-9 shrink-0 items-center gap-2 border-b border-[#e7e8ec] px-3.5 text-xs font-bold">
+              <archivo.Icono className="h-3.5 w-3.5 text-[#6b7280]" />
+              {archivo.texto}
+            </p>
+            <div className="relative min-h-0 flex-1 p-3.5">
+              <Panel r={r} />
+              <div
+                style={m(r - 0.1)}
+                className="av-espera pointer-events-none absolute inset-0 space-y-3 bg-white p-3.5"
+              >
+                {[60, 100, 92, 40].map((ancho, i) => (
+                  <span
+                    key={i}
+                    className={`block rounded-md bg-[#eeece5] ${i === 1 ? "h-24" : "h-4"}`}
+                    style={{ width: `${ancho}%` }}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
-
-const PASOS = [
-  {
-    clase: 3,
-    pide: "Analiza mi Excel de ventas y muéstrame lo más importante.",
-    titulo: "Tu dashboard de ventas",
-    Resultado: Dashboard,
-  },
-  {
-    clase: 4,
-    pide: "Una clienta pregunta por precio y entrega. Respóndele con mi tono.",
-    titulo: "Tu asistente de atención",
-    Resultado: Respuesta,
-  },
-  {
-    clase: 5,
-    pide: "Diseña mi logo, elige los colores y arma un post con mi marca.",
-    titulo: "Tu marca",
-    Resultado: Marca,
-  },
-  {
-    clase: 7,
-    pide: "Crea mi catálogo web, y que los pedidos lleguen a mi WhatsApp.",
-    titulo: "Tu catálogo web",
-    Resultado: Catalogo,
-  },
-  {
-    clase: 8,
-    pide: "Cada mañana revisa mi correo y mi calendario, y prepárame lo pendiente.",
-    titulo: "Tu agente, cada mañana",
-    Resultado: Manana,
-  },
-];
-const CLASES = 8;
-const PAUSA = 7000;
 
 export function Avance() {
   const [indice, setIndice] = useState(0);
+  const [directo, setDirecto] = useState(false);
   const [avanza, setAvanza] = useState(false);
   const [visible, setVisible] = useState(false);
+  // Cambia en cada elección para que tocar la misma clase la repita.
+  const [vuelta, setVuelta] = useState(0);
   const caja = useRef<HTMLElement>(null);
+  const tramos = useRef<(HTMLButtonElement | null)[]>([]);
 
   useEffect(() => {
     const el = caja.current;
@@ -220,23 +209,45 @@ export function Avance() {
     return () => io.disconnect();
   }, []);
 
+  const corre = avanza && visible;
   useEffect(() => {
-    if (!avanza || !visible) return;
-    const id = setTimeout(() => setIndice((indice + 1) % PASOS.length), PAUSA);
+    if (!corre) return;
+    const id = setTimeout(() => {
+      setDirecto(false);
+      setIndice((indice + 1) % ESCENAS.length);
+    }, DURACION * 1000);
     return () => clearTimeout(id);
-  }, [avanza, visible, indice]);
+  }, [corre, indice, vuelta]);
 
-  const { clase, pide, titulo, Resultado } = PASOS[indice];
+  const elegir = (i: number) => {
+    setAvanza(false);
+    setDirecto(true);
+    setIndice(i);
+    setVuelta((v) => v + 1);
+  };
+
+  const conTeclas = (e: React.KeyboardEvent) => {
+    const n = ESCENAS.length;
+    const destino = {
+      ArrowRight: (indice + 1) % n,
+      ArrowLeft: (indice + n - 1) % n,
+      Home: 0,
+      End: n - 1,
+    }[e.key];
+    if (destino === undefined) return;
+    e.preventDefault();
+    elegir(destino);
+    tramos.current[destino]?.focus();
+  };
+
+  const clase = SESIONES[indice];
   const Icono = avanza ? Pause : Play;
 
   return (
     <figure ref={caja} className="w-full">
       <figcaption className="flex items-center justify-between gap-4">
-        <span className="text-lg">
-          Un ejemplo de la{" "}
-          <strong key={indice} className="hm-palabra font-extrabold">
-            clase {clase}
-          </strong>
+        <span className="text-lg font-bold">
+          Toca una clase y mira lo que vas a hacer
         </span>
         <button
           type="button"
@@ -249,46 +260,75 @@ export function Avance() {
       </figcaption>
 
       {/* De 0 a 100: un tramo por clase. */}
-      <div aria-hidden className="mt-3 flex items-center gap-3 sm:gap-4">
-        <span className="text-3xl font-extrabold leading-none sm:text-4xl">0</span>
-        <span className="grid flex-1 grid-cols-8 gap-1 sm:gap-1.5">
-          {Array.from({ length: CLASES }, (_, i) => (
-            <span
-              key={i}
-              className="h-5 overflow-hidden rounded-[5px] border-2 border-[#171717] bg-white sm:h-6"
-            >
-              <span
-                style={{ transitionDelay: i < clase ? `${i * 60}ms` : "0ms" }}
-                className={`block h-full origin-left bg-primary-400 transition-transform duration-300 motion-reduce:transition-none ${i < clase ? "scale-x-100" : "scale-x-0"}`}
-              />
-            </span>
-          ))}
+      <div className="mt-1 flex items-center gap-3">
+        <span
+          aria-hidden
+          className="hidden text-3xl font-extrabold leading-none sm:block"
+        >
+          0
         </span>
-        <span className="text-3xl font-extrabold leading-none sm:text-4xl">
+        <div
+          role="tablist"
+          aria-label="Las 8 clases del curso"
+          onKeyDown={conTeclas}
+          className="grid flex-1 grid-cols-8 gap-1 sm:gap-1.5"
+        >
+          {SESIONES.map((s, i) => (
+            <button
+              key={s.n}
+              ref={(el) => {
+                tramos.current[i] = el;
+              }}
+              type="button"
+              role="tab"
+              id={`tramo-${s.n}`}
+              aria-selected={i === indice}
+              aria-controls="clase-en-pantalla"
+              aria-label={`Clase ${s.n}: ${s.title}`}
+              tabIndex={i === indice ? 0 : -1}
+              onClick={() => elegir(i)}
+              className={`relative h-11 cursor-pointer overflow-hidden rounded-lg border-2 border-[#171717] bg-white text-lg font-extrabold leading-none transition-transform hover:-translate-y-0.5 ${i === indice ? "outline-2 outline-offset-2 outline-[#171717]" : ""} ${foco}`}
+            >
+              {i <= indice && (
+                <span
+                  key={i === indice ? `${vuelta}-${corre}` : "lleno"}
+                  style={
+                    { "--t": `${DURACION}s` } as React.CSSProperties
+                  }
+                  className={`absolute inset-0 bg-primary-400 ${i === indice && corre ? "av-tiempo" : ""}`}
+                />
+              )}
+              <span className="relative">{s.n}</span>
+            </button>
+          ))}
+        </div>
+        <span
+          aria-hidden
+          className="hidden text-3xl font-extrabold leading-none sm:block"
+        >
           100
         </span>
       </div>
 
-      <div key={indice} className="mt-6">
-        <p className="min-h-[7.25rem] rounded-2xl rounded-bl-none bg-[#171717] p-4 text-base font-semibold leading-snug text-white sm:min-h-[7rem] sm:p-5 sm:text-lg">
-          <span className="mb-1 block text-sm font-bold text-primary-400">
-            Tú le escribes a Claude
-          </span>
-          {pide.split(" ").map((palabra, i) => (
-            <span key={i} style={m(0.3 + i * 0.07)} className="hm-palabra">
-              {palabra}{" "}
-            </span>
-          ))}
-        </p>
-
-        <div className="relative mt-4 rounded-2xl border-[3px] border-[#171717] bg-white p-4 sm:border-4 sm:p-6">
-          <p className="mb-4 text-lg font-extrabold leading-tight sm:text-xl">
-            {titulo}
+      <div
+        role="tabpanel"
+        id="clase-en-pantalla"
+        aria-labelledby={`tramo-${clase.n}`}
+        className="mt-5"
+      >
+        <div className="mb-4 min-h-[6.75rem] sm:min-h-[4.75rem] lg:min-h-[6.25rem] xl:min-h-[3.75rem]">
+          <p className="text-xl font-extrabold leading-snug text-balance">
+            {clase.title}
           </p>
-          <div className="flex h-[10.5rem] flex-col justify-center sm:h-[11.5rem]">
-            <Resultado />
-          </div>
+          <p className="mt-0.5 leading-snug text-[#4a4a4a]">
+            Sales con {clase.outcome}.
+          </p>
         </div>
+        <Pantalla
+          key={`${indice}-${vuelta}`}
+          escena={ESCENAS[indice]}
+          directo={directo}
+        />
       </div>
     </figure>
   );

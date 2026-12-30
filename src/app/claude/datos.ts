@@ -40,41 +40,42 @@ export const TRANSFERENCIA = [
 ];
 
 export const DOLORES = [
+  "Tus profes te piden trabajos y las empresas te van a pedir IA. Copiar y pegar respuestas no te va a alcanzar.",
   "Pasas horas en correos, informes y Excel que se repiten cada semana, y el día no te alcanza.",
-  "Sabes que la IA te puede ayudar, pero no sabes por dónde empezar ni qué pedirle.",
-  "Ya probaste ChatGPT o Claude, pero lo usas como un buscador y no como un asistente que trabaja por ti.",
+  "En tu negocio lo haces todo tú: vender, responder WhatsApp, armar los posts y sacar las cuentas.",
+  "Ya probaste ChatGPT o Claude, pero todavía lo usas como un buscador.",
 ];
 
 export const ENTREGABLES = [
   {
     n: "01",
     tag: "Proyectos y Skills",
-    title: "Un asistente que conoce tu negocio",
-    text: "Con tus documentos, precios y tono, listo para redactar tus correos y las respuestas a tus clientes, que copias y envías por WhatsApp.",
+    title: "Un asistente que ya te conoce",
+    text: "Trabaja con tus documentos y tu tono: tus apuntes, tus plantillas o tus precios. Te ayuda con tus trabajos, tus correos y las respuestas a tus clientes, listas para copiar en WhatsApp.",
   },
   {
     n: "02",
     tag: "Claude Design",
-    title: "Crea tu marca digital desde cero",
-    text: "Tu logo, colores, presentaciones y piezas para redes, diseñados conversando con Claude. Sin saber de diseño.",
+    title: "Tu marca y tus presentaciones",
+    text: "Logo, colores, láminas y piezas para redes, conversando con Claude. Para tu próxima exposición o para tu negocio.",
   },
   {
     n: "03",
     tag: "Cowork",
-    title: "Automatiza tareas y delega trabajo a Claude",
-    text: "Un encargo completo sobre tus archivos o un reporte programado que se repite solo.",
+    title: "Una tarea que se hace sola",
+    text: "Le encargas un trabajo completo sobre tus archivos, o un reporte que se arma solo cada semana.",
   },
   {
     n: "04",
     tag: "Claude Code",
     title: "Tu catálogo web con pedidos por WhatsApp",
-    text: "Tu web con tus productos, publicada en internet: el cliente arma su pedido y con un botón te lo envía a tu WhatsApp.",
+    text: "Tu propia web, publicada en internet. Tu cliente arma su pedido y te llega a tu WhatsApp con un botón.",
   },
   {
     n: "05",
     tag: "Claude Duet",
     title: "Un agente que trabaja por ti y te avisa",
-    text: "Revisa tu correo y tu calendario, te manda un resumen cada mañana y te prepara el trabajo para que solo lo apruebes.",
+    text: "Cada mañana revisa tu correo y tu calendario, te cuenta lo importante y te deja el trabajo listo para que solo lo apruebes.",
   },
 ];
 
@@ -185,19 +186,26 @@ export const SESIONES = [
 
 export const AUDIENCIA = [
   {
-    title: "Profesionales y equipos",
-    text: "Coordinadores, analistas, docentes, áreas comerciales y administrativas que quieren ahorrar horas en informes, correos y análisis.",
+    title: "Estudias",
+    text: "De cualquier carrera. Entiendes mejor tus temas, armas tus trabajos y exposiciones, y llegas a tus prácticas con algo que la mayoría todavía no sabe hacer.",
   },
   {
-    title: "Emprendedores",
-    text: "Dueños de negocio que necesitan contenido, presentaciones y su propia web sin contratar a un diseñador ni a un programador.",
+    title: "Trabajas",
+    text: "En administración, ventas, salud, derecho, educación o lo que hagas. Recuperas las horas que se te van en informes, correos y Excel.",
   },
   {
-    title: "Si nunca usaste IA",
-    text: "Empezamos desde cero. Si sabes explicar una idea por escrito, ya tienes lo necesario para seguir el programa.",
+    title: "Tienes un negocio",
+    text: "Contenido, presentaciones, respuestas a tus clientes y tu propia web, sin contratar a un diseñador ni a un programador.",
+  },
+];
+
+export const NIVELES = [
+  {
+    title: "¿Nunca usaste IA?",
+    text: "Empezamos desde cero. Si sabes explicar una idea por escrito, ya tienes lo necesario.",
   },
   {
-    title: "Si ya usas ChatGPT o Claude",
-    text: "Pasas del chat ocasional a un sistema completo: proyectos, skills, diseño, tareas automáticas y apps.",
+    title: "¿Ya usas ChatGPT o Claude?",
+    text: "Pasas de las preguntas sueltas a un sistema completo: proyectos, skills, diseño, tareas automáticas y tu web.",
   },
 ];

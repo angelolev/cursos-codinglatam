@@ -51,6 +51,7 @@ import {
   ENTREGABLES,
   HERRAMIENTAS,
   LINKEDIN_URL,
+  NIVELES,
   SESIONES,
   WHATSAPP_VISIBLE,
 } from "./datos";
@@ -96,6 +97,13 @@ const PREGUNTAS: { pregunta: string; respuesta: string[] }[] = [
     pregunta: "¿Necesito saber programar o de tecnología?",
     respuesta: [
       "No. Si sabes explicar una idea por escrito, tienes lo necesario. Usamos Claude Code para crear tu web, pero conversando con Claude, sin escribir código.",
+    ],
+  },
+  {
+    pregunta: "Soy estudiante, ¿me sirve?",
+    respuesta: [
+      "Sí, y de cualquier carrera. Practicas con lo tuyo: entender documentos largos, analizar datos, escribir mejor y armar tus exposiciones.",
+      "También ves cómo verificar lo que responde Claude y qué datos no compartir, para que el trabajo siga siendo tuyo.",
     ],
   },
   {
@@ -181,7 +189,7 @@ function Dato({
 function Portada() {
   return (
     <section
-      className={`${contenedor} grid grid-cols-1 items-center gap-14 pb-16 pt-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-20 lg:pt-14`}
+      className={`${contenedor} grid grid-cols-1 items-center gap-14 pb-16 pt-12 lg:grid-cols-[1fr_1.08fr] lg:gap-12 lg:pb-20 lg:pt-12 xl:grid-cols-[1fr_1.2fr]`}
     >
       <div className="min-w-0">
         <h1 className="text-[3.5rem] font-extrabold leading-[1.08] tracking-tight sm:text-7xl sm:leading-[1.08] xl:text-[5.5rem] xl:leading-[1.08]">
@@ -191,9 +199,12 @@ function Portada() {
           </span>
         </h1>
         <p className="mt-6 max-w-[40ch] text-pretty text-xl leading-relaxed text-[#4a4a4a]">
-          De nunca haber usado IA a tener tu propio sistema de trabajo con
-          Claude,{" "}
-          <strong className="text-[#171717]">sin saber programar</strong>.
+          Estudia mejor, termina antes tu trabajo o saca adelante tu negocio,
+          con Claude a tu lado. Empiezas desde cero y{" "}
+          <strong className="text-[#171717]">
+            no necesitas saber programar
+          </strong>
+          .
         </p>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -284,9 +295,7 @@ function TePasa() {
       <div
         className={`${seccion} grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-20`}
       >
-        <h2 className={h2}>
-          Todavía haces a mano lo que Claude podría hacer por ti
-        </h2>
+        <h2 className={h2}>¿Te suena conocido?</h2>
         <div>
           <ul className="border-t-2 border-[#171717]">
             {DOLORES.map((d) => (
@@ -299,7 +308,8 @@ function TePasa() {
             ))}
           </ul>
           <p className="mt-7 text-xl font-extrabold leading-snug sm:text-2xl sm:leading-snug">
-            En 4 semanas armas tu propio sistema de trabajo, con tus casos.
+            En 4 semanas pasas de hacerle preguntas sueltas a la IA a tener tu
+            propio sistema para estudiar, crear y trabajar con Claude.
           </p>
         </div>
       </div>
@@ -311,9 +321,10 @@ function TeLlevas() {
   return (
     <section>
       <div className={seccion}>
-        <h2 className={h2}>Terminas con 5 cosas funcionando</h2>
+        <h2 className={h2}>Te llevas 5 cosas funcionando</h2>
         <p className="mt-4 max-w-[56ch] text-lg text-[#4a4a4a]">
-          Todo hecho por ti, sobre tus propios casos y sin escribir código.
+          Las haces tú, con casos de tu carrera, tu trabajo o tu negocio, y sin
+          escribir código.
         </p>
         <ul className="mt-10 grid grid-cols-1 gap-5 lg:mt-12 lg:grid-cols-6">
           {ENTREGABLES.map((e, i) => {
@@ -357,7 +368,7 @@ function Temario() {
       <div className={seccion}>
         <h2 className={h2}>Cada clase suma una pieza</h2>
         <p className="mt-4 max-w-[56ch] text-lg text-[#4a4a4a]">
-          8 clases de 2 horas. Abre una para ver lo que practicas.
+          8 clases de 2 horas. Abre la que te dé curiosidad y mira lo que practicas.
         </p>
 
         <div className="mt-12 grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-16">
@@ -434,9 +445,9 @@ function ParaQuien() {
     <section className="bg-white">
       <div className={seccion}>
         <h2 className={`${h2} max-w-[20ch]`}>
-          Para quien quiere que la IA trabaje para él, no al revés
+          Da igual tu carrera: aquí hay algo para ti
         </h2>
-        <ul className="mt-10 grid grid-cols-1 gap-x-16 gap-y-10 md:grid-cols-2 lg:mt-14 lg:gap-x-24">
+        <ul className="mt-10 grid grid-cols-1 gap-x-12 gap-y-10 md:grid-cols-3 lg:mt-14 lg:gap-x-16">
           {AUDIENCIA.map((a) => (
             <li key={a.title} className="border-t-4 border-primary-400 pt-5">
               <h3 className="text-2xl font-extrabold tracking-tight">
@@ -448,7 +459,17 @@ function ParaQuien() {
             </li>
           ))}
         </ul>
-        <div className="mt-12 rounded-3xl border-2 border-[#171717]/20 p-6 sm:p-8">
+        <ul className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
+          {NIVELES.map((n) => (
+            <li key={n.title} className="rounded-3xl bg-[#f6f1e7] p-6 sm:p-8">
+              <h3 className="text-xl font-extrabold">{n.title}</h3>
+              <p className="mt-2 max-w-[48ch] text-lg text-[#4a4a4a]">
+                {n.text}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-5 rounded-3xl border-2 border-[#171717]/20 p-6 sm:p-8">
           <h3 className="text-xl font-extrabold">No es para ti si…</h3>
           <ul className="mt-4 grid grid-cols-1 gap-4 text-lg text-[#4a4a4a] md:grid-cols-2 md:gap-x-16 lg:gap-x-24">
             {NO_ES_PARA_TI.map((t) => (
@@ -592,8 +613,8 @@ function Cierre() {
           Empezamos el martes {FECHA_INICIO}
         </h2>
         <p className="mt-5 max-w-[48ch] text-xl">
-          4 semanas, 8 clases en vivo y 5 entregables propios, sin saber
-          programar.
+          Son 4 semanas y 8 clases en vivo. Tú pones tus casos, y yo te acompaño
+          paso a paso.
         </p>
         <div className="mt-8 flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8">
           <BotonCupo className="w-full sm:w-auto" />
