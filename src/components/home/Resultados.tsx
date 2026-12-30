@@ -12,7 +12,7 @@ const trazo = {
 } as const;
 
 /** Un asistente que ya leyó los documentos del área. */
-function Asistente() {
+export function Asistente() {
   return (
     <svg aria-hidden viewBox="0 0 160 120" className="h-36 w-auto">
       {[0, 1, 2].map((i) => (
@@ -42,7 +42,7 @@ function Asistente() {
 }
 
 /** El correo que sale solo a su hora. */
-function SaleSolo() {
+export function SaleSolo() {
   return (
     <svg aria-hidden viewBox="0 0 160 120" className="h-36 w-auto">
       <circle cx="46" cy="58" r="36" {...trazo} fill="#fff" />

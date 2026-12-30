@@ -42,7 +42,8 @@ export default function ClaudeDe0a100Layout({
 }) {
   return (
     <>
-      <MetaPixel />
+      {/* Las vistas previas no cuentan como visitas de los anuncios. */}
+      {process.env.VERCEL_ENV !== "preview" && <MetaPixel />}
       {children}
       <ClaudeMascot />
     </>
