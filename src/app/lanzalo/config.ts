@@ -8,7 +8,7 @@ export const NOMBRE = "Lánzalo";
 
 // Precio por persona en soles. PRECIO_REGULAR es opcional: si se llena, el
 // precio regular sale tachado al lado del vigente.
-export const PRECIO = 129;
+export const PRECIO = 199;
 export const PRECIO_REGULAR: number | null = null;
 // Condición del precio vigente, ej. "Precio para los primeros 10 cupos".
 export const PRECIO_NOTA: string | null = null;
