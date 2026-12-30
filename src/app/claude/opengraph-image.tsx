@@ -65,7 +65,7 @@ export default async function OpengraphImage() {
               textTransform: "uppercase",
             }}
           >
-            {`Promo de Navidad · Enero ${ANIO}`}
+            {`Primer grupo del año · Enero ${ANIO}`}
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={sparkSrc} width={88} height={88} alt="" />

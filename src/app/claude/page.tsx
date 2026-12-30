@@ -46,7 +46,7 @@ import {
   CUOTA_PEN,
 } from "./config";
 
-// Contenido basado en el brochure "Claude de 0 a 100 - Brochure Navidad A4".
+// Contenido basado en el brochure "Claude de 0 a 100 - Brochure A4".
 
 const FECHAS_SESIONES = "Enero 12, 14, 19, 21, 26 y 28 · Febrero 2 y 4";
 const HORARIO_CURSO = "8:00 – 10:00 PM (hora Perú)";
@@ -56,7 +56,7 @@ const WHATSAPP_BASE = "https://wa.me/51964225808?text=";
 const CONTACTO_WHATSAPP_URL =
   WHATSAPP_BASE +
   encodeURIComponent(
-    "Hola, quiero separar mi cupo en Claude de 0 a 100 (inicia el 12 de enero) con el precio de Navidad."
+    "Hola, quiero separar mi cupo en Claude de 0 a 100 (inicia el 12 de enero)."
   );
 
 // Checkout de Hotmart (tarjeta, cuotas y métodos locales de cada país): es el
@@ -65,7 +65,7 @@ const CONTACTO_WHATSAPP_URL =
 // transferencia (solo Perú) y el pago en 2 partes siguen yendo por WhatsApp.
 // En el Meta Pixel (layout) los clics a Hotmart cuentan como
 // "InitiateCheckout" y los de WhatsApp como "Contact".
-// "off=816qvirb" es la oferta de Navidad (S/ 399); sin ella Hotmart cobra S/ 499.
+// "off=816qvirb" es la oferta del grupo de enero (S/ 399); sin ella Hotmart cobra S/ 499.
 // Sin "checkoutMode=10" a propósito: ese checkout personalizado muestra el
 // contenido de "Claude para Negocios". Volver a ponerlo solo si se actualiza
 // en el panel de Hotmart.
@@ -85,7 +85,7 @@ const CERTIFICACION_URL =
 // Perfil de LinkedIn del instructor: enlazado desde su nombre.
 const LINKEDIN_URL = "https://www.linkedin.com/in/angeloleva/";
 
-// Brochure de Navidad en dos versiones: A4 para computadora y vertical para
+// Brochure en dos versiones: A4 para computadora y vertical para
 // celular. Hasta tablet (iPad en vertical, < 1024px) se ofrece la de celular.
 const BROCHURE_URL = "/brochures/claude-de-0-a-100.pdf";
 const BROCHURE_MOBILE_URL = "/brochures/claude-de-0-a-100-celular.pdf";
@@ -114,7 +114,7 @@ function BrochureDownload({
     <>
       <a
         href={BROCHURE_MOBILE_URL}
-        download="Claude de 0 a 100 - Brochure Navidad (celular).pdf"
+        download="Claude de 0 a 100 - Brochure (celular).pdf"
         className={`${v.mobile} ${className}`}
       >
         <Download className="h-4 w-4" />
@@ -122,7 +122,7 @@ function BrochureDownload({
       </a>
       <a
         href={BROCHURE_URL}
-        download="Claude de 0 a 100 - Brochure Navidad.pdf"
+        download="Claude de 0 a 100 - Brochure.pdf"
         className={`${v.desktop} ${className}`}
       >
         <Download className="h-4 w-4" />
@@ -184,7 +184,7 @@ const brandCard = cardClass
 // solo para botones, precio y palabras destacadas.
 const promoCard = brandCard.replace("border-[#3d3d3d]", "border-[#5a5a5a]");
 
-// Destellos decorativos del brochure de Navidad.
+// Destellos decorativos del brochure.
 function Sparkle({ className = "" }: { className?: string }) {
   return (
     <svg
@@ -538,12 +538,12 @@ export default function ClaudeDe0a100Page() {
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
             </span>
             <span className="text-xs font-semibold uppercase tracking-[0.08em] md:tracking-[0.2em] text-white/70">
-              Promo de Navidad · Enero {ANIO}
+              Primer grupo del año · Enero {ANIO}
             </span>
           </div>
 
           <h1 className="relative mx-auto w-fit text-5xl md:text-7xl font-extrabold tracking-tight text-white mb-6 leading-[1.05]">
-            {/* Destellos navideños, como en la portada del brochure */}
+            {/* Destellos, como en la portada del brochure */}
             <Sparkle className="-right-8 -top-4 h-5 w-5 md:-right-12 md:h-7 md:w-7" />
             <Sparkle className="-left-6 bottom-2 h-3 w-3 opacity-70 md:-left-10 md:h-4 md:w-4" />
             <Sparkle className="-right-4 bottom-0 h-3 w-3 opacity-60 md:-right-7" />
@@ -662,7 +662,7 @@ export default function ClaudeDe0a100Page() {
             ))}
           </div>
 
-          {/* Tarjeta promo de Navidad */}
+          {/* Tarjeta de precio */}
           <div className={`${promoCard} mx-auto mb-12 max-w-3xl p-6 sm:p-8 text-left`}>
             <div
               aria-hidden
@@ -674,7 +674,7 @@ export default function ClaudeDe0a100Page() {
                   {PROMO_LABEL}
                 </span>
                 <p className="mt-4 text-lg font-bold text-white">
-                  Este año, regálate Claude.
+                  Este año, aprende a usar Claude.
                 </p>
                 <p className="mt-2 text-sm text-[#b5b5b5]">
                   Separa tu cupo hoy y empieza el {FECHA_INICIO}.
@@ -1248,7 +1248,7 @@ export default function ClaudeDe0a100Page() {
         {/* Inversión: precio + pago en 2 partes + detalles */}
         <div id="inversion" className="max-w-4xl mx-auto mb-20 scroll-mt-24">
           <SectionTitle eyebrow="Inversión">
-            Precio de <span className="text-primary-400">Navidad</span>
+            Precio del <span className="text-primary-400">grupo de enero</span>
           </SectionTitle>
 
           {/* Precio promo */}
@@ -1296,7 +1296,7 @@ export default function ClaudeDe0a100Page() {
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <p className="mt-4 rounded-lg border border-dashed border-[#3d3d3d] px-4 py-3 text-sm text-[#b5b5b5]">
-                  Precio de fiestas, válido hasta agotar los{" "}
+                  Precio válido hasta agotar los{" "}
                   <strong className="text-white">{CUPOS} cupos</strong>.
                 </p>
               </div>
@@ -1593,7 +1593,7 @@ export default function ClaudeDe0a100Page() {
             </FaqItem>
             <FaqItem question="¿Hasta cuándo me puedo inscribir?">
               <p>
-                El precio de Navidad de {PROMO_PRICE_PEN} es válido hasta
+                El precio de {PROMO_PRICE_PEN} es válido hasta
                 agotar los {CUPOS} cupos. El curso empieza el martes{" "}
                 {FECHA_INICIO}.
               </p>
@@ -1622,7 +1622,7 @@ export default function ClaudeDe0a100Page() {
             <h2 className="mt-4 text-3xl md:text-5xl font-extrabold tracking-tight leading-tight">
               Este año,{" "}
               <span className="text-primary-700">
-                regálate Claude
+                aprende a usar Claude
               </span>
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-lg text-[#171717]/80">
