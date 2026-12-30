@@ -8,7 +8,12 @@ import { contenedor, foco } from "./estilos";
 
 const enlaceClaro = `font-bold underline decoration-primary-400 decoration-4 underline-offset-4 ${foco}`;
 
-export function Certificacion() {
+export function Certificacion({
+  cierre = "Te enseño exactamente lo que uso todos los días.",
+}: {
+  /** Última frase de la biografía. */
+  cierre?: string;
+}) {
   return (
     <section
       id="certificacion"
@@ -52,8 +57,7 @@ export function Certificacion() {
               <p className="mt-4 text-lg leading-relaxed text-white/80">
                 Soy ingeniero de software desde 2016. En Tranzact fui pionero en
                 integrar IA al flujo de desarrollo: construí servidores MCP
-                propios y flujos de Figma a código. Te enseño exactamente lo que
-                uso todos los días.
+                propios y flujos de Figma a código. {cierre}
               </p>
             </div>
 

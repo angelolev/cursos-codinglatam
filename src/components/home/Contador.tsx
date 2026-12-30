@@ -19,7 +19,9 @@ export function Contador({ hasta }: { hasta: number }) {
         io.disconnect();
         const inicio = performance.now();
         const paso = (ahora: number) => {
-          const t = Math.min((ahora - inicio) / DURACION, 1);
+          // El reloj del cuadro puede ir unos ms detrás de `inicio`: sin el
+          // mínimo, la cuenta arrancaría en negativo.
+          const t = Math.min(Math.max((ahora - inicio) / DURACION, 0), 1);
           el.textContent = formato(Math.round(hasta * (1 - (1 - t) ** 3)));
           if (t < 1) cuadro = requestAnimationFrame(paso);
         };

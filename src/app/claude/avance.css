@@ -1,0 +1,114 @@
+/* Movimiento propio de la portada (Avance.tsx y escenas.tsx). Se suma a
+   home.css con la misma regla: el estado final es el del HTML, así que sin
+   animación se ve la clase terminada. Lo que solo existe mientras Claude
+   "trabaja" (el texto que se escribe, el cursor, la espera) nace oculto. */
+
+.av-borra,
+.av-cursor,
+.av-espera {
+  opacity: 0;
+}
+
+/* "¿Te suena conocido?": la frase bajo el cursor trae su ventana al frente. */
+@media (hover: hover) {
+  .av-hoja {
+    transition:
+      rotate 0.25s ease-out,
+      scale 0.25s ease-out;
+  }
+  .av-dolores:has(li:nth-child(1):hover) .av-hoja:nth-child(1),
+  .av-dolores:has(li:nth-child(2):hover) .av-hoja:nth-child(2),
+  .av-dolores:has(li:nth-child(3):hover) .av-hoja:nth-child(3),
+  .av-dolores:has(li:nth-child(4):hover) .av-hoja:nth-child(4) {
+    z-index: 1;
+    rotate: 0deg;
+    scale: 1.05;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .av-borra,
+  .av-cursor,
+  .av-espera,
+  .av-pulsa,
+  .av-entra {
+    animation-delay: var(--d, 0s);
+    animation-fill-mode: both;
+  }
+  /* Visible hasta su turno; luego se va. */
+  .av-borra {
+    animation-name: av-borra;
+    animation-duration: 0.12s;
+  }
+  .av-espera {
+    animation-name: av-borra;
+    animation-duration: 0.3s;
+  }
+  .av-espera > span {
+    animation: av-brilla 1s ease-in-out infinite alternate;
+  }
+  .av-cursor {
+    animation-name: av-cursor;
+    animation-duration: 1.3s;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  .av-pulsa {
+    animation-name: av-pulsa;
+    animation-duration: 0.3s;
+  }
+  .av-entra {
+    animation-name: av-entra;
+    animation-duration: 0.5s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  /* El tramo de la clase actual se llena mientras dura el ejemplo. */
+  .av-tiempo {
+    transform-origin: left;
+    animation: hm-crece-x var(--t) linear both;
+  }
+}
+
+@keyframes av-borra {
+  from {
+    opacity: 1;
+  }
+}
+@keyframes av-brilla {
+  from {
+    opacity: 0.45;
+  }
+}
+@keyframes av-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(-7rem, -5rem);
+  }
+  20% {
+    opacity: 1;
+  }
+  65%,
+  85% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes av-pulsa {
+  50% {
+    transform: scale(0.82);
+  }
+}
+@keyframes av-entra {
+  from {
+    opacity: 0;
+    transform: translateX(1.25rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .av-hoja {
+    transition: none;
+  }
+}
