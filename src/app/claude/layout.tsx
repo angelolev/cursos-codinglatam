@@ -14,8 +14,8 @@ import { ClaudeMascot } from "./ClaudeMascot";
 // de Next.js reemplaza a la imagen por defecto de generatePageMetadata.
 export const metadata: Metadata = {
   ...generatePageMetadata(
-    `Claude de 0 a 100 — Promo de Navidad · Inicia el ${FECHA_INICIO}`,
-    `De nunca haber usado IA a tener tu propio sistema de trabajo con Claude: correos, documentos, datos, atención a tus clientes, diseño, tu propia web y un agente que trabaja por ti con Claude Duet, sin saber programar. 8 clases en vivo, 16 horas de práctica guiada y 5 entregables propios. Del ${FECHA_INICIO} al ${FECHA_FIN}, martes y jueves de 8:00 a 10:00 PM hora Perú. Precio de Navidad: ${PROMO_PRICE_PEN} (antes ${REGULAR_PRICE_PEN}), también en 2 partes de ${CUOTA_PEN}. Dictado por Angelo Leva, certificado por Anthropic.`,
+    `Claude de 0 a 100 — Curso en vivo · Inicia el ${FECHA_INICIO}`,
+    `De nunca haber usado IA a tener tu propio sistema de trabajo con Claude: correos, documentos, datos, atención a tus clientes, diseño, tu propia web y un agente que trabaja por ti con Claude Duet, sin saber programar. 8 clases en vivo, 16 horas de práctica guiada y 5 entregables propios. Del ${FECHA_INICIO} al ${FECHA_FIN}, martes y jueves de 8:00 a 10:00 PM hora Perú. Precio: ${PROMO_PRICE_PEN} (antes ${REGULAR_PRICE_PEN}), también en 2 partes de ${CUOTA_PEN}. Dictado por Angelo Leva, certificado por Anthropic.`,
     "/claude"
   ),
   keywords: [

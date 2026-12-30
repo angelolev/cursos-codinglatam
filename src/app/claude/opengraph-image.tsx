@@ -14,7 +14,8 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 // Imagen para compartir el enlace (WhatsApp, redes). Mismos colores y
-// tipografía que la página: fondo #171717, dorado #ecb033 y Plus Jakarta Sans.
+// tipografía que la página: papel #f6f1e7, tinta #171717, dorado #ecb033 y Plus
+// Jakarta Sans.
 // next/og necesita los archivos .ttf (no acepta woff2), por eso viven en
 // src/assets/fonts. Fechas y precios salen de ./config.
 export default async function OpengraphImage() {
@@ -36,10 +37,8 @@ export default async function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 80px",
-          backgroundColor: "#171717",
-          backgroundImage:
-            "radial-gradient(circle at 15% 0%, rgba(236,176,51,0.22), rgba(23,23,23,0) 55%)",
-          color: "white",
+          backgroundColor: "#f6f1e7",
+          color: "#171717",
           fontFamily: "Plus Jakarta Sans",
         }}
       >
@@ -54,18 +53,11 @@ export default async function OpengraphImage() {
           <div
             style={{
               display: "flex",
-              border: "2px solid #3d3d3d",
-              backgroundColor: "rgba(255,255,255,0.05)",
-              color: "rgba(255,255,255,0.8)",
-              borderRadius: 999,
-              padding: "12px 28px",
-              fontSize: 24,
+              fontSize: 32,
               fontWeight: 800,
-              letterSpacing: 3,
-              textTransform: "uppercase",
             }}
           >
-            {`Promo de Navidad · Enero ${ANIO}`}
+            {`Primer grupo del año, enero ${ANIO}`}
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={sparkSrc} width={88} height={88} alt="" />
@@ -82,7 +74,15 @@ export default async function OpengraphImage() {
               letterSpacing: -4,
             }}
           >
-            Claude de&nbsp;<span style={{ color: "#ecb033" }}>0 a 100</span>
+            Claude de&nbsp;<span
+              style={{
+                backgroundColor: "#ecb033",
+                borderRadius: 12,
+                padding: "0 20px 10px",
+              }}
+            >
+              0 a 100
+            </span>
           </div>
           <div
             style={{
@@ -91,7 +91,7 @@ export default async function OpengraphImage() {
               fontSize: 36,
               fontWeight: 500,
               lineHeight: 1.35,
-              color: "#b5b5b5",
+              color: "#4a4a4a",
               maxWidth: 920,
             }}
           >
@@ -106,23 +106,23 @@ export default async function OpengraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "flex-end",
-            borderTop: "2px solid #3d3d3d",
+            borderTop: "4px solid #171717",
             paddingTop: 28,
           }}
         >
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span style={{ fontSize: 28, fontWeight: 800 }}>
-              {`Inicia el ${FECHA_INICIO} · Mar y jue, 8 a 10 p.m. (Perú)`}
+              {`Inicia el ${FECHA_INICIO}, mar y jue de 8 a 10 p.m. (Perú)`}
             </span>
             <span
               style={{
                 marginTop: 8,
                 fontSize: 24,
                 fontWeight: 500,
-                color: "#d97757",
+                color: "#4a4a4a",
               }}
             >
-              Con Angelo Leva · Certificado por Anthropic
+              Con Angelo Leva, certificado por Anthropic
             </span>
           </div>
           <div style={{ display: "flex", alignItems: "baseline" }}>
@@ -130,14 +130,14 @@ export default async function OpengraphImage() {
               style={{
                 fontSize: 28,
                 fontWeight: 500,
-                color: "rgba(255,255,255,0.45)",
+                color: "#4a4a4a",
                 textDecoration: "line-through",
                 marginRight: 16,
               }}
             >
               {REGULAR_PRICE_PEN}
             </span>
-            <span style={{ fontSize: 64, fontWeight: 800, color: "#ecb033" }}>
+            <span style={{ fontSize: 64, fontWeight: 800 }}>
               {PROMO_PRICE_PEN}
             </span>
           </div>

@@ -20,6 +20,7 @@ import {
 } from "./config";
 import {
   CHECKOUT_URL,
+  CONSULTA_URL,
   CUPOS,
   CUPO_WHATSAPP_URL,
   DOS_PARTES_URL,
@@ -179,7 +180,7 @@ export function Pago() {
           Precio válido hasta agotar los {CUPOS} cupos. ¿Dudas antes de pagar?
           Escríbeme al{" "}
           <a
-            href={CUPO_WHATSAPP_URL}
+            href={CONSULTA_URL}
             {...nuevaPestana}
             className={`whitespace-nowrap text-[#171717] ${enlace}`}
           >

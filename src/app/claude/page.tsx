@@ -250,7 +250,7 @@ function Datos() {
           Del {FECHA_INICIO} al {FECHA_FIN.replace(/ de \d{4}$/, "")}
         </Dato>
         <Dato nombre="Horario" dibujo={<Reloj franja={[20, 22]} />}>
-          Martes y jueves, 8 a 10 p.m. (hora Perú)
+          Martes y jueves, 8{"\u00a0"}a{"\u00a0"}10{"\u00a0"}p.m. (hora Perú)
         </Dato>
         <Dato nombre="Cupos" dibujo={<Cupos total={CUPOS} />}>
           {CUPOS} cupos, en vivo y online
