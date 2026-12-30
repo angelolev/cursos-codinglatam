@@ -9,6 +9,23 @@
   opacity: 0;
 }
 
+/* "¿Te suena conocido?": la frase bajo el cursor trae su ventana al frente. */
+@media (hover: hover) {
+  .av-hoja {
+    transition:
+      rotate 0.25s ease-out,
+      scale 0.25s ease-out;
+  }
+  .av-dolores:has(li:nth-child(1):hover) .av-hoja:nth-child(1),
+  .av-dolores:has(li:nth-child(2):hover) .av-hoja:nth-child(2),
+  .av-dolores:has(li:nth-child(3):hover) .av-hoja:nth-child(3),
+  .av-dolores:has(li:nth-child(4):hover) .av-hoja:nth-child(4) {
+    z-index: 1;
+    rotate: 0deg;
+    scale: 1.05;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .av-borra,
   .av-cursor,
@@ -88,5 +105,10 @@
   from {
     opacity: 0;
     transform: translateX(1.25rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .av-hoja {
+    transition: none;
   }
 }

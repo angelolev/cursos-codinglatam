@@ -30,6 +30,7 @@ import "@/app/lanzalo/lanzalo.css";
 import "@/components/home/home.css";
 import { Avance } from "./Avance";
 import { Pago } from "./Pago";
+import { Pendientes } from "./Pendientes";
 import { Fechas, TeAvisa, TuCatalogo, TuMarca } from "./dibujos";
 import {
   CUOTA_PEN,
@@ -293,9 +294,14 @@ function TePasa() {
   return (
     <section className="bg-white">
       <div
-        className={`${seccion} grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-20`}
+        className={`${seccion} av-dolores grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16`}
       >
-        <h2 className={h2}>¿Te suena conocido?</h2>
+        <div>
+          <h2 className={h2}>¿Te suena conocido?</h2>
+          <AlVer className="mt-8 lg:mt-12">
+            <Pendientes />
+          </AlVer>
+        </div>
         <div>
           <ul className="border-t-2 border-[#171717]">
             {DOLORES.map((d) => (
@@ -662,7 +668,7 @@ export default function ClaudeDe0a100Page() {
         >
           Claude y Claude Partner Network son marcas de Anthropic. Coding Latam
           (Innodesign E.I.R.L.) es un programa independiente. Los logos
-          pertenecen a sus dueños. Los ejemplos de la portada usan datos
+          pertenecen a sus dueños. Las pantallas de ejemplo usan datos
           inventados.
         </p>
       </main>
