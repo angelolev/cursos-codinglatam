@@ -252,7 +252,15 @@ function Datos() {
         <Dato nombre="Horario" dibujo={<Reloj franja={[20, 22]} />}>
           Martes y jueves, 8{"\u00a0"}a{"\u00a0"}10{"\u00a0"}p.m. (hora Perú)
         </Dato>
-        <Dato nombre="Cupos" dibujo={<Cupos total={CUPOS} />}>
+        <Dato
+          nombre="Cupos"
+          dibujo={
+            // 20 personas no entran a tamaño completo en un celular angosto.
+            <span className="origin-bottom max-[460px]:scale-[0.78]">
+              <Cupos total={CUPOS} />
+            </span>
+          }
+        >
           {CUPOS} cupos, en vivo y online
         </Dato>
         <Dato
